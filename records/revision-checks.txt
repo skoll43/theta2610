@@ -1,0 +1,137 @@
+Geometry: 132 signs, 1806 orders, 2430 chord pairs, 508 triples, 19348 blockers.
+Equation (3): all 55015 rows match, including node indices and signed literals.
+Parity: 282 graphs, 55015 rows, 145316 terms. Clause 488264 forces [0, 0, 1, 0, 0]
+Table 1: seven block endpoints, base digest, example clauses and cut widths match.
+Verification notes, Table 1: exact coverage, 42778 pair conflicts, all eight octants and totals match.
+Local estimates: d=12 and both indicator inequalities for all d>=14.
+
+Expanded 55015 parity rows in 282 contours over the Boolean ring.
+Verified 627548 forced bits on 119449 odd closed walks.
+Matched DIMACS clauses 484782 through 604230 in order.
+
+Lean base 103139 variables, 484781 clauses, 10541968 bytes, SHA-256 c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2
+T cuts 119449 distinct, widths 8–41, 282 triangles, exactly the 1806 order IDs 133–1938
+Combined 103139 variables, 604230 clauses, 20089968 bytes, SHA-256 9083f84a8328f9a6ba12f09a074533967b3ae567e82a50b69eae233fa6cfb521
+Lean tree and manifest agree at all 293 indices, 42778 disjoint pairs, each octant has measure 1/8
+Leaf CNFs 293/293 match clause counts, byte counts and SHA-256
+Wrote reconstructed.cnf
+T cut validity and LRAT certificates are outside this file-identity check.
+
+PROGRESS: 10000 (T)-cuts certified...
+PROGRESS: 20000 (T)-cuts certified...
+PROGRESS: 30000 (T)-cuts certified...
+PROGRESS: 40000 (T)-cuts certified...
+PROGRESS: 50000 (T)-cuts certified...
+PROGRESS: 60000 (T)-cuts certified...
+PROGRESS: 70000 (T)-cuts certified...
+PROGRESS: 80000 (T)-cuts certified...
+PROGRESS: 90000 (T)-cuts certified...
+PROGRESS: 100000 (T)-cuts certified...
+PROGRESS: 110000 (T)-cuts certified...
+VERIFIED: 119449/119449 (T)-cuts certified by Lean 4 kernel-verified TCutVerifyFast
+
+Verified the combined CNF and all 293 leaf formulas against the manifest.
+Unit conflicts 83/293, unresolved 210.
+Indices 0 1 17 78 81 89 90 91 92 93 94 95 96 98 99 100 101 113 114 115 116 118 119 120 121 128 129 132 133 134 135 136 137 138 139 141 142 144 157 159 160 162 166 168 169 171 176 177 182 183 186 190 191 194 195 197 198 200 207 208 210 211 212 218 220 221 227 244 245 247 251 275 276 279 280 281 282 283 287 288 289 290 291
+3866 proof bytes, 432 hints.
+leaf_0 VERIFIED UNSAT: 604233 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_1 VERIFIED UNSAT: 604233 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_17 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_78 VERIFIED UNSAT: 604236 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_81 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_89 VERIFIED UNSAT: 604236 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_90 VERIFIED UNSAT: 604236 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_91 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_92 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_93 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_94 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_95 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_96 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_98 VERIFIED UNSAT: 604238 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_99 VERIFIED UNSAT: 604238 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_100 VERIFIED UNSAT: 604238 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_101 VERIFIED UNSAT: 604239 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_113 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_114 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_115 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_116 VERIFIED UNSAT: 604237 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_118 VERIFIED UNSAT: 604238 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_119 VERIFIED UNSAT: 604238 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_120 VERIFIED UNSAT: 604238 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_121 VERIFIED UNSAT: 604238 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_128 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_129 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_132 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_133 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_134 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_135 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_136 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_137 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_138 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_139 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_141 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_142 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_144 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_157 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_159 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_160 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_162 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_166 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_168 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_169 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_171 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_176 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_177 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_182 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_183 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_186 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_190 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_191 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_194 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_195 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_197 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_198 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_200 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_207 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_208 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_210 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_211 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_212 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_218 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_220 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_221 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_227 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_244 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_245 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_247 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_251 VERIFIED UNSAT: 604242 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_275 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_276 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_279 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_280 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_281 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_282 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_283 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_287 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_288 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_289 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_290 VERIFIED UNSAT: 604241 clauses, 1 LRAT steps (1 add, 0 del)
+leaf_291 VERIFIED UNSAT: 604240 clauses, 1 LRAT steps (1 add, 0 del)
+Lean CLI verified 83 new one-step empty-clause RUP proofs.
+83 disjoint leaves, measure 919/2048, 3866 LRAT bytes
+83 proofs by hint count {4: 44, 5: 37, 19: 1, 52: 1}
+432 hints, 212 units, 220 base (75 distinct), 0 parity cuts
+10 clause pairs cover 81 leaves
+Base IDs | falsifying units | count | leaf indices
+(26487, 26482) | [15, -20] | 26 | [139, 157, 159, 160, 166, 168, 169, 171, 176, 177, 182, 183, 186, 190, 191, 194, 195, 197, 198, 200, 207, 208, 244, 245, 247, 290]
+(262931, 262932) | [-13, -14, -28] | 15 | [132, 133, 134, 135, 136, 137, 138, 275, 276, 279, 280, 281, 282, 287, 288]
+(321251, 321246) | [28, -96] | 9 | [81, 93, 94, 95, 96, 113, 114, 115, 116]
+(268048, 268046) | [86, 87, 96] | 7 | [89, 90, 91, 92, 101, 210, 211]
+(271275, 271270) | [-5, 14] | 7 | [98, 99, 100, 118, 119, 120, 121]
+(262930, 262928) | [13, 14, 28] | 6 | [128, 129, 218, 283, 289, 291]
+(259462, 259460) | [4, 5, 19] | 4 | [141, 142, 144, 162]
+(259463, 259464) | [-4, -5, -19] | 4 | [212, 220, 221, 251]
+(288131, 288125) | [-19, -87] | 2 | [0, 1]
+(268049, 268050) | [-86, -87, -96] | 1 | [78]
+Other leaves and hint counts {17: 19, 227: 52}
+one-step.tsv SHA-256 2834684e6cb339c54cdd245b6b7513e24f5f54828be4c7fca11c65d90c0bda3e

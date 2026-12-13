@@ -16,7 +16,7 @@ The record is in [theta2610_293_cnf_lrat_manifest_v3.json](lean_db666/tests/thet
 
 These are reported results of the historical computation. The [retained local audit](lean_db666/tests/audit-simetria/formulas.txt) records a later reconstruction of all 293 CNF identities and a replay of the historical certificate against the two different formulas for leaves 0 and 1. Each sample check has 237 additions and 235 deletion records.
 
-The historical manifest names an earlier regeneration program. This supplement supplies a **new** driver. The new driver passed the input identity check for all 293 formulas and a sample replay of the shared proof on leaves 0 and 1 using the checker binary with the historical digest. See [input check](records/inputs.txt) and [sample check](records/sample.txt). The regeneration modes were checked in dry-run mode. The complete regeneration reported in the [10 December audit](records/audit-2026-12-10.md) used the earlier script.
+The historical manifest names an earlier regeneration program. This supplement supplies a **new** driver. The new driver passed the input identity check for all 293 formulas and a sample replay of the shared proof on leaves 0 and 1 using the checker binary with the historical digest. See [input check](records/inputs.txt) and [sample check](records/sample.txt). The [revision checks](records/revision-checks.md) regenerated 14 selected proofs in strict mode using this driver and replayed 83 short proofs separately. The complete regeneration reported in the [10 December audit](records/audit-2026-12-10.md) used the earlier script.
 
 ## Files and prerequisites
 
