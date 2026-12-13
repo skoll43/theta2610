@@ -58,6 +58,7 @@ pdfsubject={Topological graph theory, SAT certificates and a discharging bound},
 \newcommand{\ok}{\operatorname{Valid}}
 \newcommand{\rv}{\operatorname{rot}}
 \newcommand{\bb}{\{0,1\}}
+\newcommand{\filelink}[2]{\href{https://github.com/skoll43/theta2610/blob/23cbf2026b036cd2c8c91fd5030561284bfe3560/#1}{#2}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
@@ -68,10 +69,10 @@ pdfsubject={Topological graph theory, SAT certificates and a discharging bound},
 \end{center}
 
 \section{From geometry to the input formula}
-The project uses Lean 4.36.0. The two checkers in \code{Db666Verify/}
-use the standard distribution. The geometric layer uses Mathlib and
-a port of Begu\'e's Sch\"onflies proof. The source index in
-\code{README.md} identifies the modules for each proof step.
+The verification package is at \url{https://github.com/skoll43/theta2610}.
+The \filelink{README.md}{source index} identifies the Lean 4.36.0 modules.
+The checkers use the standard distribution. The geometric layer
+uses Mathlib and a port of Begu\'e's Sch\"onflies proof.
 Axiom inspections of the reduction report only \code{propext},
 \code{Classical.choice} and \code{Quot.sound}.
 
@@ -127,7 +128,8 @@ crossings. The \(4\,191+50\,824=55\,015\) rows contain 145\,316 terms.
 The 87 empty sums impose equality. The 119\,449 distinct clauses
 have widths 8--41 and use precisely IDs 133--1\,938.
 \code{check_tables.py} reconstructs every row of (3) and compares it
-with the archive, including node IDs and literal signs.
+with the archive. The \filelink{check_parity.py}{polynomial check}
+verifies all 627\,548 steps under the falsifying assignments.
 
 \hlabel{The edge bound}
 \code{ThrackleCoreFactor5.lean} treats \(s(G)=0\) under explicit
@@ -211,6 +213,8 @@ and 291 other proof files. Run the following from the package root.
 \begin{quote}\small
 \begin{verbatim}
 python3 check_tables.py
+python3 check_parity.py
+python3 check_short.py
 python3 replay.py --check-inputs
 (cd lean_db666 && lake build lrat_check_fast)
 python3 replay.py --sample
@@ -218,6 +222,8 @@ python3 replay.py --all --solver cadical --strict
 \end{verbatim}
 \end{quote}
 The last command regenerates proofs sequentially with CaDiCaL 3.1.0
-and checks digests, lengths and step counts. See \code{README.md}
-for dependencies and \code{REPLAY.md} for options.
+and checks digests, lengths and step counts. See
+\filelink{REPLAY.md}{replay options} and the
+\filelink{records/revision-checks.md}{revision checks} for 14 regenerated
+proofs and 83 short ones.
 \end{document}

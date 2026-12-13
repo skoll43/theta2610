@@ -1,10 +1,12 @@
 # Excluding Θ(2,6,10) from topological thrackles
 
-**Lukas lee · December 2026 · Six-page paper and verification notes**
+**Lukas lee · December 2026 · Nine-page paper and verification notes**
 
-[Read the paper](thrackle.pdf) · [Paper source](thrackle.tex) · [Verification notes](verification.pdf) · [Notes source](verification.tex) · [Run the leaf checks](REPLAY.md) · [Inspect the regeneration record](records/audit-2026-12-10.md)
+[Read the paper](thrackle.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.theta-graph-topological-thrackles) · [Paper source](thrackle.tex) · [Verification notes](verification.pdf) · [Notes source](verification.tex) · [Run the leaf checks](REPLAY.md) · [Revision checks](records/revision-checks.md)
 
-The paper proves a computer-assisted exclusion for the graph with paths of lengths 2, 6 and 10. The density application uses separate results of Filković and Song. The six-page paper contains the argument, all three figures and the references. The two-page companion gives the geometric implementation details, worked parity rows, certificate totals, digests and replay commands. Each LaTeX file is self-contained. With TeX Live, compile both with `latexmk -pdf thrackle.tex verification.tex`.
+The paper proves that the theta graph with paths of lengths 2, 6 and 10 has no topological thrackle drawing. Its edge bound uses separate results of Filković and Song. The revised proof explains the sphere model, the local move and the face counts. Section 4.1 gives a complete one-line refutation for two leaves and ten clause pairs that account for 81 leaves. The two-page companion gives geometric details, worked parity rows, certificate totals, digests and replay commands. With TeX Live, compile both documents with `latexmk -pdf thrackle.tex verification.tex`.
+
+The paper cites the [verification snapshot](https://github.com/skoll43/theta2610/tree/23cbf2026b036cd2c8c91fd5030561284bfe3560). The [revision checks](records/revision-checks.md) cover all 293 input formulas and all 119,449 parity witnesses. The compiled checker accepted [83 short proofs](records/one-step.tsv) and [14 regenerated solver proofs](records/strict-14.txt), with seven leaves in common. The [complete run](records/audit-2026-12-10.md) covers all 293 leaves.
 
 ## Evidence at a glance
 
@@ -16,11 +18,13 @@ The paper proves a computer-assisted exclusion for the graph with paths of lengt
 
 ## Quick checks
 
-From the directory that contains this README, use Python 3.10 or later. On a system with GNU coreutils, the first command compares the unpacked files with the distribution inventory. The [arithmetic checks](check_tables.py) reconstruct the graph, signed interval tests, clause totals, cube partition and local bounds. They also regenerate all 55,015 prefix equations in Section 4 from the ordered edge list. Each source node, target node and signed term is compared against the [archived parity graphs](lean_db666/tests/theta2610/rot1/rot1.tri.gz). Both Python commands use only the standard library.
+Run these commands from the repository root with GNU coreutils and Python 3.10 or later. They use only the Python standard library. The [arithmetic checks](check_tables.py) reconstruct the graph, signed interval tests, clause totals, cube partition and local bounds. They also compare all 55,015 prefix equations in Section 4 with the [archived parity graphs](lean_db666/tests/theta2610/rot1/rot1.tri.gz). The [polynomial check](check_parity.py) verifies all 627,548 walk steps and the DIMACS clause order. The [short proof check](check_short.py) follows all 432 hints and recovers the ten clause pairs in Table 2.
 
 ```sh
 sha256sum --check --quiet SHA256SUMS
 python3 check_tables.py
+python3 check_parity.py
+python3 check_short.py
 python3 replay.py --check-inputs
 ```
 
