@@ -1,0 +1,1260 @@
+Thrackle Θ(2,6,10) · 12 de diciembre de 2026
+Lean 4.36.0 · Mathlib v4.36.0 · fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+El núcleo compiló con 172 trabajos. Se conserva la revisión anterior con leanchecker --fresh
+Db666Verify, con código 0. Se comprobó la identidad de las fuentes del núcleo con la versión
+del segundo arco. La auditoría del núcleo incluyó 686 consultas. En 81 no apareció ningún axioma.
+Se compiló la capa continua con advertencias tratadas como errores en un directorio
+de objetos independiente. Se revisó cada módulo con leanchecker, primero los 237
+ya comprobados en etapas previas y después los 23 restantes. Se comprobó la identidad de fuentes
+con el paquete y el orden de dependencias de los 260 módulos. Se compilaron los
+diez archivos de ejemplos. De sus 64 consultas adicionales, una no usó axiomas.
+En D2Audit hubo 918 consultas. Doce declaraciones no usan axiomas y las demás
+solo usan subconjuntos de propext, Classical.choice y Quot.sound.
+Continuous/check.sh con --replay reproduce la verificación de la capa continua.
+
+Verificaciones ejecutadas
+  84 cortes orientados · 1.008 filas · seis casos C3 adicionales
+  2.448 signos · 33.264 órdenes · cinco mutaciones detectadas
+  15.288 cláusulas de orden y 308.853 de K y D2 verificadas contra el original
+  44.184 operaciones · 61.654 identificadores nuevos · prefijo de 324.141 cláusulas
+  D2-02 · 21 cortes archivados · 330 cuerdas · 564 XOR · 2.256 cláusulas
+  D2-02 · Θ con variantes · 84 cortes · 1.320 cuerdas · 2.256 XOR · 9.024 cláusulas
+  D2-02 · con los seis ejemplos C₃ · 1.326 cuerdas · 36.486 asignaciones locales
+  Se rechazaron las siete mutaciones de las filas y las puertas de D2-02.
+  D2-03 · 21 cortes archivados · 4.152 consultas · 3.512 XOR · 14.048 cláusulas
+  D2-02 y D2-03 · MeetBlock.check aceptó los 21 bloques y se cotejaron 16.304 cláusulas
+  D2-03 · con cuerda-pata · 11.900 consultas · 7.664 aciertos · 84 con g incidente en u
+  D2-03 · C₃ y una arista disjunta · ocho consultas · cuatro aciertos · dos XOR
+  El cotejo de Lean rechazó diez alteraciones de las consultas de Θ.
+  D2-04 · 21 cortes archivados · 2.430 pares sin duplicados · 2.079 puertas · 12.474 cláusulas
+  D2-02 a D2-04 · 21 bloques aceptados por FirstBlock.check · 28.778 cláusulas
+  D2-04 · con cuerda-pata · 11.676 llamadas · 588 atajos g = f · 60.414 cláusulas
+  Ningún acierto natural de caché. Las 42 repeticiones de prueba reutilizaron la salida.
+  Se rechazaron 14 alteraciones intencionales del primer arco.
+  D2-05 · 21 cortes archivados · 2.430 pares en el mismo orden · 2.079 puertas · 12.474 cláusulas
+  D2-02 a D2-05 · 21 bloques aceptados por SecondBlock.check · 41.252 cláusulas
+  D2-05 · con cuerda-pata · 11.676 llamadas · 588 atajos g = f · 60.414 cláusulas
+  D2-05 · con camino y rotaciones invertidos · 2.430 llamadas · 12.474 cláusulas
+  En los tres recorridos, 63 repeticiones añadidas reutilizaron la salida sin emitir cláusulas.
+  Se rechazaron 14 alteraciones intencionales del segundo arco.
+  D2-06 · bloque completo en orden de emisión · 21 cortes · 354 pares dependientes y 2.076 independientes
+  74.686 cláusulas en [249455, 324141) · 13.822 variables nuevas en [49771, 63593)
+  41.252 cláusulas de campos y consultas · 6.228 AND · 14.048 XNOR · 13.158 de sumas
+  28 productos sin XOR · 584 con una XOR · 1.464 con dos XOR
+  El segundo recorrido invirtió el camino y las rotaciones, con los mismos recuentos.
+  Se rechazaron 19 alteraciones intencionales de la traza de pares.
+  SHA-256 de pairs.txt · ee49cc80bbbbd53cedd9906787c86bc2870ce0bd416572bce75c0ad570ab5a3e
+  15 pruebas del analizador y 10 de la interfaz LRAT superadas
+  Factor 5 · cero infracciones en la verificación racional
+
+La comparación ejecutable no establece las hipótesis geométricas del prefijo.
+Pares.md detalla las hipótesis geométricas y el alcance de la prueba.
+
+SHA-256 de las fuentes comprobadas con leanchecker, en orden de compilación
+6076f8df5ce450a51297edfb3aa617206c24cc3afcfef07c964ba47983cbda1b  Continuous/ContinuousCrossingOrder.lean
+cc8590a1175e0dab5ecfbb96347987dc700cbb0e5f00deb3f69af66ae151896b  Continuous/D2SimplePath.lean
+eed3c71e89854104730c2ce49518d0f4929cfb9c68b0d17d489cc0594231cc53  Continuous/D2Inversion.lean
+90f86f00d451d716de0fce63adb3721163c70f5318295bb9d6f07fae6df9ae1c  Continuous/D2Rectangle.lean
+73588068f47eef74b3b52a91db04049b209383b8c41a52d72e7edfb3b1977742  Continuous/D2Disk.lean
+c8d2e4e1ca1067e10e172c8e49119f5bbd6ac22f2a9f99fad9b1315c44f10d2e  Continuous/D2Perimeter.lean
+1e5360c7290aa1e9c63eb31644ae54738026e6ec23fc33217fc5fb71b1ef25ad  Continuous/D2StretchConnected.lean
+de2a96b323c9de2472618af0c682a0e41beb6f02f8384c7c3130c7c38dd9236a  Continuous/D2Collar.lean
+6fe8043c953b8b2375f4216cff70a7f7e58600ac40d40681be7ae2be00552e70  Continuous/D2Radial.lean
+03a29884b70a675612088998bc9465c2609d8f2d09ffc4983d287c4d58b57453  Continuous/D2Proper.lean
+9f4acecbd9218ad8b2aa7ab576481f6126504d81c10c5364560d405be2460a8e  Continuous/D2Slices.lean
+e9cf3b181e2fc63de57393b0f5a722cca34282892461f2199bc8c82d328ad556  Continuous/D2Ranks.lean
+4f735a2ac25f85b604b8cadd8d225dcca00b6352d0aeeead9a24d8bc26f423f5  Continuous/D2Mode.lean
+acf624337272a8c39653a02f8801397ddc2c8018d3135ca5b565413e872f4bce  Continuous/D2Components.lean
+19ef4baef84ff07a11b280e10ff60ce332211b6efb9e2f30ca2cb9ff4588fffb  Continuous/D2Queries.lean
+7f57c91b054d31224cdeec8fd8cfb882f700a31793b5beb4725e52fa3099fb70  Continuous/D2Adapted.lean
+2b80fb6d92904793fde6199635a54ab8d684ec533cb8f88da67f4cbfade9ea7c  Continuous/D2Straight.lean
+4a6e8b98415813f1ac87e120fdabb2908ee1db44fe6ede0cddc28d6211a1fa25  Continuous/D2Eight.lean
+ef8424da8fb8337672018d59c9e976f1786dfede4fe551c45f1218d1d0eb578f  Continuous/D2PortLimit.lean
+85e7f4dfb27f27d72407aa83078773b917dcc9c65beb7a0a5e5b76c9024fcd6b  Continuous/D2CornerPorts.lean
+d4147e79354e72007fd620e953baac4ef3a87a8e128be9b2557ec43d0852a0da  Continuous/D2Locations.lean
+41ad5eef250ceee36d507f713af77521db74043d70b52ae1a4ad9722a3c0e301  Continuous/D2BankOrder.lean
+9ef3f59b52b50ffb1c421ae490855d7fac8097cc56109e4947f9f755f09aaacb  Continuous/D2Ordered.lean
+e22705b53a465d8fd73320d37f17e112633db48cd95a1fb0cab7562aad690e96  Continuous/D2Scale.lean
+c9a6bea1e121be03a84db1ebeb9dcb11387ee0d3771c2df7db6970833131177d  Continuous/D2Shear.lean
+aaaef20cf410557fd9cbc086e2c59ca371b0c7205814077043ac0ea232c3a3ea  Continuous/D2NoSeams.lean
+4081beb75dfd7bd7a5b89b9380d5fba8c1c95978b9e2ee92b56cbc2dda7839a7  Continuous/D2Normalize.lean
+58bb39acafdf6fd4b347b2e934472440065b971d80d7520983baa468022cc7b2  Continuous/D2Unique.lean
+861b410d6fa997a6ad105cf42e65cbc955f63b00cda7e3b1f990e0ce1de81284  Continuous/D2TimeOrder.lean
+026ce6f62cb38030e338a5a7eb5ffc40e92c728b6cbc05a5ab855b54d7f3f0f5  Continuous/D2BankContact.lean
+f6507ffeab5a55959e28e197f3febf7b9b391152baf832e11b560acc7a0dbe7f  Continuous/D2Switch.lean
+ee2fdc4c4bddc60ad043e99d5ec3fac0426ffc2b028b5b0bbbee066c92f1c296  Continuous/D2Alternates.lean
+c76269b463c5a53ce29821ccf55076760b77ef1e751b3c19360c8ef5234bc224  Continuous/D2SignExtension.lean
+055241ac6d96f0ade18bbc73b5972d41f4f8d520870dadaea0b083c212702ae4  Continuous/D2Frames.lean
+b3fc8f8e00b8c51a9177ce26ce7b69a48eadf9439e4af47e604069bb5c87b427  Continuous/D2Signed.lean
+129b2b465c57095d5d47ca968449168dfc5e2d752ff13a48c46c43077093d46d  Continuous/D2Reflection.lean
+9415fe7d51922eaad22ff861f9cbad648f1cc219f8236cead2606dffc1aef784  Continuous/D2Coherence.lean
+1536403be238b1bd97cf625c919333c5920fe9859ac77700a1436fe6eb6d342d  Continuous/D2CapOrder.lean
+c5af4b41f609309958950ff6057a5f58bfe37ae97b4cb125b1117d3096463765  Continuous/D2RayRotation.lean
+e66ab2d31dc556fb586ce7f489031c69a59e310a638476b1d46a3c0153397ad9  Continuous/D2VertexRay.lean
+dcd5a5f7f93731de7dfacea184b7abf11bf18ca9a4487e6fada06377c6f4d6af  Continuous/D2Terminal.lean
+6b3f4deef3b9fef344703c1b9d8d4b2f9ab7e09a1babe789e7b772422a1ab72a  Continuous/D2HubOrder.lean
+00cdf530027441522361079cffb7951d50c808ec57244a1738e496caa9033976  Continuous/D2HubStar.lean
+4b3a6775625ef75c91689a92613b4d7b798b99a207e6dcd3aa50fa1a42580012  Continuous/D2CapStar.lean
+b58573c6bbd42446da86a6a339cddd50c9a1c8ea3c4b0025ba49d72bfaffc3d7  Continuous/D2Stars.lean
+af7ee91c3af66b7cf766472275d7abcac06f7c5af6007a1dba75a594121d6e7e  Continuous/D2Rotations.lean
+8edd4e635ef49beb8de4baaf30f4da0b18e81e09e4ca58cee00aa69d60c8d5ea  Continuous/D2ThetaRead.lean
+4453d9e4a623f7ce0aeac71170b2cb0fbb84e69f11dfbff6fce2dba672389332  Continuous/D2Prefix.lean
+08e6422cf2f05a595e8022ad778e19c6ae335acc395afc419d22ed40da501b04  Continuous/D2Hinge.lean
+590a4e2f8fd4d2639c1a6dee92b740a18fd4b4546dd290484c84353e85dc29fe  Continuous/D2Word.lean
+d021a79c4b90cf8d5daa19899e3cd047d152c4a413b4c5c2d8c4a0b306f422a0  Continuous/D2WordCross.lean
+75dd688522af170dcddd22eb1fbdef7a0b88a2244ae5256b32ece494c2484f4d  Continuous/D2Cyclic.lean
+e73895499e3c4743959d67916cecfde3327fe76ca59f83d1e2ef3d9926c705bb  Continuous/D2CyclicWord.lean
+c37e47d125371d6e1aabbd70221595688f170f097f6d55b924730fd4a895b15d  Continuous/D2LinearCross.lean
+5137fd1c111cdae69dbf61c645b721886bb0adc77d1635799ee3989ef54a03b3  Continuous/D2Polyline.lean
+370bfe5d582c136876540a8d21d9be5d8a65d3768da55c18351f0e55ef60b767  Continuous/D2PolyGerm.lean
+6abb2a0f294451310ea4cd1ab90e157f5f998e599fa60ba8240f101ddb5c02e6  Continuous/D2FiniteImage.lean
+f7f8f9f55ad39cc76966f604a1e3c864fcda2b2311156fcc8034575ef44f50aa  Continuous/D2Planar.lean
+0372f3e38bfbcfdef763e13f43679e473bfdd311ca3030b27711928a4491f283  Continuous/D2PolygonCross.lean
+8fef810f56177771cf3c073ae8f97b76da6e56b122b94e5892e89759659c9b9d  Continuous/D2TerminalChord.lean
+6b3f94e296f26be7d77a6a8e60e322887ffaf020d79d6f244ccf156abf17d124  Continuous/D2AxisVectors.lean
+c84bde6f7af61762b373213eb081fc59c0578730a4be12a3f06852cc84e445d3  Continuous/D2PolygonStars.lean
+282eb89fb50cb639530c80e2d37ace9dff7b76791ba0e49afd4c95df53ed7aa1  Continuous/D2PolygonTheta.lean
+7b19b25b75c2f564555d923353bc9d31bfac19bb9643864188d1030e2bc70c14  Continuous/D2HingeGraph.lean
+13b12bf1c76b70cb4f1fe584b137d61e032db72f3e6710446f1a6bc18369a851  Continuous/D2Projected.lean
+23ee692f246b39d24947355d3ecf44eb83a4cc4765473a44b1f8cfeed60ca8c6  Continuous/D2Retiming.lean
+8ab0e404df24436e9c4f976b80b704fe12ca0d9a908fb0b073f52fbf3c02fa59  Continuous/D2Monotone.lean
+eeb26a1726b5327b33c9221486e3571b892649e646e55003857f385279c4b6f4  Continuous/D2OneMove.lean
+9f60bd046a25fb7e06ae2f3e7d777b3c1a3196b0676211edfb625c02fb9d28e6  Continuous/D2Subdivision.lean
+b3750c679c746016df245bbb6a987c5ef12effd66467373558cc5580160b2f51  Continuous/D2Reblock.lean
+92d7c81a5142d2215fc84c6b5fff3509864f5cd4cec5be09a077f898f294abb4  Continuous/D2ReblockCross.lean
+1df4eb704ed93de3545e61c555400d1297e0335bc79e1af6f66af2307eb1f525  Continuous/D2CommonRefinement.lean
+d251fb630952b1d20743a48384840b7f31ff5cc01f57e57031e1c2eeb19640d9  Continuous/D2Mesh.lean
+5aae4baeedc9cc0090d1707cfb101e334cf6b06f826be5438fd78e528b458aab  Continuous/D2Planarization.lean
+505236cd55be6a758151cc6cb6d6ee672851d83be0ec48807860f1e6b765bd5c  Continuous/D2Spine.lean
+c98c620d049702869ab8d03f5fd6148da7b8999371319e6c173648cedbf51167  Continuous/D2ContactWindows.lean
+899280481034cb79f2aca799f916d6e940279ab643c1784ddb1a822a72db62fe  Continuous/D2StarDistance.lean
+e6589288b116d5078651b2a766dbc16345815e02d15ace4cf6545876a1d0e433  Continuous/D2PolylineStar.lean
+5d85d4ce5a2245ab1c04107776afd643173842714c7e8a26579c0b8a6f535b3b  Continuous/D2BandRise.lean
+ab13198f678f07f4a2f19209fbb32d0e7e4b4680a7664407106471aea077b28a  Continuous/D2BandLevel.lean
+24e1b092e310d8fe07dea186f16c21aef863dd998ce93663b9b2256e55bbf83f  Continuous/D2Localized.lean
+7199f908879bcb50ba2d10fe097c97145f8684ffdfdd6c432ca2e51b836766f3  Continuous/D2Tube.lean
+fbd27bfa8a438da95970405b96bc9620127d5e0a271b90bd1d082da6ced8cc90  Continuous/D2MetricBand.lean
+326ab18820d349d1fd4b552c2bf11e4a6a63e84edf48ca246d243af176538b6a  Continuous/D2Capsule.lean
+6222f716e5e8c7d374ef7aa4ee2713d59f82bd5f443b9f2bb235725857e6a37b  Continuous/D2CapsuleInside.lean
+85640258905844ff23bb65324cd7122e03df12025db33f3eba8c397ecfd69152  Continuous/D2ChainNodes.lean
+c08d79a88c63e4dd8d617bc4cd24c04da091afc93fd8ada7e79d23edab91595a  Continuous/D2Gauge.lean
+92268adbe597aea9711d0d2355d52f42ff2b87f9e347f5ab89b2439e530964a0  Continuous/D2RadialFactor.lean
+29e47518dbfe36b20ae9fba440eb54f9e394542eaae0aa34cb8a4e8eb3452d3d  Continuous/D2RayHomeo.lean
+dc448e958f6355e5ce9843e42d78086d415086efb49d57ea15ab29f47a3bd5f4  Continuous/D2Glue.lean
+fbad27a0e3fb4051bec0351d11cbb493f4621fead13772fcba693f4f7742ea77  Continuous/D2ChainDisk.lean
+e5d3d550dabe0a69aa74e7e0593e0c22a0363f79b8c464143bb0f770e6d1aed8  Continuous/D2BandBoundary.lean
+1494f39751b5f4680be35874c374abcecb6d897d0e99ab2085fec7f9af560f1b  Continuous/D2TubeDisk.lean
+06df2f5ef4c7320785175148e10f616b905faf3821df2dca395f84a4eded8b78  Continuous/D2DirectBand.lean
+41e3f1b1e497a3b9f3da828aa074c17c3c12070947b15bf6a6fd1d64a6c8bf70  Continuous/D2AdaptedWindows.lean
+785767ed22031b13e306926ca8a0ca747d56d49d35619e877c1f379323882ecf  Continuous/D2BandOrder.lean
+2aa0dcd712cdb5554f019fd3383e6c37c2e449a00ce96c4755521c211760377a  Continuous/D2BandOrdAlong.lean
+e417f807c985119b60b73954b7bbc4830648f2b49d6a1f24521b2d720e55d17b  Continuous/D2BandSigns.lean
+6098b4798803bff96fcd8f9a683c9ebc344dc088c771112885fb4c2eb99c8e92  Continuous/D2BandStars.lean
+4498692034b108f8170e6b74d95677cf79a387af6699740d1a5f412ebc2762fb  Continuous/D2BandReadings.lean
+53a06dc01ba76dd5aacbf493b20b5efec49952cdfae47a81afe34a4fb785363c  Continuous/D2BandCorners.lean
+02b85a9b0450c8284e1732ce93cabb218bf210f4dad2dc0d93edbd056bb5d85b  Continuous/D2BandIsotopy.lean
+7663e5238feb652725e124968ab60f15b53ee117fde62fe2879c11f97df66e08  Continuous/D2Branch.lean
+635211a10b070f33ffaa0bb5e208679d3547dcdc259122c6eb048a21dff94cc8  Continuous/D2PlaneZ.lean
+712b55e89283d1701d3e75f73f91d177438f062cafa5dc15fabefe0d5033d18b  Continuous/D2TurnSign.lean
+ea4f8115792a9f3ec79ff5ab02ccc1a51bad55aa32c03592e67a3b693d06aaa7  Continuous/D2ShrinkFan.lean
+62a2c73a92e38243c7511bd8331509623e9ad69b702ad9b48c1549f009328787  Continuous/D2TripodTurn.lean
+4ade7bda9f508aeb710ab710bb747358e188321f630ca83defb42925e6997bbc  Continuous/D2RayTurn.lean
+4bb47ab9bd823295bd4eb5b9c56db20adfc595cc21bb62169e2f034147461073  Continuous/D2TripodGerm.lean
+6b870f5fa024d544a494124320fcfcce8e5bfce2dfac892bd1307ae61949dc7b  Continuous/D2BandFibers.lean
+2a39ac1f9daf43a2882faa55b08113d7a4dcd6bd836149f6225f5d7b35781608  Continuous/D2SpineChords.lean
+56cec04b7cbbbc208e9cddbeed41cc75860afeea08c9aec8f8348cd1207b33f4  Continuous/D2BandBanks.lean
+bd49f36ec2c43c6b8ec68d86c208bad1213fdea935776d5b6b0c14633030d76d  Continuous/D2BandChart.lean
+c8a7f108aa372c3948815a8285ff728d4b80d4104e6702a851df23d8bd10cbc6  Continuous/D2Walk.lean
+a81c99a1a8e8256b3615ba6144736dfd9dc0c98dcf80a5284c6e8d52f8f23f43  Continuous/D2ThetaCorners.lean
+90cdef8756e6834bb53fb9c96e460a529ac08fb9091de4a76599505a62146a7f  Continuous/D2PortKey.lean
+87c7bcb93989798f791971a894dc74ef74a4929e4fd7d41498b3a2aa3eeaf898  Continuous/D2BandTripod.lean
+5e6a304093523134955d52410ef708f0d8e33cb7b28b63c27e7fd4d09d507bf0  Continuous/D2CrossPort.lean
+01b3800428fbd8b25d16ac4ba4e2c5e8dc37ab0b09255d8cdc5cb2dd1fa364e2  Continuous/D2ClockAngle.lean
+85d467055e2553eaab741df5ef73f29adb9da95c1debd95f4dbc5e4c28dad2c0  Continuous/D2TerminalPort.lean
+3927fb3c769ae08825c6e3a68aa5d4f586fa0c7bbadc94a4b76e3a0fa97b563b  Continuous/D2TripodBoundary.lean
+c95646122cd0a2a9e8b5a265be9e6b12e28d0fa3fd765677a000c9e4266d1518  Continuous/D2EightArcs.lean
+c42dd5c50345f4f92c8e8f0f7f3e496e4625d2939a487af3862bd026304100a5  Continuous/D2Unwrap.lean
+c39497f98ab66c13e08ce799d3a0927b2c4014e3523bb179e8ae3c3b4dbafb28  Continuous/D2ClockCurve.lean
+583791b1777b068eec88123fd6477a965961db777ae80828bc9d07a722b54376  Continuous/D2PortCode.lean
+4d3f2faceb62d8dcaf303d7276ce042a2979e07fc6e5d604fa5cbb825798c384  Continuous/D2SlotCuts.lean
+e41e04904b91a76b97628edb454246702555c64c3ef42c753bb20f6179a35150  Continuous/D2PortArc.lean
+a3355ae9985f0c117fe054c772dceb70204dd8ef0c59fa2f9221da77720c4dff  Continuous/D2PortLiterals.lean
+dced48ea48a1568190e875e1df2211340efa414a699307c9a26efbd521fc4ff6  Continuous/D2MedianOrder.lean
+be169f1afce51f88e7892baeac77517de6fc490352478bbd8457dbca64a720d8  Continuous/D2CyclicPorts.lean
+20d5db0e3b3ecb56d9bc5d8ee53500c9586d0c6788886aad5d4e1f49119bd0d8  Continuous/D2PortTour.lean
+62e5e2cec31c3d3274012c5ff48e3fbd3fa816cd3c8e141c97dd172997840249  Continuous/D2PortCoverage.lean
+aadff36be830e2097807b41c73c0f8c61c4333dba4c8dea13d8aed673ca28158  Continuous/D2SlotCycle.lean
+b20ce3fdcc63bc9c633f3c05002f440e40f1504f5282536d46b88f0662009982  Continuous/D2PortAgreement.lean
+8d5fc84ed611678d0bf5ff002c702679f7d93e9ad360e61cf8361d1dbf0793e4  Continuous/D2PaddedPorts.lean
+2d39714953acb07f90223820b35c35fb7b9da00516acbbe8dcd04b02b89f12fe  Continuous/D2MarkedTheta.lean
+2ec6be3bb3eb9d7baecb79ac07cdd6f46ceb1168da20da73d8990a5b3773c53b  Continuous/D2FiniteCounterexample.lean
+cbc52f5faf445f41242f7dbaecbc13c98fb9d0307296ff7da4456a41b62c9b70  Continuous/D2SphereChart.lean
+26a3e9c1dc073a5897ad16b36aa7249cf0271e8a97f3ca644017df279a47ed97  Continuous/D2ContinuousMesh.lean
+56d0db3090b297f2495946d2e6b7c700842723f56f682fc78000c9c6f193d734  Continuous/D2Redraw.lean
+0487ab86c432d155720623db20890601e5bb17c350898463305cd4e170db209d  Continuous/D2ArcSystem.lean
+69339212d4c25fde02ab270c3628ed070a1090f25f0c9acd07705f7ab44cf47a  Continuous/D2FineMesh.lean
+15f95914df25994ef42d3ccdede301335453c87fb67c80ad596ca18c4e59fb2a  Continuous/D2Tubes.lean
+be0a25f21f7655d9ca326fc20a14d817e8ebbcb0b87c30e0bd5baa0e5e22d0ba  Continuous/D2Assembly.lean
+c78c757c1582294af17fcbb645049d6b71bc2222e2481aa0f380f67853eb3af1  Continuous/D2OpenArc.lean
+d9b5622741c7774604cf70edc4abb221a6a072ff34dc174d7dcb2eabbb5c8903  Continuous/D2Splice.lean
+3373a82466afa7747fcd5936072d3417d58a4e135ad3c926fdf1c0fffaaf8fc5  Continuous/D2GapPolygon.lean
+7420b5fd3eff1c73ac98debff6f1cebaa54b3b14924720c85bcb878a1792de92  Continuous/D2RadialCuts.lean
+5b04100ceee0bae37d7c2b0a0b5304e82bb894da7ede16711df435c21b65f3d2  Continuous/D2RadialPiece.lean
+2ddee0e667763122e8a04277df57b1cc6fed502c0eb442f2eea66d82e8b5189f  Continuous/D2RadialMeet.lean
+124175fbc069e43606614c563592bd32bd53e972cdedfa71304cb4278a8e4320  Continuous/D2Rays.lean
+fb1a1a3f264063a70c36854290e7caa2e1aecef6b4f7fc46c6e9b74aaa61e59a  Continuous/D2TurnStable.lean
+03fe3651685050a6cf4c1d8dbc96908d57a00f6817b55406abb6e583bf1a4d57  Continuous/D2SystemTurns.lean
+f9d6979285f161217141525d447c872d8f40f45e25645faaadfcf21bfa8653b1  Continuous/D2Approximation.lean
+b8b9918af365d53854c8695825fa46a26b252ab8f0bf3a550f5444fcf7172440  Continuous/D2GermBlocks.lean
+a3c8ae3fe56e0496541daf237a8b5d0f0b9a1905874c5f8656e7f44e21cd6b87  Continuous/D2GermPoles.lean
+4158ef590c1a2d29d673f7caabc02386acbf9907e34e2baa3241b5c639f43670  Continuous/D2SystemPoles.lean
+11d60db89be4fb4e0ae4db4d9224e5ff35d468b23c2c74834ef3df8f28dcf88b  Continuous/D2LocalFan.lean
+2678140ac1ba702788cd95e52dcc82680ab5c3539e722e50fa6b48c48ad0ff24  Continuous/D2SystemFans.lean
+1c7a37d39dc3778dd383396b8728ebfe2cebd26d8301a18686f686617c37cdcc  Continuous/D2PlaneSystem.lean
+ff76c14123522eb005ccfd152a9c7ce7eebe9b6c0fc82b6eeea7a92f73995249  Continuous/D2FanSpin.lean
+719039378899492a9d8fd83a3f41cefe318dabf9ae8b599ed5ca91e6efed9706  Continuous/D2FanRays.lean
+288694f3f50c282772990e9df51783318dc9274e139125b9a80588948bd2ca1f  Continuous/D2FanMap.lean
+f130f9d8e3521b4ced2a03d64194eef11415cde9477241c6efe6ef1589ec06e2  Continuous/D2StraightFan.lean
+1ca87cb3f46f3f18121bec020e97a1628b825438f3490698c880814d5a843dba  Continuous/D2Flatten.lean
+7bbdbf4bb3940b7c1c74a2100efe84499ec62219b7f6e1add1bbb14b409f9c9f  Continuous/D2Regularization.lean
+997fc83c30769ebe64c94a07700aa278376c82b6933d3898ec017f8e8b0029ef  Continuous/D2RegularTheta.lean
+0b1478e5facb8e0800714a22ab2e232e81fb15d8050861337434f94b179d9b32  Continuous/D2CrossingArms.lean
+544c0eee97b6d102d07872a5ab5c721c041ea805a2f584e31932ed4636183548  Continuous/D2Parabola.lean
+5cb167a84d8fcf9155840ca3b7f6f46398dba4878c7b272a10cf14b182f2a544  Continuous/D2TurnSignBridge.lean
+be2067cdfb7d5be80640b7d87d33d45227d7ba5a460a10c1e2604b3b9b1da322  Continuous/D2ContinuousPrimary.lean
+16da22e4cdd7e7041d38ca66fc5a0c913b35064494ae61c3c3b567a9c7ff5453  Continuous/D2ConcreteSphere.lean
+06b077459c116e3c4493ebf3093a17674faa3580f34bc0dd401ca157bc8cd4a4  Continuous/D2GraphHomeo.lean
+3e94f92672ff4193f61fe48815db1a7e4484d2e21eae2d876f1fe26e0b693d0b  Continuous/D2AxesChart.lean
+c337970b2d46a360c3180bb12e89071caaf7bdbcee0d513798468d3b3e5632c5  Continuous/D2FlipTurn.lean
+9d464ccc0e92fc9c4155be2c39b98a097114487826580d9ceea0ce99f55a2632  Continuous/D2RetimedTurn.lean
+2305bfbb30ad2a212989fbb0499585395d87b0f06a35a4da1aba2340df8ce630  Continuous/D2RotatedAxes.lean
+0ad865a1e8851ba384709d3dded13b2e7f39bd564fd1364b3366b92922a1614d  Continuous/D2ArmPair.lean
+dd0c68cc3eb3a9bbf43e1b787a0eeac4673f61f951ea6b75b3cd29615074763e  Continuous/D2FanTurns.lean
+aec4e680555506c6218aeaab5a25f7db0905313d93c7c30426cc4960849012c8  Continuous/D2ConcreteTheta.lean
+80b8673f60908e85ef93b1c6aa1af1bc9fcfd0949509c96ad2ddaf908ee722ce  Continuous/D2Facing.lean
+36527eb9d8bd69ada58fda0d2a4c6997b1356239e245327e24df851a0861c247  Continuous/D2FacingPorts.lean
+9581571725037480f1465479070571bfa112648df72e8f076753df10770b8a51  Continuous/D2ChordPath.lean
+ce1edf8297ddbe971b9445ac83e030a31e96c80009694677c0881bb7ccb4b394  Continuous/D2EncounterFields.lean
+7b12f33fe7a5cb692fda1529bdef7ee73df20ae1b340812fb9374dfb9f1a08ac  Continuous/D2ContactPort.lean
+bcec429872460cd3d75161901326e7e3996b5cdc5ae0dee985809b93774bcc37  Continuous/D2EndpointRanks.lean
+31b8239d35e92020481d8bb1691c78eaaa13170ef63afb068b4a9c9e4dcb86a5  Continuous/D2ChordGates.lean
+d91c9b5b1a59395fe33e61b7ff489c79ed009a9f7abbe5655a13ac4dfdfd9a17  Continuous/D2ChordInputs.lean
+cbab90228aa8b65a984b2953c7d508f3e05917e1062d1686fa9f8f9fdc4d2b04  Continuous/D2ChordBatch.lean
+bcd57da0a43de26e173dd8449c719943a743f4bfc7ec97029af9d413d36fb1ff  Continuous/D2ChordReading.lean
+56f233825e1d37de1c10181199c402b50c8f3c181e7f0ff51d8ffd6b44960d3a  Continuous/D2ChordAllocation.lean
+664d6d9da856b9c26f8af5b447d11f3051dc5e4f7301081fa4500efb1e7b23f1  Continuous/D2ChordTables.lean
+9152e8a3789fb050dfa63b97f1e941667eb97364d0ea03f893b4cf33241d3b2a  Continuous/D2ChordEncoding.lean
+bbb762b8d546cdf6ee572a71a046dca0351eb352ac0e1f8f5e0ef2eb12d02c67  Continuous/D2ChordTheta.lean
+67e7817a12af98133c25ed7197f8851318469108b579172a451eb9a4f41f69ea  Continuous/D2OpenChord.lean
+7d0daf56b4eacd654c197d9fc40960dc94db3b5494504a70c7f0db5af493e737  Continuous/D2MeetCases.lean
+768963ee05c0a7789c4785ec5d6803781efc6012767111bf4dbdedc6790978e3  Continuous/D2MeetInputs.lean
+3b037b873b771b676ebe2dd419cc997c80760d3578efda588bf3297d9fe26d1e  Continuous/D2MeetOrder.lean
+f76e67bed27c5f6b989cc966b4364429556a776688654c06bd3200b2bf3353e5  Continuous/D2MeetGates.lean
+ebc1b97a778f27194c4f7d13de65721491c72d6ae51b90b98a56446e197508d1  Continuous/D2MeetCache.lean
+de807b8ef33aef340ba8842dc141764d61593a9463df958819cc7320d66fb0d7  Continuous/D2MeetReading.lean
+ff73383c64e0224ffcb6042a51e1fb7ff4c7043ae4e75bcbb2ae33f0dc84cdea  Continuous/D2MeetBatch.lean
+1f2e948e197bab6013f70b4e8047395c606bc7f73e1c4872a3cf066e9838abd8  Continuous/D2MeetAllocation.lean
+a879dd02673311f2704b8fd5a8ce18aec3b2069ccc3fb2da5ce0cc7858981498  Continuous/D2MeetTransport.lean
+bcd36eb76e76a06673b518daec965ff251d42eefa3a84d17faf7d92097c195b7  Continuous/D2MeetBlocks.lean
+7f36f95145d4cf1e35fbf37c82c3a5b813a88a367895e40af334585078d4940c  Continuous/D2MeetCompilation.lean
+17675f9833c4983230a52617f531e912a84a30a36dabf1493ac06877f15e939b  Continuous/D2MeetTheta.lean
+58ad9f245034120e82dd2085662aaf5431e16d8be20a8af1d7f39fc4bac310e0  Continuous/D2FirstPort.lean
+76c7c949f5dbb245b606aeb76bf055af763a39f61778cc32954f2ecae599321d  Continuous/D2FirstOrder.lean
+599a727d90ca8763503d977920568e997c37da7e6babb2daf816fd9b60766fd7  Continuous/D2FirstLeg.lean
+c6b4abde875e40dd9e359d5a0656fb629c5583bc510224880d3c143e4ced48e5  Continuous/D2FirstLegPort.lean
+2dd3a4bab4407201ed40994e9009a2479122f498a2a4e1a0863aa6176130ce0e  Continuous/D2FirstCall.lean
+f17b626ff29d727d68b5eaca0096c2d1bb1ab8350113aec874f2c2ec18513037  Continuous/D2FirstCache.lean
+bdf6fbfc5795274a19f2f5e24336813320afa08be71e3ddb3062ff0723e05644  Continuous/D2FirstBatch.lean
+d9e7c64b6c5ac453a3b2d3c8f811adcca4c731d708d73a20350069284f13b50d  Continuous/D2FirstAllocation.lean
+19f5f22a307d57f755874befecc5dee2316f1ac1b94544f1705973b74989ff18  Continuous/D2FirstReading.lean
+9c5ed7c897ea4d29cbe413edb8ff013586a25b0c1dd09b086ef79e366fa80d80  Continuous/D2FirstCallers.lean
+d53104db6f86c737c7b7df1e22942b4d30f5d06732f173e847b233113dc31ca5  Continuous/D2FirstBlocks.lean
+d401a7504d7a9874cb750cf19de7ee49bcedd440b846d52355de1d5dfa64633e  Continuous/D2FirstPairs.lean
+8307417f755682b72ce7f66eb22e65787317c995d97bf34401806bdd143ae5ca  Continuous/D2FirstCompilation.lean
+5124d478c4ed85a88f359bddccad36e17be8cd2dabbe122de3dcdf9b9764c0cc  Continuous/D2FirstConsumer.lean
+6e465460630f4c7fbc58addb4e5d7f6f2623e081b28b9ef3a55594e4c0eb7c0f  Continuous/D2FirstTheta.lean
+7f52b1e6b54e26480689c70486a5472b0959b376e3ba34cc74df2426a8b586d1  Continuous/D2SecondPort.lean
+c2902d8f2188c3b85c94203f1c343dcf052dd06b4dd2f363984740d1555e4357  Continuous/D2SecondOrder.lean
+acae2f5d8b2855f52eed8c1e0833d76b88612de44f6a76b152748d037e130f50  Continuous/D2SecondLeg.lean
+888f1dd5ede59025e3cf811d48593da99936a8b450bc2bd4f896b439e2e67bcd  Continuous/D2SecondLegPort.lean
+af8d44cf5e0cc713639cc773e47373183db5431d467e19cd91f626637cfbac68  Continuous/D2SecondCall.lean
+fde5963d0401f7f2d2b5654606088978cfb3880b5a825a5a90ef6506bbf143de  Continuous/D2SecondCache.lean
+6076ec694e6b081517e96920b28e6cffae2777ee7045d8e70365d59c4c4e3a8f  Continuous/D2SecondBatch.lean
+afb4af5d4aa97407c3695f8665a3f583721169deeffc118d9801114e4bf545f5  Continuous/D2SecondAllocation.lean
+5073f1c6bbe0fdc4f6667deddee56d8c2c7d34189d144ca3aaeff76b7ce2555a  Continuous/D2SecondReading.lean
+c214154d1e64620b35c02288a1f338c9bb57c592293421aa4659e1fcc2519c6a  Continuous/D2SecondCallers.lean
+ac56469aa8f391ed2b53d737967cb5a795a8ce73be577b23604427c691dc5f2c  Continuous/D2SecondBlocks.lean
+76aeb8a5a7a4e66720ea8a4151e883db8229671a4757b5780e5bcf84f9bd0dcd  Continuous/D2SecondPairs.lean
+1b0d7d6ee3baf883c26b6d595de187422c68b23bdefa1e7eb5be178dc8350cff  Continuous/D2SecondCompilation.lean
+989d46605b8a8a95c39d81e190efc62cefae797888b29c05d7ac5ee2bb5b1184  Continuous/D2SecondConsumer.lean
+b311a74351ce769fd890fc4d85d8890932a688dca0bbdd26d25e00d73b513ee2  Continuous/D2SecondTheta.lean
+6f36552b6f95d8e9b63bbfdd02a1cc403759b0cf196bcb1e751a5886beafd245  Continuous/D2ReciprocalTurn.lean
+1624e57275cb474f270c6f6a6cde4c6e0427f7b96e6bc555e2014c372e5a4902  Continuous/D2ExteriorTurn.lean
+a13ab6091d0e04b0586f78257c6a4fb27ba37e78d92619e6c26e06b4b30cd613  Continuous/D2DisjointExterior.lean
+a01482c9a6c2e337459b3e1da48cc46d6646da146fa08302377745c9cdc8bde4  Continuous/D2DisjointTripods.lean
+4a09835a7e29a37fa1b3c59e9f8e1e8b19c9cbc7d43605afbec635ed4cdae316  Continuous/D2PairPaths.lean
+f0663c9afa233fe8f7b167cc8adbc4e36e69634ad69e37f90fd3ac383c597469  Continuous/D2PairCrossRays.lean
+982ede9a7b5a61c43c5ad685e38ea0e6dccf44570a76017f90d156ab5c537863  Continuous/D2PairCross.lean
+ef8250c960a7d7d9e2cf112bb73b76dea5345b16794d6dbdebc56381c3863730  Continuous/D2PairSides.lean
+b3213673567aba1850d32b37576e8de6ea51832755bc3c8bdf0635d98b9a7b19  Continuous/D2PairGates.lean
+7b4e9f6a098bd7a2f475a5f9c2f068eb283527e149517aa2f64bd8a6c2b024f4  Continuous/D2PairXNOR.lean
+006d333e648efe07fc6484bc6ecadf133f5a97312a83cab2a977e04f815990af  Continuous/D2PairStep.lean
+f7b9a2439d98d953ed7eec336b1c52bd4d8e8543a608b86d46382a0c4a9ba480  Continuous/D2PairTrace.lean
+657fc50cd82fa027d794552c5f91d76be0c1f687198f83c770955a8df37e447b  Continuous/D2PairMeets.lean
+362a4df7e7ef796c80e8a5b143b9043a311dd46f9f2666279fe952197fc048d6  Continuous/D2PairBanks.lean
+8a9ddb20ec78579ac6d142d79f8a65423ca2c2a49af7c19eb0fbac058e1ea25a  Continuous/D2PairBounds.lean
+a6b03f9d0ed80d40b4d4adb8e0256c7d12ed070ceaee4d4be494aa0805d658c1  Continuous/D2PairInput.lean
+31d06906a9647c6470ee4521073f683d0e8b2c8961d1dcd7e8817decc321a3f0  Continuous/D2PairQueries.lean
+3a17f7047ef665acb4e8f98abea085b222b83311f4bdaa965aa42c9e0a958529  Continuous/D2PairSolve.lean
+b26de50d53391b89d62545a8bf9ab0471fd4221d235db97c4dd46ceaba0433d9  Continuous/D2PairLoop.lean
+1196bc9b4deb0370a5a20181ec568287c067bd1b5411d7e68fd71ae1ef18395a  Continuous/D2PairFamily.lean
+5f11cb831d7e1004337853ee312a00f7cb6663d6611731901312b6294c2b91bb  Continuous/D2PairCompilation.lean
+4e650b6276b0d4475308f6a5bbdf1d63c7a49ff7b16583e761266f945abe4d75  Continuous/D2PairTheta.lean
+e92b672b48a9fec13ef535e312e55b253c50565ac2aa4f01f29b2dc667ee2e79  Continuous/D2Audit.lean
+
+SHA-256 de los ejemplos y los programas de comprobación
+b7993447173f1c079e19064c331265ff04f2e495242641893d52c21347a88496  tests/CheckD2Geometry.lean
+a799f5e371c31ecc3830e963f76eca221d08e74bcea02667a05795bc14e075d1  tests/CheckD2Polygon.lean
+34e1792e3fc0db364c2e8822391b3710644a48f2f3566a53a1cc4588ed8c5dc0  tests/CheckD2Bands.lean
+1bb079a7fe3b6544cb1188ba7f89632b51a401098130ab2f15f00a1d1b92b05b  tests/CheckD2Ports.lean
+fad2b5446b2a8cf5f959f3078776ccccaa3e7d004ac80aab6f07ea9622f88a78  tests/CheckD2Regularization.lean
+660894ff8fb9e64737e31fdc7cafb1748fbd2663791c418f4bbc2cb6f7a0ed64  tests/CheckD2ChordGeometry.lean
+021cb537e2d5c113a8dbfe07b94fc14f85ede19508712e6bd9768ec8dec2d262  tests/CheckD2Fields.lean
+1bf668a06ae2a1fcb32e0c2cafdec0ce1e44fbc26b5f0f1efe3b289874a38985  tests/CheckD2Tables.lean
+b5f573a08b498f1e9423b8891e5485da00eb58c4134d8aeb08cb2529e5f2a61d  tests/check_d2_fields.py
+bbd1c9e5aaa9e2d542135f34546d58409939973234e620466da39b49dcdc511f  tests/CheckD2MeetGeometry.lean
+7f7f8ba40afaea9c688b83fdffb85ffc9a6e4ab2ed1e6119de726ffdece0c048  tests/check_d2_meets.py
+b59db80448834595a32e3343b8eacd4c63d7eeb6167a6b51ddf2843d5d397eba  tests/CheckD2Meets.lean
+8ca31a74b7fe15c1c960cf7f070db605bb28dac9581ac5e48fd3952074953720  tests/CheckD2FirstGeometry.lean
+7bf8f06dc069aa53b2babed2db90c3d576910121c7e9790ad77d1bec66c90092  tests/CheckD2Arc1.lean
+f71151bf257b4bbd3f27b6b879441d52b8022bfe225d5a174ece592434d7f57f  tests/check_d2_arc1.py
+5cb7940f66186bebde4bec5f341cb4ec36e402e3680f2ec416793941420c37d7  tests/CheckD2SecondGeometry.lean
+0e7d268d0bd338150d72040781222d591ed0f1da72b18fe9a25b792321958674  tests/CheckD2Arc2.lean
+7cfb9ce61c436fc951cc4ca5cf51bdcc8ba265720d8cb696e67ffe4470e7c199  tests/check_d2_arc2.py
+50b22de4adb7226497d16e5f421044cc30b0c119d284b612402c8361d78f837d  tests/CheckD2PairGeometry.lean
+bb822885b788a9f028b7b8347eaff3e9246b429d291a1eb7650c240f7bc9fb1f  tests/CheckD2Pairs.lean
+0015eb5787855a4d15a30336b52c0117164b61ef808f0f31755f06df8eeaed08  tests/check_d2_pairs.py
+
+Salida de D2Audit.lean · 918 consultas
+
+'Db666.D2Plane.exterior_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.height_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.height_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.disk_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.stretch_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.stretch_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.next_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.nonadjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.cutPath_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.cutPath_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Piece.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.one_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.two_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.proper_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Gap.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.component_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Piece.component_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.rank_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.rank_meetsChord_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.code_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Coded.queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.radial_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Chart.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Chart.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Chart.body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Chart.common_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.first_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.second_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.cut_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Adapted.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.eight_stretches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.piece_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.piece_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.bank_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.left_corner_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.right_corner_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.hub_corner_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.marked_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Marked.all_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.finite_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.ordered_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.ContinuousCrossingOrder.ParameterizedEdges.crossOrder_eq_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Db666.D2Plane.shear_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.GraphPath.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.GraphPath.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Radial.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Radial.steep_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.strict_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.StrictCones.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.no_seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.unique_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.normalized_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CutDisk.terminal_port_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.radial_vertex_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.LocalRay.vertex_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.capKey_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.capKey_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.rayCW_verticalScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.corner_capKey_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CapStar.ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HubRays.top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HubRays.bottom_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HubRays.top_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HubRays.bottom_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HubStar.fixed_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HubStar.split_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BankContact.existsUnique_of_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BankContact.mustCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Ordered.ordAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.switch_of_alternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Switch.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.switch_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.extend_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straight.local_signed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Frames.antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PositiveFrame.det_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Frames.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Compatible.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ReadsSigns.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BankContact.no_common_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ReadsSigns.signed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SignedCut.sgnAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.simultaneous_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.graph_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.StarDirections.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.StarDirections.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.simultaneous_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SignedCut.literals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.timeRank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.pattern_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.oriented_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Move.homeo_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Move.blend_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Word.homeo_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Word.blend_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Word.local_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Word.regular_of_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CycleCW.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CycleCW.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CycleCW.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CycleCW.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CycleCW.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CycleCW.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Word.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.linear_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.axis_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Neighbour.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.LinearOn.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.LinearOn.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.image_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.chart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.vector_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.axis_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.vector_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.vector_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Straightening.stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.poles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_polygonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.polygonal_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HingeGraph.eval_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HingeGraph.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HingeGraph.interpolate_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.HingeGraph.interpolate_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Projected.word_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Projected.straightening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Retiming.word_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Retiming.safe_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Retiming.segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MonotonePath.Covers.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MonotonePath.axisWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.LinearOn.oneMove_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.refine_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.LinearOn.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.reblock_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CrossBlocks.reblock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.common_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.axis_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.mesh_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Consecutive.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Consecutive.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.crossing_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.meet_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.pieces_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.interior_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.meet_only_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.planarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.tubeHeight_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.tubeHeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Plane.tubeHeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.spine_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.spine_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.spine_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.LocalStar.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.distance_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Gap.proper_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandLevel.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandCut.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandLevel.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.contacts_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.small_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.LinearOn.thick_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.capsule_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.capsule_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.capsule_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.thick_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Solid.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.factor_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.factor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.push_homeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.attach_solid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Solid.interior_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chain_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chain_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.band_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.tube_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.tube_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Piece.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandCut.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandCut.piece_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.direct_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.all_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.adapted_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_sgnAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_ordAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandCut.terminal_port_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.BandStars.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.DirectBand.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.DirectBand.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CrossBlocks.band_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_adapted_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.attach_solid_isotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chain_disk_isotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Polyline.tube_homeomorph_isotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.band_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.cw_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.clock_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.onClock_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.onClock_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.clock_onClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.cycle_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.trace_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.trace_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.trace_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.angle_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.turnSum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.turnSum_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ray_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.product_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.product_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.turn_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.ray_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.germ_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.coneShrink_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.coneShrink_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.turn_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.square_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.tripod_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Adapted.owner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandCut.port_contact_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandFiber.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandFiber.spine_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandFiber.branch_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.walk_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.walk_toward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.walk_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.tripod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.point_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.DirectBand.port_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.DirectBand.finite_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.DirectBand.port_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.median' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.BandStars.cv1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.BandStars.cv2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.BandStars.top_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.BandStars.bot_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.BandStars.Reading.lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.spine_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.spine_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_hub_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.Term.depart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.Term.hub_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CrossBlocks.BandBanks.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CrossBlocks.BandBanks.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CrossBlocks.BandBanks.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CrossBlocks.BandBanks.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.Cross.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.Cross.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.Cross.ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.cases_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.key_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.key_eq_primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.Cross.key_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.Cross.same_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.Cross.key_lt_iff_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PortKey.lt_iff_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PortKey.cw_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PortKey.cw_first_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PortKey.cw_second_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.sorted_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.encoder_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.unwrap_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.slot_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.eight_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.eight_arc_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.encoder_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.banks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.order_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.order_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.order_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.no_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.shared_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.cw_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PortKey.padded_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PortKey.padded_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandPortAt.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.Tour.same_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.SameOrder.inArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_marked_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_all_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.arc_nowhere_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.arcs_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chart_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.sphere_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.c5_no_sphere_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.c5_no_parameterized_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.mem_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.meet_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.interior_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Redraw.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Redraw.thrackle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Redraw.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Redraw.vertexPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Redraw.crossingParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Redraw.crossingTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Redraw.toCrossingPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Gap.compact_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Gap.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.trims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.fine_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.disjoint_tubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.continuous_on_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Replacement.glue_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Replacement.at_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Replacement.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Replacement.polygonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.polygonal_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.splice_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.polygonize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.radial_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Gap.radial_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.RadialCut.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.RadialCut.head_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.radial_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.turn_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Arm.tripod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.stable_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.polygonal_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.polygonal_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.cross_blocks_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.local_poles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.terminal_tripod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.poles_of_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.Alternates.localFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.plane_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.crossing_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.fan_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.fan_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.fan_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.LocalFan.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ArcSystem.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Redraw.graph_homeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.polygonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.sphere_polygonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_continuous_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.crossing_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.crossing_tripod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.alternating_of_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Parabola.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Parabola.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.sign_of_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.sign_of_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.turnSign_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.turnSign_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.continuousPrimary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.theta_from_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.Axes.irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.exactArcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.polygonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.axes_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.swap_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.turn_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.rotate_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.same_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.axes_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlaneFamily.axis_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.fan_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.crossing_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.facing_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.facing_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.facing_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.facing_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.facing_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.facing_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BetweenContacts.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FacingPorts.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FacingPorts.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FacingPorts.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FacingPorts.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PlanarDrawing.DirectBand.middle_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordTime_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.oriented_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Coded.fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Coded.mid_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Coded.order_lit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Coded.read_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.contact_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.first_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.second_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.firstRank_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.secondRank_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.firstRank_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.secondRank_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.first_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.second_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordBits.eval_kinds' depends on axioms: [propext]
+'Db666.D2Geometry.chordBits_kinds' depends on axioms: [propext]
+'Db666.D2Geometry.chordCNF_iff' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.chordCNF_below' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.chordCNF_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.chordCNF_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.s₁_eq' depends on axioms: [propext]
+'Db666.D2Geometry.ChordInput.s₂_eq' depends on axioms: [propext]
+'Db666.D2Geometry.ChordInput.mem_forCut' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.forCut_sorted' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.forCut_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.second_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.used_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.le_next' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.cnf_iff' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.batch_iff' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.mem_alloc' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.alloc_unique' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.usage_cons' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.alloc_append' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.batch_append' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.alloc_bound' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.cnf_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.bits_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.batch_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.batch_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FacingPorts.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordReading.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordReading.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordReading.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordReading.factor_bit' does not depend on any axioms
+'Db666.D2Geometry.ChordReading.corner₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordReading.corner₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.values_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.clauses_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.cnf_length' depends on axioms: [propext]
+'Db666.D2Geometry.ChordInput.off_mid' depends on axioms: [propext]
+'Db666.D2Geometry.ChordInput.batch_length' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.alloc_owner' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordInput.batch_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.ranked_of_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.inArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.marked_chord_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordInput.no_two_corners' depends on axioms: [propext]
+'Db666.D2Geometry.ChordTable.Realizes.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.theta_chords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Two.between_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.not_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.mem_openArc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.openArc_eq_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.between_iff_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.between_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.between_and_outside_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.meetsBy_rank' does not depend on any axioms
+'Db666.D2Geometry.Coded.meets_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.first_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.second_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.ext_key' does not depend on any axioms
+'Db666.D2Geometry.MeetInput.edge_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.key_ne_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.reverse_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.ofChord_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.residual_of_leg' depends on axioms: [propext]
+'Db666.D2Geometry.MeetInput.ofEdges_eq_some_iff' does not depend on any axioms
+'Db666.D2Geometry.MeetInput.ofEdges_isSome_iff' does not depend on any axioms
+'Db666.D2Geometry.MeetInput.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.cross_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.first_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.second_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.meetCNF_iff' depends on axioms: [propext]
+'Db666.D2Geometry.MeetInput.cnf_iff' depends on axioms: [propext]
+'Db666.D2Geometry.MeetInput.le_next' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.MeetInput.cnf_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.bit_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.cnf_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.gates_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.hit' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.miss' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.stores' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.other' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.repeat_call' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.good_empty' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.MeetCache.step_iff' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.Good.step_ok' depends on axioms: [propext]
+'Db666.D2Geometry.MeetInput.by_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.value_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.point_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.cached_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.allocated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.run_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.run_keys' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.persists' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.run_stores' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.same_literal' depends on axioms: [propext]
+'Db666.D2Geometry.MeetCache.run_iff' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.MeetCache.run_good' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.MeetCache.step_le' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.MeetCache.step_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.step_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.fresh_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.fresh_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.run_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.run_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.original_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.original_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.time_redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.point_redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.open_redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetInput.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetBlock.sameCut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetBlock.plan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetBlock.ready_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetBlock.before_iff' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.MeetBlock.check_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetBlock.ready_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetBlock.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetBlock.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetBlock.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.Interprets.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.theta_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.first_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.slot₁_injective' depends on axioms: [propext]
+'Db666.D2Geometry.FirstPort.point_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.kind_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.key_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.cases_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.firstIndex_cv₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.index_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.corner_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.corner_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstPort.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.ofVertex_eq_some' does not depend on any axioms
+'Db666.D2Geometry.FirstLeg.domain' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstLeg.bank_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.active_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.consumer_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.inactive_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.inactive_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.consumer_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstLeg.base_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.first_bank_of_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.first_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.first_leg_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.first_bank_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.first_bank_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.first_bank_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.FirstEntry.from_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.first_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.first_leg_active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.first_leg_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCall.query_eq' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCall.gate_iff' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCall.gate' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCall.direct' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCall.cnf_length' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCall.same' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.hit' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.miss' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.direct' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.output' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCache.stores' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.other' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.repeat_call' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCache.good_empty' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCache.step_iff' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.Good.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.run_keys' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.run_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.persists' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.run_output' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCache.run_stores' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.same_effective' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.same_literal' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCache.repeat_output' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCache.run_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.scheduled_cons' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.step_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.step_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.fresh_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.fresh_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.run_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.run_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.run_preserves_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCall.bit_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCall.forward_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCall.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCall.cached_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.active_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.leg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.avoids_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.ready_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.before_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.check_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.block_ready_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.ready_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.fullPairs_iff' depends on axioms: [propext]
+'Db666.D2Geometry.FirstBlock.field_cut' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstBlock.mem_pairs' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstBlock.rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.pair_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstBlock.no_duplicate_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.first_block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsFirst.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsFirst.owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsFirst.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsFirst.every_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsFirst.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.LegReading.consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsFirst.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.first_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.theta_arc1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.second_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.slot₂_injective' depends on axioms: [propext]
+'Db666.D2Geometry.SecondPort.point_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.kind_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.key_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.cases_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.secondIndex_cv₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.index_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.corner_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.corner_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondPort.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.ofVertex_eq_some' does not depend on any axioms
+'Db666.D2Geometry.SecondLeg.domain' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondLeg.bank_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.active_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.both_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.guard_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.one_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.consumer_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.inactive_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.inactive_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.consumer_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondLeg.base_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_bank_of_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_leg_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.second_bank_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.second_bank_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.second_bank_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.SecondEntry.from_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.second_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_leg_active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_leg_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCall.query_eq' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCall.gate_iff' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCall.gate' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCall.direct' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCall.cnf_length' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCall.same' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.hit' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.miss' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.direct' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.output' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCache.stores' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.other' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.repeat_call' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCache.good_empty' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCache.step_iff' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.Good.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.run_keys' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.run_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.persists' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.run_output' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCache.run_stores' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.same_effective' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.same_literal' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCache.repeat_output' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCache.run_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.scheduled_cons' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.step_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.step_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.fresh_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.fresh_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.run_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.run_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.run_preserves_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCall.bit_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCall.forward_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCall.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCall.cached_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_active_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_leg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.ready_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.before_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.check_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.block_ready_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.first_ready_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.ready_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.fullPairs_iff' depends on axioms: [propext]
+'Db666.D2Geometry.SecondBlock.field_cut' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondBlock.mem_pairs' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondBlock.rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.pair_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondBlock.no_duplicate_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsSecond.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsSecond.owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsSecond.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsSecond.every_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsSecond.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsSecond.both_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.SecondLegReading.consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.InterpretsSecond.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.second_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.theta_arc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.recip_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Tripod.exterior_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.exterior_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.exterior_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.square_exterior_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.BandChart.exterior_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.disjoint_connector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.disjoint_tripods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.stored_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.run_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.unique_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.inter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.endpoint_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.four_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CrossBlocks.ray_toward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.CrossBlocks.cycle_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.split_tripod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.half_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.half_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.half_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.half_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.half_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.half_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.half_toward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.cross_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.path_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.disjoint_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MiddleChord.crossing_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.pairCrossing_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.pairCrossing_alloc' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.pairCrossing_events' depends on axioms: [propext]
+'Db666.D2Geometry.pair_prefix' does not depend on any axioms
+'Db666.D2Geometry.extend_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.extend_pair_dependent' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairXNOR.mem_literals' depends on axioms: [propext]
+'Db666.D2Geometry.PairXNOR.literal_output' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairXNOR.split_sign' depends on axioms: [propext]
+'Db666.D2Geometry.PairXNOR.chain_sign' depends on axioms: [propext]
+'Db666.D2Geometry.PairXNOR.sign_product' depends on axioms: [propext]
+'Db666.D2Geometry.PairXNOR.chain_valid' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairXNOR.valid' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairXNOR.extend_product' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairXNOR.pair_factors' does not depend on any axioms
+'Db666.D2Geometry.meetOperand_eval' does not depend on any axioms
+'Db666.D2Geometry.meetOperand_below' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.ChordTable.PairBits.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.PairBits.dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.PairBits.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.PairBits.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.ready_empty' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.MeetCache.value_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.Ready.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.MeetCache.Ready.issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.ready_empty' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.FirstCache.Ready.lift' depends on axioms: [propext]
+'Db666.D2Geometry.FirstCache.Ready.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.FirstCache.Ready.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.ready_empty' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.SecondCache.Ready.lift' depends on axioms: [propext]
+'Db666.D2Geometry.SecondCache.Ready.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.SecondCache.Ready.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.gate_clauses_below' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.direct_below' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.pairCrossing_term_below' depends on axioms: [propext]
+'Db666.D2Geometry.PairQueries.Below.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairQueries.Below.dependent' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.pair_agree' does not depend on any axioms
+'Db666.D2Geometry.pair_bit_mono' does not depend on any axioms
+'Db666.D2Geometry.PairState.initial_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairState.Ready.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairState.Input.owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairState.Input.guest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairState.Input.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairState.Input.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairState.Input.arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairQueries.Sound.memberships' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairOutput.Solved.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairQueries.Sound.dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairQueries.Sound.gated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairQueries.Sound.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairState.Input.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairState.Input.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairCut.Job.left' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairCut.Job.right' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairCut.Job.same' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairCut.mem_pairs' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairCut.pair_present' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairCut.pairs_sorted' depends on axioms: [propext, Quot.sound]
+'Db666.D2Geometry.PairCut.pairs_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairCut.loop_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairCut.run_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairCut.loop_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairCut.run_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairFamily.run_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairFamily.runs_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairFamily.cnf_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairFamily.run_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairFamily.run_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairFamily.archivedCuts_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairFamily.archivedCuts_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.PairFamily.mem_archivedCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.step_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.cut_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.ChordTable.pairs_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.theta_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.theta_archived_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.D2Geometry.Concrete.theta_order_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

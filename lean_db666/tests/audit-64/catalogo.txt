@@ -1,0 +1,7 @@
+variables 23 assignments 8388608 inside 1918592 multiple 81920
+split 84 literal 67 block 11
+split 84 literal -67 block 9
+split 246 literal 4 block 61
+split 246 literal -4 block 37
+blocks 64 whole 169 split 2 branches 173
+block 26 CNF 8a01e47db0e1846f4fdeb231323bd62d557b5af5a9d21fd6db49496d122977f2

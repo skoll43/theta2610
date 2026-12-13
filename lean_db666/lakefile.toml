@@ -1,0 +1,18 @@
+name = "db666_verify"
+version = "0.1.0"
+defaultTargets = ["Db666Verify", "lrat_check", "lrat_check_fast", "tcut_check_fast"]
+
+[[lean_lib]]
+name = "Db666Verify"
+
+[[lean_exe]]
+name = "lrat_check"
+root = "Db666Verify.LratCli"
+
+[[lean_exe]]
+name = "lrat_check_fast"
+root = "Db666Verify.LratCliFast"
+
+[[lean_exe]]
+name = "tcut_check_fast"
+root = "Db666Verify.TCutCliFast"

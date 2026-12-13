@@ -1,0 +1,73 @@
+Thrackle Θ(2,6,10) · Realización de Reidemeister III · 12 de diciembre de 2026
+Lean 4.36.0 · Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+alonamaloh/schoenflies-lean · 05a43d29cde026618777db3d4e4316204ccca237
+
+Resultado verificado
+  Db666.D2Geometry.Concrete.theta_sat_r3 y Db666.R3.sat
+  Para todo dibujo en la esfera concreta existe un modelo de R3.fullPrefix.
+  El teorema no toma como argumento un movimiento, el ajuste de los cortes,
+  una hipótesis de Schönflies ni una refutación SAT. R3.normalized_chart
+  obtiene un dibujo orientado normal y un modelo que concuerda en las
+  1.938 variables primarias del dibujo final. Se conservan los 132 signos
+  de la carta inicial orientada. El orden de cruces puede cambiar.
+  R3.normal_representative da una secuencia de hasta 508 pasos.
+
+  R3.free_redraw y R3.free_flip permiten ambas direcciones del intercambio.
+  R3.extend_alignment conserva todas las marcas de la frontera superior y
+  proporciona seis cortes compatibles en un entorno elegido en la prueba.
+  R3.straightening y R3.fit_at_minimum se deducen directamente.
+  R3.checked_normal sigue condicionado a la selección de signos, el resto
+  de las cláusulas, la disposición de la base y sus refutaciones por hoja.
+
+Comprobaciones de esta etapa
+  Respecto a Thrackle-R3-Schonflies.zip se añadieron 27 módulos continuos,
+  External/R3Theorem.lean y tests/CheckR3Realization.lean. Se actualizaron
+  D2Audit y los dos scripts de comprobación. Se verificó el orden de los
+  447 módulos continuos y que D2Audit importa transitivamente los otros 446.
+  Compilación con advertencias como errores y leanchecker individual sobre
+  los 27 módulos nuevos, D2Audit, los 3 módulos del puente de Schönflies y
+  las 3 suites de regresión. Total de 34 reproducciones en esta etapa.
+  Los 27 teoremas de regresión pasaron. La nueva suite incluye ambas vías
+  a la implicación SAT, por movimiento y por potencial mínimo.
+
+  Se ejecutó la fase de integración final de check_r3_schoenflies.sh
+  reutilizando las bibliotecas compiladas. Se volvió a importar R3Theorem
+  en otro proceso y se comprobaron las firmas públicas. Se reutilizaron
+  los 419 módulos continuos sin cambios, el núcleo finito, Mathlib y los
+  128 módulos adaptados de Schönflies de la etapa anterior. No se hizo una
+  reconstrucción integral en limpio. Véase Auditoria-schonflies.txt para
+  la procedencia y la comprobación previa de la dependencia externa.
+
+Axiomas
+  D2Audit incluye 2.017 consultas, 111 nuevas. En 39 casos no se necesita
+  ningún axioma. En los 1.978 restantes aparecen solo subconjuntos de
+  propext, Classical.choice y Quot.sound. Se controlaron también las
+  14 consultas de R3SchoenfliesProof, las 17 de R3Theorem y las 27 de
+  las regresiones. Ninguna reporta sorryAx ni axiomas ajenos a la lista.
+
+Fórmula
+  Se regeneró y cotejó el prefijo con CheckR3.lean y check_r3.py.
+  Coincide byte por byte con la reconstrucción independiente y con el
+  archivo del prefijo anterior al descomprimirlo. Se rechazaron también
+  alteraciones deliberadas en la disposición, literales e identificadores.
+  103.130 variables · 484.753 cláusulas · 508 triples · 19.348 bloqueadores
+  SHA-256 del prefijo DIMACS sin comprimir
+  b996a4f6fb4d1f70630d79feace950e1b492a53a2acdb4dedd92309db7ef2532
+  SHA-256 de la entrada con las 28 cláusulas de simetría adicionales
+  c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2
+
+Alcance
+  La prueba de Lean trata la fórmula generada. El cotejo con el archivo
+  es ejecutable. Quedan la selección para simetría, los 119.449 cortes T
+  externos y el enlace con las refutaciones de las 293 hojas. Esas
+  refutaciones no se ejecutaron aquí. La inexistencia global sigue abierta
+  en esta formalización.
+
+Registros en tests/audit-r3-final
+  enunciados.txt     Firmas obtenidas al importar el módulo final
+  continuos.txt      Consultas completas de D2Audit
+  puente.txt         Consultas del puente y de los teoremas finales
+  regresiones.txt    Consultas de las tres suites de R-III
+  replay.txt         Lista de módulos reproducidos en esta etapa
+  formulas.txt       Cotejo Lean y Python y pruebas de mutación
+  fuentes.sha256     Huellas de fuentes y scripts comprobados

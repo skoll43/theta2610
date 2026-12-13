@@ -1,0 +1,82 @@
+Db666.D2Geometry.Concrete.theta_live_tree
+  (U : Db666.TopologicalS2Thrackle Db666.D2Geometry.Concrete.model Db666.theta2610SimpleGraph) :
+  ∃ p ∈ Db666.ThetaT.LBatch.liveTree, ∃ a, Db666.ThetaT.Model a ∧ Db666.cubeSat a p.2 = true
+Db666.D2Geometry.Concrete.theta_reduced
+  (U : Db666.TopologicalS2Thrackle Db666.D2Geometry.Concrete.model Db666.theta2610SimpleGraph)
+  (found : Db666.ThetaT.LBatch.inputsOK = true) :
+  ∃ p ∈ Db666.ThetaT.LBatch.pending, ∃ a, Db666.ThetaT.Model a ∧ Db666.cubeSat a p.2 = true
+Db666.D2Geometry.Concrete.theta_pending
+  (U : Db666.TopologicalS2Thrackle Db666.D2Geometry.Concrete.model Db666.theta2610SimpleGraph)
+  {ws : List Db666.TCutWitness} (cuts : Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true)
+  (found : Db666.ThetaT.LBatch.present Db666.ThetaT.LBatch.certificates (Db666.ThetaT.generated ws) = true) :
+  ∃ p ∈ Db666.ThetaT.LBatch.pending, ∃ a, Db666.fastDbEval a (Db666.appendCubeUnitsFast (Db666.ThetaT.generated ws) p.2)
+Db666.ThetaT.star_implication {a : Db666.Assign} (sat : Db666.CNF.eval a Db666.ThetaSym.fullPrefix = true) :
+  a 15 = true → a 20 = true
+Db666.ThetaT.star_count :
+  List.map Prod.fst (List.filter (fun p => Db666.ThetaT.starBlocked p.2) Db666.theta2610IndexedLeaves293) =
+      Db666.ThetaT.starLeaves ∧
+    Db666.ThetaT.starLeaves.length = 26 ∧
+      Db666.ThetaT.starLeaves.Nodup ∧
+        (Db666.theta2610IndexedLeaves293.all fun p =>
+            Db666.ThetaT.starLeaves.contains p.1 == Db666.ThetaT.starBlocked p.2) =
+          true
+Db666.ThetaT.dTwo_sat {a : Db666.Assign} (sat : Db666.CNF.eval a Db666.ThetaSym.fullPrefix = true) :
+  Db666.CNF.eval a Db666.ThetaT.dTwoClauses = true
+Db666.ThetaT.dTwo_count :
+  Db666.ThetaT.dTwoLeaves.length = 55 ∧
+    Db666.ThetaT.dTwoLeaves.Nodup ∧
+      (List.filter (fun p => Db666.ThetaT.dTwoBlocked p.2) Db666.theta2610IndexedLeaves293).length = 55 ∧
+        (Db666.theta2610IndexedLeaves293.all fun p =>
+            Db666.ThetaT.dTwoLeaves.contains p.1 == Db666.ThetaT.dTwoBlocked p.2) =
+          true
+Db666.ThetaT.LRup.check_sound (db : Db666.ClauseDB) (steps : List Db666.LratStep)
+  (ok : Db666.ThetaT.LRup.check db steps = true) (a : Db666.Assign) : Db666.dbEval a db = true → False
+Db666.ThetaT.LBatch.six_valid : Db666.verifyAllTCuts Db666.ThetaT.graphs Db666.ThetaT.LBatch.six = true
+Db666.ThetaT.LBatch.sparse_sat {a : Db666.Assign} (base : Db666.CNF.eval a Db666.ThetaSym.fullPrefix = true)
+  (parity : Db666.SatisfiesAllTris a Db666.ThetaT.graphs) : Db666.fastDbEval a Db666.ThetaT.LBatch.sparse
+Db666.ThetaT.LBatch.direct_count :
+  (List.filter Db666.ThetaT.LBatch.blocked Db666.theta2610IndexedLeaves293).length = 81 ∧
+    Db666.ThetaT.LBatch.liveTree.length = 212 ∧
+      (Db666.theta2610IndexedLeaves293.all fun p => !(Db666.ThetaT.starBlocked p.2 && Db666.ThetaT.dTwoBlocked p.2)) =
+        true
+Db666.ThetaT.LBatch.checked : List.all Db666.ThetaT.LBatch.certificates Db666.ThetaT.LBatch.Certificate.valid = true
+Db666.ThetaT.LBatch.partition :
+  List.length Db666.ThetaT.LBatch.certificates = 39 ∧
+    (List.map (fun c => c.item.1) Db666.ThetaT.LBatch.certificates).Nodup ∧
+      (List.all Db666.ThetaT.LBatch.certificates fun c => Db666.ThetaT.LBatch.liveTree.contains c.item) = true ∧
+        Db666.ThetaT.LBatch.pending.length = 173 ∧
+          (List.map Prod.fst Db666.ThetaT.LBatch.pending).Nodup ∧
+            Db666.ThetaT.LBatch.pending =
+              List.filter (fun p => !Db666.ThetaT.LBatch.covered Db666.ThetaT.LBatch.certificates p)
+                Db666.ThetaT.Core.left
+Db666.ThetaT.LBatch.of_batches (found : Db666.ThetaT.LBatch.inputsOK = true)
+  (rest :
+    ∀ item ∈ Db666.ThetaT.LBatch.pending,
+      ∃ ws,
+        Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true ∧
+          ∀ (a : Db666.Assign), ¬Db666.fastDbEval a (Db666.appendCubeUnitsFast (Db666.ThetaT.generated ws) item.2)) :
+  ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+Db666.ThetaT.LBatch.of_pending {ws : List Db666.TCutWitness} (cuts : Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true)
+  (found : Db666.ThetaT.LBatch.present Db666.ThetaT.LBatch.certificates (Db666.ThetaT.generated ws) = true)
+  (rest :
+    ∀ item ∈ Db666.ThetaT.LBatch.pending,
+      ∀ (a : Db666.Assign), ¬Db666.fastDbEval a (Db666.appendCubeUnitsFast (Db666.ThetaT.generated ws) item.2)) :
+  ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+Db666.ThetaT.LBatch.of_files {ws : List Db666.TCutWitness} {files : Db666.ThetaT.Files}
+  (ok : Db666.ThetaT.LBatch.accepted ws files = true) : ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+Db666.D2Geometry.SphereRealization.excluded_of_batch {S : Db666.S2JordanSchoenfliesModel}
+  (R : Db666.D2Geometry.SphereRealization S) {ws : List Db666.TCutWitness} {files : Db666.ThetaT.Files}
+  (ok : Db666.ThetaT.LBatch.accepted ws files = true) :
+  ¬Nonempty (Db666.TopologicalS2Thrackle S Db666.theta2610SimpleGraph)
+def Db666.ThetaT.LBatch.inputsOK : Bool :=
+Db666.ThetaT.LBatch.present Db666.ThetaT.LBatch.certificates Db666.ThetaT.LBatch.sparse
+def Db666.ThetaT.LBatch.sparse : Db666.FastClauseDB :=
+Db666.ThetaT.LBatch.addSelected (Db666.ThetaT.generated []) Db666.ThetaT.LBatch.selected
+def Db666.ThetaT.LBatch.pending : List Db666.ThetaT.LBatch.Item :=
+Db666.ThetaT.LBatch.remaining Db666.ThetaT.LBatch.liveTree Db666.ThetaT.LBatch.certificates
+def Db666.ThetaT.LBatch.accepted : List Db666.TCutWitness → Db666.ThetaT.Files → Bool :=
+fun ws files =>
+  Db666.verifyAllTCuts Db666.ThetaT.graphs ws &&
+    have db := Db666.ThetaT.generated ws;
+    Db666.ThetaT.LBatch.present Db666.ThetaT.LBatch.certificates db &&
+      Db666.ThetaT.LBatch.pending.all fun p => Db666.ThetaT.leafOK db p.2 (files p.1)

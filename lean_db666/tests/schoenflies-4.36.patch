@@ -1,0 +1,535 @@
+--- a/Schoenflies/ArcCollars.lean
++++ b/Schoenflies/ArcCollars.lean
+@@ -361,7 +361,7 @@
+     · exact h2 (A.vertex_inj h)
+ 
+ /-- The trimmed core of edge `i`: the points at distance at least `lam` from both endpoints. -/
+-def trimmed (A : PolyArc n) (i : ℕ) (lam : ℝ) : Set Plane :=
++noncomputable def trimmed (A : PolyArc n) (i : ℕ) (lam : ℝ) : Set Plane :=
+   A.pt i '' Set.Icc lam (A.len i - lam)
+ 
+ theorem pt_mem_trimmed {lam : ℝ} (hc : c ∈ Set.Icc lam (A.len i - lam)) :
+@@ -502,47 +502,47 @@
+ /-! ### The four families of blocks -/
+ 
+ /-- The left block of edge `i`. -/
+-def blockL (i : ℕ) : Set Plane :=
++noncomputable def blockL (i : ℕ) : Set Plane :=
+   strip (A.vertex i) (A.tang i) S.lam (A.len i - S.lam) 0 S.rho
+ 
+ /-- The right block of edge `i`. -/
+-def blockR (i : ℕ) : Set Plane :=
++noncomputable def blockR (i : ℕ) : Set Plane :=
+   strip (A.vertex i) (A.tang i) S.lam (A.len i - S.lam) (-S.rho) 0
+ 
+ /-- The full tube of edge `i`: the trimmed edge thickened by `rho` on both sides. -/
+-def tube (i : ℕ) : Set Plane :=
++noncomputable def tube (i : ℕ) : Set Plane :=
+   strip (A.vertex i) (A.tang i) S.lam (A.len i - S.lam) (-S.rho) S.rho
+ 
+ /-- The left sector at the interior vertex `vertex (i + 1)`. -/
+-def sectorL (i : ℕ) : Set Plane :=
++noncomputable def sectorL (i : ℕ) : Set Plane :=
+   cone (A.vertex (i + 1)) (arcCCW (A.tang (i + 1)) (A.back i)) S.R
+ 
+ /-- The right sector at the interior vertex `vertex (i + 1)`. -/
+-def sectorR (i : ℕ) : Set Plane :=
++noncomputable def sectorR (i : ℕ) : Set Plane :=
+   cone (A.vertex (i + 1)) (arcCCW (A.back i) (A.tang (i + 1))) S.R
+ 
+ /-- The `k`-th link of the left chain: the block of edge `0` to start with, and thereafter the
+ sector at `vertex k` glued to the block of edge `k`. Consecutive links overlap in the block of
+ the earlier edge, which is what makes the union connected. -/
+-def chainL (T : ArcStrip A D K) : ℕ → Set Plane
++noncomputable def chainL (T : ArcStrip A D K) : ℕ → Set Plane
+   | 0 => T.blockL 0
+   | (k + 1) => T.sectorL k ∪ T.blockL (k + 1)
+ 
+ /-- The `k`-th link of the right chain. -/
+-def chainR (T : ArcStrip A D K) : ℕ → Set Plane
++noncomputable def chainR (T : ArcStrip A D K) : ℕ → Set Plane
+   | 0 => T.blockR 0
+   | (k + 1) => T.sectorR k ∪ T.blockR (k + 1)
+ 
+ /-- The left track of the collar. -/
+-def sideL : Set Plane := ⋃ k, ⋃ (_ : k ≤ n), S.chainL k
++noncomputable def sideL : Set Plane := ⋃ k, ⋃ (_ : k ≤ n), S.chainL k
+ 
+ /-- The right track of the collar. -/
+-def sideR : Set Plane := ⋃ k, ⋃ (_ : k ≤ n), S.chainR k
++noncomputable def sideR : Set Plane := ⋃ k, ⋃ (_ : k ≤ n), S.chainR k
+ 
+ /-- The collar: the union of the edge tubes and the balls about the interior vertices. Unlike
+ the closed case it is *not* a neighbourhood of the whole arc — it stops short of the two
+ endpoints — and it is manifestly open. -/
+-def nbhd : Set Plane :=
++noncomputable def nbhd : Set Plane :=
+   (⋃ i, ⋃ (_ : i ≤ n), S.tube i) ∪ (⋃ i, ⋃ (_ : i < n), ball (A.vertex (i + 1)) S.R)
+ 
+ theorem mem_blockL_iff : x ∈ S.blockL i ↔
+@@ -1432,7 +1432,7 @@
+ exported, not existentially packaged: `nbhd`, `sideL` and `sideR` are definitions with an API
+ of their own, and `Schoenflies.ArcStrip.sideL_disjoint_sideR` and
+ `Schoenflies.ArcStrip.isOpen_sideL` are two clauses of Lemma 1.8 (b) that the record drops. -/
+-def collar : ArcCollar D A.carrier K where
++noncomputable def collar : ArcCollar D A.carrier K where
+   nbhd := S.nbhd
+   left := S.sideL
+   right := S.sideR
+--- a/Schoenflies/ArcComplement.lean
++++ b/Schoenflies/ArcComplement.lean
+@@ -210,7 +210,8 @@
+   (overlayPieces pieces points).finite_toSet.subset fun _ hQ => hQ.1
+ 
+ theorem squareGraph_le : squareGraph pieces points c r ≤ overlayGraph pieces points :=
+-  segGraph_mono fun _ hQ => hQ.1
++  segGraph_mono (S := squareEdges pieces points c r)
++    (T := {Q | Q ∈ overlayPieces pieces points}) fun _ hQ => hQ.1
+ 
+ instance squareGraph_finite : Graph.Finite (squareGraph pieces points c r) :=
+   segGraph_finite squareEdges_finite
+--- a/Schoenflies/ArcComplementPrep.lean
++++ b/Schoenflies/ArcComplementPrep.lean
+@@ -1000,7 +1000,7 @@
+ /-! ## Part 4: nonadjacent subarcs are at positive distance -/
+ 
+ /-- The `i`-th subarc of the even partition of an arc into `n` pieces. -/
+-def subarcCell (α : ℝ → Plane) (n i : ℕ) : Set Plane :=
++noncomputable def subarcCell (α : ℝ → Plane) (n i : ℕ) : Set Plane :=
+   α '' Icc (sample n i) (sample n (i + 1))
+ 
+ theorem isCompact_subarcCell {α : ℝ → Plane} (hα : ContinuousOn α I) {n i : ℕ}
+--- a/Schoenflies/BoundaryContinuity.lean
++++ b/Schoenflies/BoundaryContinuity.lean
+@@ -179,7 +179,7 @@
+   have hRclosed : IsClosed R := by
+     refine (Graph.finite_vertexSet (G := G)).isCompact.isClosed.union ?_
+     refine (Set.Finite.isCompact_biUnion ?_
+-      fun f hf => h.isDrawing.isCompact_edgeArc hf.1).isClosed
++      (by exact fun f hf => h.isDrawing.isCompact_edgeArc hf.1)).isClosed
+     exact (Graph.finite_edgeSet (G := G)).subset fun f hf => hf.1
+   have hcover : pointSet G drawing ⊆ edgeArc drawing e ∪ R := by
+     rintro p (hv | hp)
+@@ -274,7 +274,7 @@
+ theorem isClosed_interiorPart [G.Finite] (h : IsDrawing G drawing) :
+     IsClosed (interiorPart G drawing D) := by
+   refine ((Graph.finite_vertexSet (G := G)).inter_of_left D).isCompact.isClosed.union ?_
+-  refine (Set.Finite.isCompact_biUnion ?_ fun e he => h.isCompact_edgeArc he.1).isClosed
++  refine (Set.Finite.isCompact_biUnion ?_ (by exact fun e he => h.isCompact_edgeArc he.1)).isClosed
+   exact (Graph.finite_edgeSet (G := G)).subset fun e he => he.1
+ 
+ /-- The union of a subset of `Λ` with the closed edges meeting it. The blueprint attaches the
+@@ -289,7 +289,7 @@
+ theorem isClosed_attachEdges [G.Finite] (h : IsDrawing G drawing) {S : Set Plane}
+     (hS : IsClosed S) : IsClosed (attachEdges G drawing S) := by
+   refine hS.union ?_
+-  refine (Set.Finite.isCompact_biUnion ?_ fun e he => h.isCompact_edgeArc he.1).isClosed
++  refine (Set.Finite.isCompact_biUnion ?_ (by exact fun e he => h.isCompact_edgeArc he.1)).isClosed
+   exact (Graph.finite_edgeSet (G := G)).subset fun e he => he.1
+ 
+ namespace IsStageOn
+@@ -575,7 +575,7 @@
+       · exact hbnb
+     have hfin : (Sum.inl '' (V(G) ∩ D) ∪ Sum.inr '' EE : Set (Plane ⊕ β)).Finite :=
+       (((Graph.finite_vertexSet (G := G)).inter_of_left D).image _).union
+-        (((Graph.finite_edgeSet (G := G)).subset fun e he => he.1).image _)
++        (((Graph.finite_edgeSet (G := G)).subset (by exact fun e he => he.1)).image _)
+     have hApoly : ∀ i ∈ (Sum.inl '' (V(G) ∩ D) ∪ Sum.inr '' EE : Set (Plane ⊕ β)),
+         IsPolygonal (Sum.elim (fun v : Plane => ({v} : Set Plane)) (edgeArc drawing) i) := by
+       rintro (v | e) hi
+--- a/Schoenflies/CommonSubdivision.lean
++++ b/Schoenflies/CommonSubdivision.lean
+@@ -1085,7 +1085,7 @@
+       rw [CellStructure.SubdivData.outer, subdivGraph_vertexSet]
+       simp only [d.outer_isLink he, and_true, Set.setOf_eq_eq_singleton,
+         Set.image_union, Set.image_singleton, d.realizePos_newVertex]
+-      rw [Set.union_comm]
++      rw [Set.union_comm, Set.singleton_union]
+       congr 1
+       apply Set.image_congr
+       intro z hz
+--- a/Schoenflies/Concatenate.lean
++++ b/Schoenflies/Concatenate.lean
+@@ -49,11 +49,11 @@
+ /-! ### The two halves of the parameter interval -/
+ 
+ /-- The lower half of the parameter interval, where the first arc runs. -/
+-def lowerHalf : Set ℝ := Icc 0 (1 / 2)
++noncomputable def lowerHalf : Set ℝ := Icc 0 (1 / 2)
+ 
+ /-- The upper half of the parameter interval, where the second arc runs. The two halves
+ overlap in the midpoint: that is the seam. -/
+-def upperHalf : Set ℝ := Icc (1 / 2) 1
++noncomputable def upperHalf : Set ℝ := Icc (1 / 2) 1
+ 
+ theorem lowerHalf_subset_I : lowerHalf ⊆ I := Icc_subset_Icc le_rfl (by norm_num)
+ 
+--- a/Schoenflies/Endgame.lean
++++ b/Schoenflies/Endgame.lean
+@@ -115,18 +115,18 @@
+     ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, fun z hz => dif_pos hz⟩
+   · exact fun z hz => by simp only [dif_pos hz]; exact (e ⟨z, hz⟩).2
+   · exact fun w hw => by simp only [dif_pos hw]; exact (e.symm ⟨w, hw⟩).2
+-  · rw [continuousOn_iff_continuous_restrict]
+-    have heq : (S.restrict fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z) =
++  · rw [continuousOn_iff_continuous_domRestrict]
++    have heq : (S.domRestrict fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z) =
+         fun z : ↥S => (e z : Plane) := by
+       funext z
+-      simp only [Set.restrict_apply, dif_pos z.2]
++      simp only [Set.domRestrict_apply, dif_pos z.2]
+     rw [heq]
+     exact continuous_subtype_val.comp e.continuous
+-  · rw [continuousOn_iff_continuous_restrict]
+-    have heq : (T.restrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
++  · rw [continuousOn_iff_continuous_domRestrict]
++    have heq : (T.domRestrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
+         fun w : ↥T => (e.symm w : Plane) := by
+       funext w
+-      simp only [Set.restrict_apply, dif_pos w.2]
++      simp only [Set.domRestrict_apply, dif_pos w.2]
+     rw [heq]
+     exact continuous_subtype_val.comp e.symm.continuous
+   · intro z hz
+--- a/Schoenflies/FiniteTransfer.lean
++++ b/Schoenflies/FiniteTransfer.lean
+@@ -753,7 +753,8 @@
+       ∀ x ∈ s, x ≠ a → x ≠ b → name x ∉ used := by
+   classical
+   let inner := {x : α // x ∈ s ∧ x ≠ a ∧ x ≠ b}
+-  letI : Finite inner := Set.finite_coe_iff.mpr (hs.subset fun x hx => hx.1)
++  letI : Finite inner := Set.finite_coe_iff.mpr
++    (hs.subset (t := {x | x ∈ s ∧ x ≠ a ∧ x ≠ b}) fun x hx => hx.1)
+   obtain ⟨fresh, hfresh, havoid⟩ := exists_injective_avoiding used hused inner
+   let name : α → γ := fun x =>
+     if hxa : x = a then u else if hxb : x = b then v
+--- a/Schoenflies/Graph/Drawing.lean
++++ b/Schoenflies/Graph/Drawing.lean
+@@ -152,7 +152,7 @@
+ 
+ /-- A face of a plane graph, named by a point of the exterior rather than indexed: no face has
+ to be produced before it can be spoken about. -/
+-def face (G : Graph Plane β) (drawing : β → ℝ → Plane) (base : Plane) : Set Plane :=
++noncomputable def face (G : Graph Plane β) (drawing : β → ℝ → Plane) (base : Plane) : Set Plane :=
+   connectedComponentIn (exterior G drawing) base
+ 
+ theorem face_subset_exterior (G : Graph Plane β) (drawing : β → ℝ → Plane) (base : Plane) :
+--- a/Schoenflies/GridAttach.lean
++++ b/Schoenflies/GridAttach.lean
+@@ -402,11 +402,11 @@
+     refine ⟨S ∪ T r, ?_, Or.inr (hThub r hr), Or.inl hzS,
+       hSconn.union' ⟨r, hrS, hTrep r hr⟩ (hTconn r hr)⟩
+     exact union_subset (hSA.trans subset_union_left)
+-      (fun w hw => Or.inr (mem_biUnion hr hw))
++      (fun w hw => Or.inr (mem_iUnion₂.mpr ⟨r, hr, hw⟩))
+   · -- on a joining set: it already contains the hub
+     simp only [mem_iUnion, exists_prop] at hz
+     obtain ⟨r, hr, hzT⟩ := hz
+-    exact ⟨T r, fun w hw => Or.inr (mem_biUnion hr hw), hThub r hr, hzT, hTconn r hr⟩
++    exact ⟨T r, fun w hw => Or.inr (mem_iUnion₂.mpr ⟨r, hr, hw⟩), hThub r hr, hzT, hTconn r hr⟩
+ 
+ /-! ## The construction
+ 
+--- a/Schoenflies/InitialPair.lean
++++ b/Schoenflies/InitialPair.lean
+@@ -154,16 +154,16 @@
+   obtain ⟨h⟩ := hC.homeomorph_modelCurve
+   refine ⟨fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0,
+     fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane) else 0, ?_, ?_, ?_, ?_, ?_, ?_⟩
+-  · rw [continuousOn_iff_continuous_restrict]
+-    have : (C.restrict fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0) =
++  · rw [continuousOn_iff_continuous_domRestrict]
++    have : (C.domRestrict fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0) =
+         fun p : ↥C => (h p : Plane) := by
+-      funext p; simp [Set.restrict, p.2]
++      funext p; simp [Set.domRestrict, p.2]
+     rw [this]
+     exact continuous_subtype_val.comp h.continuous
+-  · rw [continuousOn_iff_continuous_restrict]
+-    have : (modelCurve.restrict fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane)
++  · rw [continuousOn_iff_continuous_domRestrict]
++    have : (modelCurve.domRestrict fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane)
+         else 0) = fun q : ↥modelCurve => (h.symm q : Plane) := by
+-      funext q; simp [Set.restrict, q.2]
++      funext q; simp [Set.domRestrict, q.2]
+     rw [this]
+     exact continuous_subtype_val.comp h.symm.continuous
+   · intro p hp; simp only [dif_pos hp]; exact (h ⟨p, hp⟩).2
+--- a/Schoenflies/LimitMap.lean
++++ b/Schoenflies/LimitMap.lean
+@@ -383,10 +383,10 @@
+ 
+ /-- `St_{Γ'_n}(σ'_n(x))`, written `T_n(x)` in the blueprint: the closed target star of the cell
+ corresponding to the source carrier of `x`. -/
+-def tgtStar (n : ℕ) (x : Plane) : Set Plane := (L.tgt n).star ((L.src n).carrier x)
++noncomputable def tgtStar (n : ℕ) (x : Plane) : Set Plane := (L.tgt n).star ((L.src n).carrier x)
+ 
+ /-- `St_{Γ_n}(x)`, the closed source star of the source carrier of `x`. -/
+-def srcStar (n : ℕ) (x : Plane) : Set Plane := (L.src n).star ((L.src n).carrier x)
++noncomputable def srcStar (n : ℕ) (x : Plane) : Set Plane := (L.src n).star ((L.src n).carrier x)
+ 
+ variable {L}
+ 
+@@ -671,7 +671,7 @@
+ 
+ /-- `St_{Γ_n}(car_{Γ'_n}(y))`: the source star of the target carrier of `y`. This is the set the
+ blueprint calls `K`, read at every stage instead of at one. -/
+-def preStar (L : LimitTower γ) (n : ℕ) (y : Plane) : Set Plane :=
++noncomputable def preStar (L : LimitTower γ) (n : ℕ) (y : Plane) : Set Plane :=
+   (L.src n).star ((L.tgt n).carrier y)
+ 
+ theorem preStar_succ_subset (hy : y ∈ L.dom') (n : ℕ) :
+--- a/Schoenflies/Line.lean
++++ b/Schoenflies/Line.lean
+@@ -128,7 +128,7 @@
+ /-- The line through `a` and `b`: the range of the parametrization `t ↦ a + t • (b - a)`.
+ For `a = b` this degenerates to the single point `{a}`; the lemmas that need a genuine line take
+ `a ≠ b` as a hypothesis. -/
+-def line (a b : Plane) : Set Plane := Set.range (AffineMap.lineMap a b : ℝ → Plane)
++noncomputable def line (a b : Plane) : Set Plane := Set.range (AffineMap.lineMap a b : ℝ → Plane)
+ 
+ /-- The coordinate of a point on the line through `a` and `b`: the inverse of the
+ parametrization. It is defined on the whole plane — off the line it returns the parameter of the
+--- a/Schoenflies/Parity.lean
++++ b/Schoenflies/Parity.lean
+@@ -515,7 +515,7 @@
+ /-! ### What a list of edges occupies -/
+ 
+ theorem mem_cover {P : Piece} (hP : P ∈ L) (hz : z ∈ P.seg) : z ∈ cover L :=
+-  Set.mem_biUnion hP hz
++  Set.mem_iUnion₂.mpr ⟨P, hP, hz⟩
+ 
+ theorem isCompact_cover (L : List Piece) : IsCompact (cover L) := by
+   induction L with
+--- a/Schoenflies/PolygonalCrosscut.lean
++++ b/Schoenflies/PolygonalCrosscut.lean
+@@ -93,7 +93,7 @@
+ /-- The region of `ℝ² ∖ C` that does **not** contain `y`: everything off `C` except the
+ component of `y`. For a separating curve this really is the other region
+ (`IsSeparating.isRegionPair_farRegion`); no hypothesis is needed to define it. -/
+-def farRegion (C : Set Plane) (y : Plane) : Set Plane := Cᶜ \ connectedComponentIn Cᶜ y
++noncomputable def farRegion (C : Set Plane) (y : Plane) : Set Plane := Cᶜ \ connectedComponentIn Cᶜ y
+ 
+ theorem mem_farRegion_iff : x ∈ farRegion C y ↔ x ∉ C ∧ x ∉ connectedComponentIn Cᶜ y := Iff.rfl
+ 
+--- a/Schoenflies/RefinementStars.lean
++++ b/Schoenflies/RefinementStars.lean
+@@ -463,7 +463,7 @@
+   (⋃ τ ∈ {τ | τ ∈ S.cells ∧ x ∉ closure (R.cell τ)}, closure (R.cell τ))ᶜ
+ 
+ theorem isOpen_cellNbhd (R : S.Realization) (x : Plane) : IsOpen (R.cellNbhd x) :=
+-  ((S.finite_cells.subset fun _ hτ => hτ.1).isClosed_biUnion
++  ((S.finite_cells.subset (by exact fun _ hτ => hτ.1)).isClosed_biUnion
+     fun _ _ => isClosed_closure).isOpen_compl
+ 
+ theorem mem_cellNbhd_self (R : S.Realization) (x : Plane) : x ∈ R.cellNbhd x := by
+--- a/Schoenflies/SimpleArc.lean
++++ b/Schoenflies/SimpleArc.lean
+@@ -268,10 +268,10 @@
+       ¬ (overlayGraph pieces points).Reaches a P.1}, P.seg with hT
+   have hSclosed : IsClosed S :=
+     ((Set.Finite.subset (overlayPieces pieces points).finite_toSet
+-      fun _ hP => hP.1).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
++      (by exact fun _ hP => hP.1)).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
+   have hTclosed : IsClosed T :=
+     ((Set.Finite.subset (overlayPieces pieces points).finite_toSet
+-      fun _ hP => hP.1).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
++      (by exact fun _ hP => hP.1)).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
+   -- The two classes carry the whole union between them.
+   have hunion : ∀ z ∈ cover pieces, z ∈ S ∨ z ∈ T := by
+     intro z hz
+@@ -469,7 +469,7 @@
+     obtain ⟨vs, hvs, hz⟩ := hzU
+     refine mem_biUnion hvs ⟨hz, fun hmem => hzC ?_⟩
+     rw [hflat]
+-    exact mem_biUnion hvs hmem
++    exact mem_iUnion₂.mpr ⟨vs, hvs, hmem⟩
+   have hclosed : IsClosed (cover (L.flatMap segsOf)) :=
+     Set.Finite.isClosed_biUnion (L.flatMap segsOf).finite_toSet fun P _ =>
+       (isCompact_segment P.1 P.2).isClosed
+--- a/Schoenflies/SkeletonAccess.lean
++++ b/Schoenflies/SkeletonAccess.lean
+@@ -227,18 +227,18 @@
+   -- Witnesses in each piece and in each overlap.
+   have hAne : x + (r / 4) • Plane.perp d ∈ A :=
+     mem_cone_quarter hr _ (by rw [hnp]; norm_num)
+-      (by change 0 < Plane.det d _; rw [Plane.det_smul_right, hdp]; positivity)
++      (by simp only [Set.mem_ofPred_eq]; rw [Plane.det_smul_right, hdp]; positivity)
+   have hEne : x + (r / 4) • (-d) ∈ E :=
+     mem_cone_quarter hr _ (by rw [norm_neg, hnd]; norm_num)
+       (by
+-        change 0 < Plane.det (Plane.perp d) _
++        simp only [Set.mem_ofPred_eq]
+         rw [Plane.det_smul_right, det_neg_right, hpd]
+         norm_num
+         positivity)
+   have hBne : x + (r / 4) • (-Plane.perp d) ∈ B :=
+     mem_cone_quarter hr _ (by rw [norm_neg, hnp]; norm_num)
+       (by
+-        change Plane.det d _ < 0
++        simp only [Set.mem_ofPred_eq]
+         rw [Plane.det_smul_right, det_neg_right, hdp]
+         nlinarith)
+   have hAE : x + (r / 4) • (Plane.perp d - d) ∈ A ∩ E := by
+@@ -246,11 +246,11 @@
+       refine le_trans (norm_sub_le _ _) ?_
+       rw [hnp, hnd]; norm_num
+     refine ⟨mem_cone_quarter hr _ hvn ?_, mem_cone_quarter hr _ hvn ?_⟩
+-    · change 0 < Plane.det d _
++    · simp only [Set.mem_ofPred_eq]
+       rw [Plane.det_smul_right, det_sub_right, hdp, Plane.det_self]
+       norm_num
+       positivity
+-    · change 0 < Plane.det (Plane.perp d) _
++    · simp only [Set.mem_ofPred_eq]
+       rw [Plane.det_smul_right, det_sub_right, Plane.det_self, hpd]
+       norm_num
+       positivity
+@@ -259,10 +259,10 @@
+       refine le_trans (norm_sub_le _ _) ?_
+       rw [norm_neg, hnp, hnd]; norm_num
+     refine ⟨mem_cone_quarter hr _ hvn ?_, mem_cone_quarter hr _ hvn ?_⟩
+-    · change Plane.det d _ < 0
++    · simp only [Set.mem_ofPred_eq]
+       rw [Plane.det_smul_right, det_sub_right, det_neg_right, hdp, Plane.det_self]
+       nlinarith
+-    · change 0 < Plane.det (Plane.perp d) _
++    · simp only [Set.mem_ofPred_eq]
+       rw [Plane.det_smul_right, det_sub_right, det_neg_right, Plane.det_self, hpd]
+       norm_num
+       positivity
+@@ -471,7 +471,7 @@
+ Defined as a set of sets rather than as an indexed family, because the two degenerate
+ configurations have no natural index — the index in the generic case is a consecutive pair of
+ local directions, and there is no such pair when there are fewer than two of them. -/
+-def localSectors (S : Set Plane) (x : Plane) (r : ℝ) : Set (Set Plane) :=
++noncomputable def localSectors (S : Set Plane) (x : Plane) (r : ℝ) : Set (Set Plane) :=
+   (fun z => connectedComponentIn (ball x r \ S) z) '' (ball x r \ S)
+ 
+ theorem mem_localSectors (hz : z ∈ ball x r \ S) :
+@@ -859,7 +859,7 @@
+     PolyAccessible F x := by
+   have hFK : Disjoint F (pointSet G drawing) := by
+     obtain ⟨-, z, hz⟩ := hcell F hF
+-    exact Set.disjoint_left.2 fun w hw => (connectedComponentIn_subset _ _ (hz ▸ hw)).2
++    exact Set.disjoint_left.2 fun w hw => (connectedComponentIn_subset (Q \ pointSet G drawing) z (hz ▸ hw)).2
+   exact polygonal_side_accessibility h hpoly isCompact_empty (union_empty _).symm
+     (cellsAbsorb_of_isComponent_in hQ hQK hcell) hF hFK hx (notMem_empty x)
+ 
+--- a/Schoenflies/SkeletonLocal.lean
++++ b/Schoenflies/SkeletonLocal.lean
+@@ -255,7 +255,7 @@
+       rw [← segment_inter_closedBall hcx hr hrc]
+       exact inter_subset_left
+     have h2 : segment ℝ x c ⊆ P.seg := (convex_segment P.1 P.2).segment_subset hxP hc
+-    exact h1.trans (h2.trans (Set.subset_biUnion_of_mem (u := fun P : Piece => P.seg) hP))
++    exact h1.trans (h2.trans fun _ hz => mem_iUnion₂.mpr ⟨P, hP, hz⟩)
+   rcases hcase with ⟨h1, rfl⟩ | ⟨h2, rfl⟩
+   · exact key P.1 (left_mem_segment ℝ _ _) h1 ((hgood P hP).2.1 h1)
+   · exact key P.2 (right_mem_segment ℝ _ _) h2 ((hgood P hP).2.2 h2)
+--- a/Schoenflies/Strip.lean
++++ b/Schoenflies/Strip.lean
+@@ -251,7 +251,7 @@
+ segments, which is what makes the labelling at a vertex well defined. -/
+ 
+ /-- The open sector of radius `ρ` about `v` spanned by the set `A` of directions. -/
+-def cone (v : Plane) (A : Set Plane) (ρ : ℝ) : Set Plane := {x | x - v ∈ A} ∩ ball v ρ
++noncomputable def cone (v : Plane) (A : Set Plane) (ρ : ℝ) : Set Plane := {x | x - v ∈ A} ∩ ball v ρ
+ 
+ theorem mem_cone_iff {v : Plane} {A : Set Plane} :
+     x ∈ cone v A ρ ↔ x - v ∈ A ∧ dist x v < ρ := Iff.rfl
+@@ -675,30 +675,30 @@
+ /-! ### The four families of blocks -/
+ 
+ /-- The left block of edge `i`. -/
+-def blockL (i : ZMod (m + 3)) : Set Plane :=
++noncomputable def blockL (i : ZMod (m + 3)) : Set Plane :=
+   strip (P.vertex i) (P.tang i) D.lam (P.len i - D.lam) 0 D.rho
+ 
+ /-- The right block of edge `i`. -/
+-def blockR (i : ZMod (m + 3)) : Set Plane :=
++noncomputable def blockR (i : ZMod (m + 3)) : Set Plane :=
+   strip (P.vertex i) (P.tang i) D.lam (P.len i - D.lam) (-D.rho) 0
+ 
+ /-- The left sector at vertex `i`: the arc `arcCCW (tang i) (rayIn i)` is the one carrying both
+ left germs, by `Plane.germs_split'`. -/
+-def sectorL (i : ZMod (m + 3)) : Set Plane :=
++noncomputable def sectorL (i : ZMod (m + 3)) : Set Plane :=
+   cone (P.vertex i) (arcCCW (P.tang i) (P.rayIn i)) D.R
+ 
+ /-- The right sector at vertex `i`. -/
+-def sectorR (i : ZMod (m + 3)) : Set Plane :=
++noncomputable def sectorR (i : ZMod (m + 3)) : Set Plane :=
+   cone (P.vertex i) (arcCCW (P.rayIn i) (P.tang i)) D.R
+ 
+ /-- The left side of the collar. -/
+-def sideL : Set Plane := ⋃ i, (D.sectorL i ∪ D.blockL i)
++noncomputable def sideL : Set Plane := ⋃ i, (D.sectorL i ∪ D.blockL i)
+ 
+ /-- The right side of the collar. -/
+-def sideR : Set Plane := ⋃ i, (D.sectorR i ∪ D.blockR i)
++noncomputable def sideR : Set Plane := ⋃ i, (D.sectorR i ∪ D.blockR i)
+ 
+ /-- The collar itself. -/
+-def nbhd : Set Plane := D.sideL ∪ D.sideR ∪ P.carrier
++noncomputable def nbhd : Set Plane := D.sideL ∪ D.sideR ∪ P.carrier
+ 
+ theorem mem_blockL_iff : x ∈ D.blockL i ↔
+     D.lam < coordAlong (P.vertex i) (P.tang i) x ∧
+--- a/Schoenflies/StripConnected.lean
++++ b/Schoenflies/StripConnected.lean
+@@ -290,10 +290,10 @@
+ 
+ /-- The left piece at index `i`: the left sector at vertex `i` glued to the left block of the
+ edge leaving `i`. -/
+-def pieceL (i : ZMod (m + 3)) : Set Plane := D.sectorL i ∪ D.blockL i
++noncomputable def pieceL (i : ZMod (m + 3)) : Set Plane := D.sectorL i ∪ D.blockL i
+ 
+ /-- The right piece at index `i`. -/
+-def pieceR (i : ZMod (m + 3)) : Set Plane := D.sectorR i ∪ D.blockR i
++noncomputable def pieceR (i : ZMod (m + 3)) : Set Plane := D.sectorR i ∪ D.blockR i
+ 
+ theorem sideL_eq_iUnion : D.sideL = ⋃ i, D.pieceL i := rfl
+ theorem sideR_eq_iUnion : D.sideR = ⋃ i, D.pieceR i := rfl
+@@ -366,7 +366,7 @@
+ 
+ /-- The full tube of edge `i`: the trimmed edge thickened by `rho` on both sides. It is the
+ union of the two blocks with the piece of the edge between them. -/
+-def tube (i : ZMod (m + 3)) : Set Plane :=
++noncomputable def tube (i : ZMod (m + 3)) : Set Plane :=
+   strip (P.vertex i) (P.tang i) D.lam (P.len i - D.lam) (-D.rho) D.rho
+ 
+ theorem isOpen_tube : IsOpen (D.tube i) := isOpen_strip _ _ _ _ _ _
+--- a/Schoenflies/StripConstants.lean
++++ b/Schoenflies/StripConstants.lean
+@@ -103,7 +103,7 @@
+ 
+ /-- The trimmed core of edge `i`: the points of the edge at distance at least `lam` from both
+ of its endpoints. An edge block of `StripData` hugs this core. -/
+-def trimmed (P : ClosedPolygon m) (i : ZMod (m + 3)) (lam : ℝ) : Set Plane :=
++noncomputable def trimmed (P : ClosedPolygon m) (i : ZMod (m + 3)) (lam : ℝ) : Set Plane :=
+   P.pt i '' Set.Icc lam (P.len i - lam)
+ 
+ theorem pt_mem_trimmed (hc : c ∈ Set.Icc lam (P.len i - lam)) : P.pt i c ∈ P.trimmed i lam :=
+--- a/Schoenflies/Subarc.lean
++++ b/Schoenflies/Subarc.lean
+@@ -78,7 +78,7 @@
+ theorem image_reparam_I : reparam a b '' I = uIcc a b := by
+   have h : (fun θ : ℝ => a + θ • (b - a)) '' Icc (0 : ℝ) 1 = uIcc a b := by
+     rw [← segment_eq_image' ℝ a b, segment_eq_uIcc]
+-  simpa [reparam, smul_eq_mul] using h
++  exact h
+ 
+ theorem mapsTo_reparam : MapsTo (reparam a b) I (uIcc a b) :=
+   mapsTo_iff_image_subset.mpr image_reparam_I.subset
+--- a/Schoenflies/Windows.lean
++++ b/Schoenflies/Windows.lean
+@@ -257,7 +257,7 @@
+   -- and `x` is within `d/8` of `b`.
+   have hxb : Plane.supDist x b < d / 8 := by rwa [Plane.supDist_comm x b]
+   have hdpos : 0 < d := by linarith [Plane.supDist_nonneg b x]
+-  exact lt_trans hxb (by linarith)
++  exact hxb.trans ((show d / 8 < 3 * d / 4 by linarith).trans hsb)
+ 
+ /-! ### The two sequences the recursion fixes
+ 

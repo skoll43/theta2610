@@ -1,0 +1,4 @@
+Unión de premisas por índice. 31 146 + 17 330 − 6 787 = 41 689.
+169 hojas con modelo parcial sobre 41689 cláusulas, 20550 variables y 1886 unidades comprobadas.
+63 bloques con modelo parcial tomado de una hoja íntegra. Se excluye el 26.
+El cotejo solo cubre esta subfórmula. No decide la satisfacibilidad de las fórmulas completas ni la existencia del dibujo.

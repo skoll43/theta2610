@@ -1,0 +1,20 @@
+Verified 19348 consecutive blockers and 508 sinks in 39204 R-III clauses.
+R3.layout verified 484753 prefix clauses and 28 symmetry clauses in FastClauseDB.
+No suffix literal uses an auxiliary ID from 1939 through 103130.
+Rejected a nonempty leading slot.
+Rejected reversed implications.
+Rejected a flipped final literal in clause 445550.
+Rejected a flipped final literal in clause 484753.
+Rejected a missing suffix clause.
+Rejected shared auxiliary ID 1939.
+Rejected shared auxiliary ID 83782.
+Rejected shared auxiliary ID 83783.
+Rejected shared auxiliary ID 103130.
+Wrote prefix.cnf.
+Matched 39204 clauses, 39204 order calls and 19348 fresh IDs.
+508 triples by number of possible blockers: 37: 84, 38: 296, 39: 128.
+Checked 508 synthetic adjacent flips, involution, signs and unit potential drop.
+Random order systems: 7 sinks, 5 failures (no realizability claim).
+Synthetic descent reached a sink in 6 steps, potential 7 -> 1.
+Rejected 10 layout and 4 truth-table mutations.
+Matched the supplied DIMACS prefix byte for byte.

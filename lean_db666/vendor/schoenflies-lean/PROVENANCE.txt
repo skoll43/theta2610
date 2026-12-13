@@ -1,0 +1,9 @@
+Original sources from https://github.com/alonamaloh/schoenflies-lean
+Commit 05a43d29cde026618777db3d4e4316204ccca237
+Copyright (c) 2026 Álvaro Begué. See LICENSE for Apache 2.0 terms.
+
+This directory includes the original README, LICENSE and 128 original
+Lean modules imported transitively by Schoenflies.JordanSchoenflies,
+including that module. The separate patch in tests/schoenflies-4.36.patch
+contains this project's Lean 4.36 compatibility changes. The preparation
+script applies the patch only in a new build directory.

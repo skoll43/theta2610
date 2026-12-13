@@ -1,0 +1,57 @@
+Verified 10 sign comparisons and 9 equality gates in the final 28 clauses.
+Both layouts passed. Matched 484781 clauses and every variable from 1 to 103139.
+Rejected a nonempty initial slot.
+Rejected a missing final clause.
+Rejected an extra final clause.
+Rejected a nonempty suffix of the complete database.
+Rejected swapped R-III and symmetry clauses.
+Rejected reversed equality implications.
+Rejected swapped literals in the first comparison.
+Rejected a sign flip in clause 484753.
+Rejected a sign flip in clause 484754.
+Rejected a sign flip in clause 484755.
+Rejected a sign flip in clause 484781.
+Rejected a flipped final guard.
+Rejected an R-III blocker reused as a symmetry guard.
+R3.layout independently rejected the shared auxiliary.
+Wrote .lake/d2/rot1.cnf.
+
+real	2m2.782s
+user	2m0.988s
+sys	0m1.318s
+c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2  .lake/original.cnf
+c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2  .lake/d2/rot1.cnf
+
+Verified all 132 signs, the 28 symmetry clauses and IDs 103131-103139.
+Lexicographic pairs: [(1, -19), (2, -18), (3, -17), (4, -16), (5, -15), (6, -28), (7, -27), (8, -26), (9, -25), (10, -24)]
+Exhausted 2^29 assignments. 524800 sign inputs admit witnesses, 504093 admit several.
+Rejected 99 polarity changes, 4 layout mutations and 3 projection mutations.
+Matched all 484781 clauses and header of the supplied DIMACS byte for byte.
+
+Lean base 103139 variables, 484781 clauses, 10541968 bytes, SHA-256 c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2
+T cuts 119449 distinct, widths 8–41, 282 triangles, exactly the 1806 order IDs 133–1938
+Combined 103139 variables, 604230 clauses, 20089968 bytes, SHA-256 9083f84a8328f9a6ba12f09a074533967b3ae567e82a50b69eae233fa6cfb521
+Lean tree and manifest agree at all 293 indices, 42778 disjoint pairs, each octant has measure 1/8
+Leaf CNFs 293/293 match clause counts, byte counts and SHA-256
+Wrote .lake/d2/rot1-with-cuts.cnf
+T cut validity and LRAT certificates are outside this file-identity check.
+
+Matched the 484781 base clauses. All 119449 cuts use only IDs 133 through 1938.
+Leaf 0 verified by LRAT with 237 additions and 235 deletions.
+Leaf 0 verified in one RUP step. Missing unit hint rejected.
+Leaf 1 verified by LRAT with 237 additions and 235 deletions.
+Leaf 1 verified in one RUP step. Missing unit hint rejected.
+
+Exact .tri match, 2493838 bytes, SHA-256 9489b71813afac8969833584f543a8b0a8780f6496f589edfe2e3be995d251c1
+282 triangles, 29963 nodes including 39 free tails
+55015 equations, 4191 heads, 50824 crossings, 87 empty right sides
+145316 terms, L=7664 X=3548 A=91492 XA=42612
+All 576 local rank combinations per equation agree with interval parity.
+Global geometric realizability and LRAT proofs are outside this test.
+archive VERIFIED: 119449/119449 (T)-cuts certified by Lean 4 kernel-verified TCutVerifyFast
+DIMACS VERIFIED: 119449/119449 (T)-cuts certified by Lean 4 kernel-verified TCutVerifyFast
+Rejected a cut containing only variable 103139.
+Leaf 0 VERIFIED UNSAT: 604233 clauses, 472 LRAT steps (237 add, 235 del)
+Leaf 1 VERIFIED UNSAT: 604233 clauses, 472 LRAT steps (237 add, 235 del)
+LRAT replayed for 2/293 indexed leaves.
+

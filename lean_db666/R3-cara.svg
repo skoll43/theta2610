@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 562" width="1152" height="562" role="img" aria-labelledby="title descr">
+<title id="title">La cara vacía y las seis ramas de Reidemeister III</title>
+<desc id="descr">A la izquierda se ve la frontera triangular ya alineada, con las continuaciones curvas. En el centro aparece el ajuste simultáneo que falta demostrar. A la derecha se muestra el reemplazo que Lean construye dado ese ajuste.</desc>
+<style>
+text{font-family:'DejaVu Sans',sans-serif;fill:#15283b}
+.head{font-size:25px;font-weight:700}
+.k{font-size:13px;font-weight:700;letter-spacing:1.4px;fill:#007762}
+.open{fill:#a64b09}
+.title{font-size:19px;font-weight:700}
+.sub{font-size:15px;fill:#395069}
+.foot{font-size:14px;fill:#395069}
+.sides{fill:#daf2e7}
+.wire{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.a{stroke:#2562ad}.b{stroke:#773c87}.c{stroke:#d15a15}
+.corner{fill:white;stroke:#112f43;stroke-width:2.3}
+.box{fill:#fff;stroke-width:1.5;stroke:#9eb1c3}
+.arrow{stroke:#75869a;fill:none;stroke-linecap:round;stroke-width:2.5}
+</style>
+<rect width="1152" height="562" fill="#f7fafc" rx="16"/>
+<text x="36" y="46" class="head">Qué falta para mover el triángulo</text>
+<g transform="translate(777 39)" class="foot">
+<path class="wire a" d="M0 0h28"/><text x="37" y="5">A</text>
+<path class="wire b" d="M75 0h28"/><text x="112" y="5">B</text>
+<path class="wire c" d="M150 0h28"/><text x="187" y="5">C</text>
+<rect x="220" y="-9" width="20" height="17" fill="#daf2e7" stroke="#6ca78e"/><text x="249" y="5">Cara vacía</text>
+</g>
+<path d="M36 68H1116" stroke="#c3d2dd"/>
+<g transform="translate(54 0)">
+<text x="0" y="102" class="k">01   DEMOSTRADO</text>
+<text x="0" y="131" class="title">Tres lados alineados</text>
+<g transform="translate(0 152)">
+<rect width="288" height="288" rx="5" fill="white"/>
+<path class="sides" d="M108 108H180L144 144Z"/>
+<g class="wire">
+<path class="a" d="M12 266 C49 231 91 277 103 217 S128 155 144 144 L180 108 C210 83 208 31 269 20"/>
+<path class="b" d="M17 15 C32 65 66 41 108 108 L144 144 C167 165 236 160 222 211 S264 243 274 276"/>
+<path class="c" d="M12 169 C35 115 63 121 108 108 L180 108 C205 118 260 79 274 124"/>
+</g>
+<g class="corner"><circle r="5" cx="144" cy="144"/><circle r="5" cx="108" cy="108"/><circle r="5" cx="180" cy="108"/></g>
+</g>
+<text class="sub" y="475">Las seis ramas pueden curvarse</text>
+<text class="sub" y="497">al salir de los tres vértices.</text>
+</g>
+<path class="arrow" d="M368 295H405m-9 -9 9 9 -9 9"/>
+<g transform="translate(432 0)">
+<text x="0" y="102" class="k open">02   PENDIENTE</text>
+<text x="0" y="131" class="title">Ajuste de las seis ramas</text>
+<g transform="translate(0 152)">
+<rect class="box" width="288" height="288"/>
+<path class="sides" d="M108 108H180L144 144Z"/>
+<g class="wire"><path class="a" d="M0 288L288 0"/><path class="b" d="M0 0L288 288"/><path class="c" d="M0 144H36L72 108H216L252 144H288"/></g>
+<g class="corner"><circle r="5" cx="144" cy="144"/><circle r="5" cx="108" cy="108"/><circle r="5" cx="180" cy="108"/></g>
+</g>
+<text class="sub" y="475">Una misma carta debe encajar</text>
+<text class="sub" y="497">las tres curvas y aislar el exterior.</text>
+</g>
+<path class="arrow" d="M746 295H783m-9 -9 9 9 -9 9"/>
+<g transform="translate(810 0)">
+<text x="0" y="102" class="k">03   DADO EL AJUSTE</text>
+<text x="0" y="131" class="title">Reemplazo verificado</text>
+<g transform="translate(0 152)">
+<rect class="box" width="288" height="288"/>
+<path class="sides" d="M108 180H180L144 144Z"/>
+<g class="wire"><path class="a" d="M0 288L288 0"/><path class="b" d="M0 0L288 288"/><path class="c" d="M0 144H36L72 180H216L252 144H288"/></g>
+<g class="corner"><circle r="5" cx="144" cy="144"/><circle r="5" cx="108" cy="180"/><circle r="5" cx="180" cy="180"/></g>
+</g>
+<text class="sub" y="475">Cambian los tres órdenes locales.</text>
+<text class="sub" y="497">Los signos se conservan.</text>
+</g>
+<text x="54" y="539" class="foot">Esquema local de Θ(2,6,10)  ·  Los dos cuadrados representan la plantilla [−4,4]².</text>
+</svg>

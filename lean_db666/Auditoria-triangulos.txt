@@ -1,0 +1,59 @@
+Θ(2,6,10) · Auditoría de los triángulos T · 12 de diciembre de 2026
+
+Resultado
+
+Concrete.theta_sat_T produce una asignación común para la base rot1,
+las paridades de los grafos generados y todos los lotes de cortes T
+aceptados. ThetaT.chart_parity parte de una carta geométrica cualquiera.
+Los teoremas están en External/TTheorem.lean.
+
+La exclusión global sigue abierta. ThetaT.of_core requiere la verificación
+del lote concreto, la presencia de 75 cláusulas y las refutaciones de las
+210 hojas de ThetaT.Core.left. Los dos primeros controles se ejecutaron
+en Lean. Queda aportar la evidencia de esas evaluaciones en el kernel.
+
+Comprobación formal
+
+Lean 4.36.0
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Schönflies 05a43d29cde026618777db3d4e4316204ccca237
+476 módulos continuos en orden de dependencias, todos alcanzados por D2Audit.
+Se reutilizaron dependencias compiladas de la etapa anterior.
+Se compilaron en modo estricto y se reprodujeron con leanchecker
+15 módulos nuevos de Continuous, D2Audit, 5 módulos externos y 3 pruebas.
+24 reproducciones correctas. Los nombres figuran en replay.txt.
+2.146 consultas en D2Audit, incluidas 40 sin axiomas.
+65 consultas externas, 18 de ellas en TTheorem.lean.
+9 regresiones con consulta de axiomas y controles adicionales del lector de bytes.
+Únicos axiomas encontrados en las consultas
+propext, Classical.choice, Quot.sound
+
+Core.checked_count computa en el kernel los conflictos del árbol original
+sobre la tabla compacta. Core.suffices_left transfiere el resultado a toda
+base que contenga esas cláusulas en las posiciones especificadas.
+El cotejo de los archivos se registra por separado en formulas.txt.
+
+Datos comprobados
+
+282 grafos y 29.963 nodos. 55.015 filas con 145.316 términos.
+8 alteraciones de grafos rechazadas.
+119.449 testigos T verificados contra los grafos de Lean.
+103.139 variables y 604.230 cláusulas comparadas con ThetaT.generated.
+293 fórmulas de hoja acordes al manifiesto.
+83 certificados LRAT de un paso, con 432 pistas y 3.866 bytes en total.
+Los 83 incluyen las hojas 0 y 1. Se usaron 75 cláusulas de la base sin cortes.
+Coincidencia de las 210 hojas pendientes entre la comprobación sobre la
+base completa y la tabla compacta. El detalle figura en pendientes.csv.
+La auditoría histórica de las 293 trazas es independiente de esta repetición.
+
+SHA-256 de los archivos sin compresión
+
+9489b71813afac8969833584f543a8b0a8780f6496f589edfe2e3be995d251c1  lean-rot1.tri
+c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2  rot1.cnf
+3a6bfdb32a9e3dd3b695cb96b0a2d3f35d1fbe52fad881308fa38631d6bd9641  cuts.dimacs
+9083f84a8328f9a6ba12f09a074533967b3ae567e82a50b69eae233fa6cfb521  rot1-with-cuts.cnf
+
+Registros bajo tests/audit-triangulos/
+continuos.txt, puente.txt, regresiones.txt, enunciados.txt, replay.txt,
+formulas.txt, pendientes.csv, units/ y fuentes.sha256.
+Las instrucciones de reproducción se encuentran en Triangulos.md.

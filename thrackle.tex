@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\linespread{1.04}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,array,tabularx,xcolor,fancyhdr,titlesec,caption}
+\DisableLigatures{encoding=*,family=lmtt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{163451}
+\definecolor{jade}{HTML}{006C68}
+\definecolor{rust}{HTML}{A23D20}
+\definecolor{muted}{HTML}{475767}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Excluding Theta(2,6,10) from topological thrackles},pdfauthor={Lukas lee},
+pdfsubject={Topological graph theory, SAT certificates and a discharging bound},pdfkeywords={thrackles, Jordan curves, LRAT, Lean 4, discharging}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Lukas lee}
+\fancyhead[R]{\small\color{muted}Excluding \(\Theta(2,6,10)\) from topological thrackles}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand\headrulewidth{.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .2ex}{.85ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.65ex}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=5pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{ex}[thm]{Example}
+\newcommand{\T}{\Theta(2,6,10)}
+\newcommand{\D}{\Theta(2,8,8)}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\sph}{S^2}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\id}[1]{x_{#1}}
+\newcommand{\lev}{\mathrel{\leq_{\mathrm{lex}}}}
+\newcommand{\bits}[1]{\ensuremath{[\,#1\,]}}
+\newcommand{\ord}[3]{o_{#1}(#2,#3)}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\durl}[1]{\href{https://doi.org/#1}{\texttt{\small doi:\detokenize{#1}}}}
+\newcommand{\hlabel}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.1em}
+\setlength\textfloatsep{12pt plus 3pt minus 3pt}
+\setlength\intextsep{12pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.90}\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.10}
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\tr}{\operatorname{Thr}}
+\newcommand{\sat}{\operatorname{SAT}}
+\newcommand{\ok}{\operatorname{Valid}}
+\newcommand{\rv}{\operatorname{rot}}
+\newcommand{\bb}{\{0,1\}}
+\newcommand{\bt}[3]{\Delta(#1,#2;#3)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Excluding \(\boldsymbol{\T}\) from topological thrackles\par}
+\medskip
+{\large Lukas lee}\quad{\small\color{muted}December 2026}
+\end{center}
+\begin{abstract}
+\noindent We prove that \(\T\) has no thrackle drawing. A signed interval
+test encodes disk cuts, local moves and Jordan parity.
+Lean~4 formalizes the geometric reduction and checker soundness.
+The compiled checker accepted refutations of all 293 cases.
+A corner count then gives \(38m+50\le47n\) for \(n\ge6\) using
+results of Filkovi\'c and Song.
+\end{abstract}
+
+\section{The obstruction}\label{sec:intro}
+A \emph{thrackle} draws a finite simple graph by Jordan arcs meeting
+pairwise exactly once, at a shared endpoint or a proper crossing.
+Conway conjectured \(m\le n\), where \(m=|E|\) and \(n=|V|\). Three internally disjoint paths
+between poles \(p,q\) form a theta graph with \(m=n+1\).
+Filkovi\'c~\cite{fil} proved the conjecture through 16 vertices.
+For path lengths \(2,6,10\) the resulting graph \(\T\) has 17.
+
+\begin{thm}[Computer-assisted]\label{t:main}
+There is no thrackle of \(\T\) on the sphere or in the plane.
+\end{thm}
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{.63\linewidth}
+\centering
+\begin{tikzpicture}[x=.77cm,y=.74cm,line cap=round,line join=round]
+\coordinate (p) at (0,0); \coordinate (q) at (10,0);
+\def\pathUpper{(p)--(1.4,1.15)--(3.2,1.55)--(5,1.66)--(6.8,1.55)--(8.6,1.15)--(q)}
+\def\pathLower{(p)--(.75,-.88)--(1.65,-1.40)--(2.65,-1.68)--(3.8,-1.81)--(5,-1.85)--(6.2,-1.81)--(7.35,-1.68)--(8.35,-1.40)--(9.25,-.88)--(q)}
+\fill[jade!7] \pathUpper --cycle;
+\fill[ink!6] \pathLower --cycle;
+\draw[jade,line width=1.15pt] \pathUpper;
+\draw[ink,line width=1.15pt] \pathLower;
+\draw[rust,line width=1.7pt] (p)--(q);
+\foreach \pt in {(1.4,1.15),(3.2,1.55),(5,1.66),(6.8,1.55),(8.6,1.15),(.75,-.88),(1.65,-1.40),(2.65,-1.68),(3.8,-1.81),(5,-1.85),(6.2,-1.81),(7.35,-1.68),(8.35,-1.40),(9.25,-.88),(5,0)}
+ \fill[ink] \pt circle(2pt);
+\fill[ink] (p) circle (3pt) node[left=3pt]{\(p\)};
+\fill[ink] (q) circle (3pt) node[right=3pt]{\(q\)};
+\node[jade] at (5,.83) {8-cycle};
+\node[ink] at (5,-.94) {12-cycle};
+\node[rust,above] at (2.7,0) {\footnotesize \(e_0\)};
+\node[rust,above] at (7.3,0) {\footnotesize \(e_1\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{The forbidden graph. An 8-cycle and a 12-cycle share a path
+of length two. Their complementary paths have lengths 6 and 10.}
+\label{fig:theta}
+\end{minipage}
+\end{figure}
+
+Excluding Figure~\ref{fig:theta} limits how octagons meet a 12-face
+in an auxiliary embedding. This sharpens Song's bound
+\(70m+90\le87n\) for \(n\ge6\)~\cite{song}.
+
+\begin{cor}\label{t:bound}
+With the 16-vertex and embedding results of~\cite{fil} and the
+exclusion of \(\D\) in~\cite{song}, every thrackleable graph satisfies
+\[
+ 38m+50\le47n\quad(n\ge6),\qquad
+ 38m+100\le47n\quad(n\ge12,\ \text{bipartite}).
+\]
+\end{cor}
+
+Theorem~\ref{t:main} is independent of these external computations.
+Building on~\cite{lps,fp}, we extend the cuts of~\cite{fil} to paths and stars.
+Assume general position~\cite[\S2]{fil}, with distinct vertices
+off edge interiors and only two arcs per crossing, locally coordinate
+axes. Puncture \(\sph\) off the arcs for the plane formulation.
+A local chart on a smaller closed disk extends across the complement
+by Jordan--Sch\"onflies.
+
+Direct the paths from \(p=0\) to \(q=1\) with edge lists
+\((0,1),(2,\ldots,7),(8,\ldots,17)\). For independent edges
+\(e\perp f\), let \(t_e(f)\) denote their crossing time on \(e\).
+Writing \([P]\) for a truth bit, set
+\[
+ s(e,f)=[e\text{ crosses }f\text{ from left to right}],\qquad
+ \ord e f g=[t_e(f)<t_e(g)].
+\]
+At straight crossings \(s(e,f)=[\det(v_e,v_f)>0]\) for forward
+directions. Swapping the last two arguments complements either bit.
+Six edges have 14 crossings and twelve have 15. Index the 132 signs
+then the \(6\binom{14}2+12\binom{15}2=1\,806\) comparisons
+lexicographically, storing only increasing pairs. Excluding both
+directed triangles on each triple makes each comparison order transitive.
+
+\section{One interval test for all cuts}\label{sec:geom}
+Planarizing at the crossings gives 149 vertices, 282 edges and 135 faces.
+The 564 darts, twin involution \(\alpha\), rotation \(\sigma\) and face
+cycles of \(\sigma^{-1}\alpha\), with alternating labels at crossings,
+supply the finite data of the Lean record \code{TopologicalS2Thrackle}.
+This passage is a mathematical argument.
+
+Redraw polygonally by joining last exits from disjoint vertex and
+crossing disks radially and approximating the remaining compact
+pieces in disjoint corridors. Match alternating germs to diameters
+through smaller annuli. This preserves signs and rotations, and
+reparametrization preserves marked times. For \(t\ne a,b\) define
+\begin{equation}\label{eq:delta}
+ \bt abt=[a<t]-[b<t]\in\{-1,0,1\}.
+\end{equation}
+This is the oriented indicator of the interval from \(a\) to \(b\).
+Modulo two it tests betweenness. At crossings and endpoints it
+uses only order bits and constants.
+
+Cut out a thin neighborhood of an embedded tree. Disks at its
+vertices and crossings joined by strips form a disk meeting other
+edges only near contacts. Orient the exterior disk \(D\) to the left
+along its boundary. Its exits are \emph{ports}.
+
+\noindent
+\begin{minipage}[c]{.69\linewidth}
+For a chord \(C:P\to Q\), its right-side bit \(\chi_C\) indicates
+the positive boundary interval \((P,Q)\). For any numbering in
+boundary order,
+\(\chi_C(U)=[Q<P]+\bt PQU\) for \(U\ne P,Q\).
+Along \(B:U\to V\) with endpoints off \(C\), including interior
+endpoints, positive crossings drop the bit and negative crossings
+raise it. Thus
+\begin{equation}\label{eq:disk}
+ I(C,B)=\sum_z\operatorname{sgn}_z(C,B)=\chi_C(U)-\chi_C(V).
+\end{equation}
+\end{minipage}\hfill
+\begin{minipage}[c]{.29\linewidth}
+\centering
+\begin{tikzpicture}[scale=.87,>=Stealth]
+\begin{scope}
+\clip (0,0) circle(1.52);
+\fill[jade!9] (-1.6,-1.6) rectangle (1.6,0);
+\end{scope}
+\draw[ink,thick] (0,0) circle(1.52);
+\draw[jade,very thick,->] (180:1.52) arc (180:275:1.52);
+\draw[jade,very thick] (275:1.52) arc (275:360:1.52);
+\draw[ink,very thick,->] (-1.52,0)--(1.52,0);
+\draw[rust,very thick,->] (228:1.52) .. controls (-1.06,-.65) and (-1.04,.60) ..(-.61,.60)
+ .. controls (-.16,.60) and (-.28,-.60) ..(.30,-.60)
+ .. controls (.82,-.60) and (.63,.78) ..(56:1.52);
+\foreach \a/\b/\c in {180/P/left,0/Q/right,228/U/below left,56/V/above right}
+ \fill[ink] (\a:1.52) circle (1.8pt) node[\c]{\(\b\)};
+\node at (-.40,1.06) {\small side 0};
+\node[jade] at (.04,-1.07) {\small side 1};
+\end{tikzpicture}
+\captionsetup{hypcap=false}\captionof{figure}{\(1-1+1=1\).}\label{fig:disk}
+\end{minipage}\par\smallskip
+
+For directed segments \(a_e\to b_e\) and \(a_f\to b_f\) on \(e\perp f\),
+write \(\Delta_e(f)=\bt{a_e}{b_e}{t_e(f)}\).
+Their signed contribution is \(\Delta_e(f)\Delta_f(e)(2s(e,f)-1)\).
+
+\hlabel{One edge}
+Cut \(r\). Read the left bank in increasing \(t_r\), the head sector,
+the right bank in decreasing \(t_r\), then the tail sector.
+The tail branch of \(f\perp r\) exits left iff \(s(f,r)=1\).
+Incident edges exit in end sectors. The remaining legs join ports
+to vertices. Three legs at a vertex form a tripod, so their
+counterclockwise order equals the port order (K1). Two form a chord.
+Apply~\eqref{eq:disk} to chords through distinct vertices (K2).
+Opposite legs of one edge are disjoint.
+
+\begin{lem}\label{l:poles}
+Up to reflection the pole rotations are \((0,2,8)\), \((1,17,7)\)
+counterclockwise.
+\end{lem}
+\begin{proof}
+Fix the first rotation. Cutting 0 puts port 1 at its head and
+\(8,2\) at its tail. Take the 12 legs \(L\) on edges \(1,\ldots,7\)
+and the 20 legs \(R\) on \(1,8,\ldots,17\), sharing only the leg
+of 1 at \(q\). Number their ports \(P_i\) from the left bank. In \(\F\)
+\[
+ \sum_{(i,j)\in L\times R}
+ ([P_i<P_j]+[i,j\text{ cross properly}])
+ =\underbrace{1+9+5}_{\text{comparisons}}
+ +\underbrace{(6\cdot10-2)+5+9}_{\text{crossings}}=1.
+\]
+Reverse bank orders cancel double-port pairs. Only
+\((1,8),(1,j)_{j=9}^{17},(i,1)_{i=3}^7\) give odd comparison blocks,
+and each required crossing occurs once. Regroup by vertices.
+For distinct vertices the four comparisons give endpoint alternation,
+cancelling crossing parity by~\eqref{eq:disk}. Only \((q,q)\) remains.
+For ports \(a,b,c\) of \(1,7,17\),
+\(1=[a<c]+[b<a]+[b<c]=[c\in(a,b)]\).
+Apply K1.
+\end{proof}
+
+\hlabel{Paths and stars}
+On a cut \(v_1uv_2\) every edge avoiding \(u\) has two contacts,
+possibly at tips. Direct its exterior chord in support order.
+Signs and directions select banks, rotations order tip exits and
+crossing times rank ports. Test~\eqref{eq:disk} on the 2\,430 pairs
+over 21 paths, with zero contribution for adjacent carriers.
+
+At either pole cut the entire star. Its clockwise blocks
+\((0,8,2)\) or \((1,7,17)\) each have 14 outward ports, a tip exit
+and 14 return ports in reverse order. For contact times
+\(t_0,t_1,t_2\) on each residual edge, the chord \(i\to j\)
+(\(i<j\), remaining index \(k\)) is active iff \(\bt{t_i}{t_j}{t_k}=0\).
+This selects consecutive contacts, hence 30 of 45 chords.
+Extreme contacts give legs to exterior vertices.
+Test each active \(C\) against active chords on other edges and all
+legs \(U\to v\), sharing the bit \(\chi_C(v)\) in~\eqref{eq:disk}.
+A leg on the same edge is disjoint from \(C\), with opposite exits
+at a common crossing.
+
+\section{Normal form}\label{sec:normal}
+Reverse the three edge lists by \(\rho\), reverse parameters and
+reflect. This restores both rotations by Lemma~\ref{l:poles} and gives
+\(s'(e,f)=1-s(\rho e,\rho f)\). Thus for bits \(x_i\) in file order
+the involution exchanges
+\[
+ X=(x_1,\ldots,x_{10}),\qquad
+ Y=(\bar x_{19},\ldots,\bar x_{15},\bar x_{28},\ldots,\bar x_{24}),
+ \quad\bar x=1-x .
+\]
+Choose \(X\lev Y\). Equal-prefix bits \(a_i=[X_{<i}=Y_{<i}]\)
+witness \(a_i\Rightarrow X_i\le Y_i\) and
+\(a_i\wedge[X_i=Y_i]\Rightarrow a_{i+1}\) when defined, with \(a_1=1\).
+
+\begin{prop}\label{p:normal}
+In at most 508 sign-preserving moves one can arrange
+\(\ord a b c=1\) for every free triple \(a<b<c\) of pairwise independent
+edges, where free means that the two mutual crossings are consecutive
+on each strand.
+\end{prop}
+\begin{proof}
+The three intervening arcs of a free triple bound a Jordan triangle.
+The other 15 edges miss its boundary and form a connected set since
+they meet pairwise. Each tail attaches to that set at a vertex by
+independence and minimum degree two. Thus one disk is empty.
+Thicken it to include six short tails. Match corners and exits in
+cyclic order to Figure~\ref{fig:r3} and extend across the central
+and six peripheral disks by Sch\"onflies.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{.69\linewidth}
+\centering
+\begin{tikzpicture}[x=.46cm,y=.35cm,>=Stealth,line cap=round]
+\foreach \k/\x in {-1/0,1/12} {
+ \begin{scope}[shift={(\x,0)}]
+ \fill[jade!12] (-1,\k)--(0,0)--(1,\k)--cycle;
+ \draw[muted!55,rounded corners=1pt] (-4,-4) rectangle(4,4);
+ \draw[ink,line width=1.15pt,->] (-4,-4)--(4,4);
+ \draw[jade,line width=1.15pt,->] (-4,4)--(4,-4);
+ \draw[rust,line width=1.4pt,->] (-4,0)--(-3,0)--(-2,\k)--(2,\k)--(3,0)--(4,0);
+ \foreach \pt in {(-1,\k),(0,0),(1,\k)}\fill[ink] \pt circle (2.1pt);
+ \node[above right,ink] at (4,4) {\(a\)};
+ \node[below right,jade] at (4,-4) {\(b\)};
+ \node[right,rust] at (4,0) {\(c\)};
+ \end{scope}
+}
+\draw[->,ink,thick] (5.2,0)--(7,0);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.29\linewidth}
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{Reidemeister III. Along \(a\) the first crossing changes
+from \(c\) to \(b\). All signs persist.}\label{fig:r3}
+\end{minipage}
+\end{figure}
+
+In \([-4,4]^2\) fix \(y=\pm x\) and replace \(-h\) by \(h\),
+where \(h(x)=\min\{1,\max(0,3-|x|)\}\). This preserves all six
+end neighborhoods and signs in either orientation. Only the three mutual comparisons reverse.
+Thus each violating move decreases
+\(\Phi=\sum_{a<b<c}(1-\ord a b c)\) by one, since only the least
+edge contributes. Sum over all 508 independent triples, including
+blocked ones, so newly freed triples cause no change.
+\end{proof}
+
+For mutual times \(u,v\) and any other crossing time \(t\) on a strand,
+use a blocker \(z\Rightarrow[\bt uvt\ne0]\).
+Impose \(\ord a b c\vee\bigvee z\) per triple.
+Setting \(z=|\bt uvt|\) witnesses the 19\,348 tests.
+
+\section{Parity and refutation}\label{sec:T}
+For \(\tau=(u;a,b;r)\) with \(a<b\) incident at \(u\) and \(r\perp a,b\),
+the contour \(u\xrightarrow{a}a\cap r\xrightarrow{r}b\cap r\xrightarrow{b}u\)
+is Jordan by uniqueness of meetings. Color its sides 0 and 1.
+On each residual edge \(e\) take prefixes \(v\to w\) from its tail
+to its head or a crossing with another residual edge. Omit a head at
+\(u\) and move a tail at \(u\) just past it, before any crossing.
+Identify both visits to each residual crossing.
+
+Let \(A_\tau\) be the row-by-node incidence matrix of these prefixes
+over \(\F\), \(c\) the node colors and \(\Delta_i\) the test~\eqref{eq:delta}
+on the contour segment of \(i\). Every transverse encounter flips
+the color, and prefixes avoid the corners. Thus
+\begin{equation}\label{eq:row}
+ A_\tau c=b_\tau(x),\qquad
+ b_\tau(x)_{vw}=\bigoplus_{\substack{i\in\{a,b,r\}\\i\perp e}}
+ \Delta_i(e)\,\bt{0}{t_e(w)}{t_e(i)},
+\end{equation}
+where \(t_e(w)=1\) at a head and otherwise is the crossing time at \(w\).
+The factors test membership on the contour and prefix, respectively.
+
+A witness for clause \(K\) gives a nonempty closed walk with row
+multiplicities \(z\) modulo two. The checker verifies the steps and
+that falsifying \(K\) forces their bits with odd sum. This is impossible,
+since
+\[
+ z^\top A_\tau=0,\qquad
+ \neg K\ \Longrightarrow\ 1=z^\top b_\tau(x)=z^\top A_\tau c=0 .
+\]
+Clause 488\,264 on \(\tau=(16;16,17;3)\) uses
+\mbox{\(2\xrightarrow0 37\xrightarrow0 13\xrightarrow1 12\xrightarrow0
+36\xrightarrow0 2\)}.
+The accompanying notes give all five rows.
+
+\begin{table}[ht]
+\centering\small
+\caption{The seven clause blocks in file order. Identifiers are cumulative.}\label{tab:cnf}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Order & K1/K2 & Paths & Stars & Moves & Poles & Parity\\
+\midrule
+Clauses &15\,288&234\,167&74\,686&121\,408&39\,204&28&119\,449\\
+Max.\ ID &1\,938&49\,770&63\,592&83\,782&103\,130&103\,139&103\,139\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Let \(F_W\) conjoin the first six blocks of Table~\ref{tab:cnf} and
+the clauses of witness list \(W\). With \(\ok\) denoting checker
+acceptance, a drawing gives
+\begin{equation}\label{eq:target}
+ \exists x\ \forall W\quad(\ok(W)\Rightarrow x\models F_W).
+\end{equation}
+Indeed, read the primary bits after normalization and assign each
+cached test its geometric value. The cut clauses enumerate contributions
+\(0,\pm1\) and forbid endpoint bits incompatible with their sum,
+so hold by~\eqref{eq:disk}. Blockers and prefix bits preserve earlier
+assignments. Equation~\eqref{eq:row} uses the same primary bits for
+every accepted \(W\).
+
+The 604\,230 parsed clauses of \(F=F_{W_*}\) for the accepted batch
+\(W_*\) on 282 contours match the generated database in order and
+polarity. A binary decision tree partitions assignments into 293
+cubes \(C_i\) of 3--16 literals. Each test selects one branch, hence
+\[
+ \sat(F)\ \Longleftrightarrow\
+ \bigvee_{i=0}^{292}\sat(F\wedge C_i).
+\]
+Append each cube as unit clauses. All input digests match the manifest.
+CaDiCaL~3.1.0~\cite{cadical} supplied LRAT proofs~\cite{lrat}.
+The compiled checker accepted all 293 (270\,752\,341 records).
+Each checked step preserves satisfiability, so the empty clause
+refutes each leaf, contradicting~\eqref{eq:target}.
+\end{proof}
+
+\hlabel{Formal scope}
+In Lean~4~\cite{lean}, \code{Concrete.theta_sat_T} proves~\eqref{eq:target}
+from the sphere record using Mathlib and Sch\"onflies~\cite{sch}.
+Lean verifies the partition and checker soundness.
+\code{ThetaT.of_refutations} takes batch acceptance and leaf
+refutations as premises. Compiled evaluation relies on file identity,
+the compiler, runtime and I/O.
+
+\section{The edge bound}\label{sec:count}
+Let \(G\) be a connected simple graph of minimum degree at least two,
+other than a cycle, cellularly embedded on the sphere or projective
+plane of Euler characteristic \(\chi\). Assume the facial walks are
+even of length at least six and
+\begin{equation}\tag{H}\label{eq:H}
+ H\subseteq G\text{ connected},\quad |V(H)|\le16
+ \quad\Longrightarrow\quad |E(H)|\le |V(H)|.
+\end{equation}
+Let \(s(G)\) count copies of \(\D\) by edge sets and
+\(E=\sum_v\max(0,\deg v-3)\).
+
+\begin{thm}\label{t:count}
+Under these assumptions,
+\(\T\not\subseteq G\ \Longrightarrow\ 38m+50\chi+E\le47n+s(G)\).
+\end{thm}
+\begin{proof}
+Assume \(\T\not\subseteq G\). Count sides and corners with multiplicity.
+Faces of length at most 16 have distinct boundary cycles~\cite[Lemma~4.3]{fil}.
+Indeed, no immediate reversal is possible, so each support has minimum
+degree two and by~\eqref{eq:H} at most one cycle. Using a cycle twice
+would exhaust both sectors at every vertex, forcing \(G\) to be a cycle.
+
+Two distinct cycles of lengths \(a,b\) and any connecting path span
+at least 17 vertices by~\eqref{eq:H}. Hence they share at most
+\(a+b-17\) vertices if they meet, and otherwise have distance
+at least \(18-a-b\). Call 6-, 8- and 10-faces short and others long.
+Between sides opposite distinct short faces the intervening sides
+give a connecting walk. Thus for pairs
+\((6,6),(6,8),(6,10),(8,8)\) the minimum gaps are \(6,4,2,2\).
+A short \(a\)-face occupies at most \(\min(a,d+a-18)\) sides of a
+long \(d\)-face. For \(d\le16\) the shared edges form a forest on
+the common vertices, and for \(d\ge18\) use the short cycle itself.
+
+Start each face with its length and transfer \(2/3\) to hexagons
+and \(1/4\) to octagons per shared side~\cite{fil,song}.
+Only long faces send charge since sharing a side requires \(a+b\ge19\)
+for short cycles. Every short face finishes at 10. On a long face
+\(F\) mark the \(h\) sides opposite hexagons and \(o\) opposite octagons.
+With \(f\) faces in all, the surplus satisfies
+\[
+ u(F)=d-10-\tfrac23h-\tfrac14o,\qquad
+ \sum_{F\text{ long}}u(F)=2m-10f.
+\]
+Each degree-two vertex divides one unit equally among its long corners,
+if any. Let \(Q(F)\) be the weight received. A corner weighs at most 1,
+at most \(1/2\) touching a side between long faces, and zero where
+the opposite face changes, since at degree two the other corner
+borders both sides. We claim \(Q\le5u\).
+
+\hlabel{\(d=12\)}
+Here \(h=0\). Two sides shared with one octagon would involve at
+most three common vertices, giving exactly the path in
+Figure~\ref{fig:theta}. Thus the octagons are distinct, \(o\le4\)
+by the gaps and \(2o\) end corners weigh zero. A run opposite one
+decagon has length \(l\le4\) and contributes at most \(l-1\le3l/4\).
+Sides between long faces contribute at most half their number. Hence
+\[
+ Q\le\min\{12-2o,\tfrac34(12-o)\}\le10-\tfrac54o=5u .
+\]
+
+\hlabel{\(d\ge14,\ h=0\)}
+Let \(j\) count distinct opposite octagons and \(x=[j\ge2]\).
+Then \(o\le(1+x)(d-10)\) by the individual bound for \(j\le2\),
+and by three gaps giving \(o\le d-6\le2(d-10)\) for \(j\ge3\).
+If \(x=1\) two gaps give four zero-weight ends. Thus
+\[
+ Q\le d-4x\le\tfrac54(3-x)(d-10)\le5u .
+\]
+
+\hlabel{\(d\ge14,\ h>0\)}
+One hexagon contributes at most \(d-12\) sides and two distinct
+ones leave two six-side gaps. Hence \(h\le d-12\). Put \(y=[o>0]\).
+If \(y=0\) a hexagon run has two zero-weight ends. Otherwise choose
+two changes of type in the cyclic list of marks. Each gap has length
+at least four. From its hexagon end the first two sides face long
+faces by the hexagon--decagon gap. Both end corners weigh zero
+and the first two interior corners at most \(1/2\) each. This loses
+at least three per gap on disjoint corner occurrences. Therefore
+\(h+o\le d-12+4y\) and
+\[
+ Q\le d-2-4y\le\tfrac53d-10-5y\le5u,\qquad
+ \tfrac23h+\tfrac14o=\tfrac5{12}h+\tfrac14(h+o).
+\]
+
+If both corners at a degree-two vertex are short, the two short cycles
+share its two-edge path. Then \(20\ge a+b\ge17+3\), so both are
+decagons sharing exactly three vertices. Their union is \(\D\)
+with that vertex the unique midpoint of its short branch. This
+injects such vertices into the copies counted by \(s(G)\)~\cite[Lemma~3]{song}.
+Counting degree-two vertices gives
+\[
+ 3n-2m+E=n_2\le s(G)+\sum_{F\text{ long}}Q(F)
+ \le s(G)+5(2m-10f).
+\]
+Substitute \(f=m-n+\chi\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{t:bound}]
+Thrackleability is hereditary, so~\cite[Theorem~1.1]{fil} gives~\eqref{eq:H}.
+In each component with \(m>n\) prune leaves, preserving \(m-n\).
+The core is not a cycle and admits the required embedding
+\cite[Lemma~4.2]{fil} with \(\chi=2\) if bipartite and 1 otherwise.
+Theorem~\ref{t:main} and~\cite[\S6]{song} exclude \(\T\) and \(\D\).
+Thus \(47n-38m\ge50\chi\) by Theorem~\ref{t:count}. Each restored
+leaf adds 9. Components with \(m\le n\) contribute at least 9 per
+vertex, enough in aggregate if none has positive excess.
+\end{proof}
+
+\begin{thebibliography}{10}
+\small
+\bibitem{sch} \'A. Begu\'e.
+\emph{Jordan--Sch\"onflies in Lean}.
+Source revision
+\href{https://github.com/alonamaloh/schoenflies-lean/tree/05a43d29cde026618777db3d4e4316204ccca237}{\texttt{05a43d29cde0}},
+2026. The supplement includes the imported modules and a compatibility patch.
+
+\bibitem{cadical} A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks
+and F. Pollitt. CaDiCaL 2.0. In \emph{Computer Aided Verification},
+LNCS 14681, 133--152, 2024. \durl{10.1007/978-3-031-65627-9_7}.
+\href{https://github.com/arminbiere/cadical}{Solver repository}.
+
+\bibitem{lrat} L. Cruz-Filipe, M. J. H. Heule, W. A. Hunt, Jr.,
+M. Kaufmann and P. Schneider-Kamp. Efficient certified RAT verification.
+In \emph{Automated Deduction -- CADE 26}, 220--236, 2017.
+\durl{10.1007/978-3-319-63046-5_14}.
+
+\bibitem{lean} L. de Moura and S. Ullrich.
+The Lean 4 theorem prover and programming language.
+In \emph{Automated Deduction -- CADE 28}, 625--635, 2021.
+\durl{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{fil} I. Filkovi\'c.
+Conway's thrackle conjecture: an upper bound of \(5n/4\).
+Preprint, 2026.
+\href{https://arxiv.org/abs/2612.01414v1}{arXiv:2612.01414v1}.
+
+\bibitem{fp} R. Fulek and J. Pach.
+A computational approach to Conway's thrackle conjecture.
+\emph{Computational Geometry} \textbf{44} (2011), 345--355.
+\durl{10.1016/j.comgeo.2011.02.001}.
+
+\bibitem{lps} L. Lov\'asz, J. Pach and M. Szegedy.
+On Conway's thrackle conjecture.
+\emph{Discrete \& Computational Geometry} \textbf{18} (1997), 369--376.
+\durl{10.1007/PL00009322}.
+
+\bibitem{song} X. Song.
+Decagon pairs and an improved upper bound for thrackleable graphs.
+Preprint, 2026.
+\href{https://arxiv.org/abs/2612.06932v1}{arXiv:2612.06932v1}.
+\end{thebibliography}
+\end{document}
+

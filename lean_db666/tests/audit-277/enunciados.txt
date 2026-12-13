@@ -1,0 +1,32 @@
+Db666.D2Geometry.Concrete.theta_after_277 (U : TopologicalS2Thrackle Concrete.model theta2610SimpleGraph) :
+  ∃ p ∈ Q.remaining, ∃ a, ThetaT.Model a ∧ cubeSat a p.2 = true
+Db666.ThetaT.LBatch.Q.of_batches
+  (rest :
+    ∀ p ∈ Q.remaining,
+      ∃ ws,
+        verifyAllTCuts ThetaT.graphs ws = true ∧
+          ∀ (a : Assign), ¬fastDbEval a (appendCubeUnitsFast (ThetaT.generated ws) p.2)) :
+  ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.Q.of_files {ws : List TCutWitness} {files : ThetaT.Files} (ok : Q.accepted ws files = true) :
+  ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.Q.partition :
+  Q.item.1 = 277 ∧
+    Q.item ∈ pending ∧
+      Q.item.2.length = 10 ∧
+        Q.remaining.length = 172 ∧
+          (List.map Prod.fst Q.remaining).Nodup ∧
+            277 ∉ List.map Prod.fst Q.remaining ∧ Q.remaining = List.filter (fun p => p.1 != 277) pending
+Db666.ThetaT.LBatch.Q.counts :
+  List.length Q.table = 7460 ∧
+    List.length Q.oRows = 409 ∧
+      List.length Q.kRows = 2687 ∧ List.length Q.dRows = 3604 ∧ List.length Q.clawRows = 738 ∧ List.length Q.tRows = 15
+Db666.ThetaT.LBatch.Q.assignment {U : SphereReduction.Drawing} {B : R3.Chart U} (ready : ThetaSym.Ready B)
+  (parity : SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read B)) ThetaT.graphs) :
+  ∃ g, KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read B)) g ∧ dbEval g Q.table = true
+Db666.ThetaT.LBatch.Q.contradicts {a : Assign} (sat : dbEval a Q.table = true) (cube : cubeSat a Q.item.2 = true) :
+  False
+Db666.ThetaT.LBatch.Q.excludes {U : SphereReduction.Drawing} {B : R3.Chart U} (ready : ThetaSym.Ready B)
+  (parity : SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read B)) ThetaT.graphs) {a : Assign}
+  (keep : KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read B)) a) : ¬cubeSat a Q.item.2 = true
+Db666.ThetaT.LRup.segment_sound {db : ClauseDB} {steps : List LratStep} {a : Assign}
+  (ok : ThetaT.LRup.segment db steps = true) (sat : dbEval a db = true) : dbEval a (ThetaT.LRup.outputs steps) = true

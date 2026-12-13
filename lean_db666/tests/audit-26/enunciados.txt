@@ -1,0 +1,57 @@
+Db666.D2Geometry.Concrete.theta_after_block26 (U : TopologicalS2Thrackle Concrete.model theta2610SimpleGraph) :
+  ∃ a,
+    ThetaT.Model a ∧ Clause.eval a C26.cut = true ∧ (∃ p ∈ C26.remaining, cubeSat a p.2 = true) ∧ B.Covers C26.blocks a
+Db666.D2Geometry.Concrete.theta_blocks63 (U : TopologicalS2Thrackle Concrete.model theta2610SimpleGraph) :
+  ∃ c ∈ C26.blocks, ∃ a, ThetaT.Model a ∧ cubeSat a c = true
+Db666.ThetaT.LBatch.C26.of_cover {cs : List Clause} (enough : ∀ (a : Assign), B.Covers C26.blocks a → B.Covers cs a)
+  (rest : C26.Refuted cs) : ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.C26.of_batches (rest : C26.Refuted C26.blocks) : ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.C26.of_files {learn : Bool} {ws : List TCutWitness} {files : ThetaT.Files}
+  (ok : C26.accepted learn ws files = true) : ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.C26.optimal :
+  C26.Exact C26.blocks ∧ C26.blocks.length = 63 ∧ ∀ (cs : List Clause), C26.Exact cs → 63 ≤ cs.length
+Db666.ThetaT.LBatch.C26.partition :
+  C26.remaining.length = 169 ∧
+    (List.map Prod.fst C26.remaining).Nodup ∧
+      97 ∉ List.map Prod.fst C26.remaining ∧
+        117 ∉ List.map Prod.fst C26.remaining ∧
+          C26.remaining = List.filter (fun p => p != B.left97 && p != B.right117) W.remaining
+Db666.ThetaT.LBatch.C26.excluded_count : theta2610IndexedLeaves293.length - C26.remaining.length = 124
+Db666.ThetaT.LBatch.C26.catalogue :
+  List.map C26.blockId C26.blocks = (List.map (fun x => x + 1) (List.range 64)).erase 26 ∧ C26.blockId B.pair = 26
+Db666.ThetaT.LBatch.C26.matched :
+  List.filter (fun c => Reuse.extendsCube c C26.unitCube) B.blocks = [B.pair] ∧
+    List.filter (fun p => Reuse.extendsCube p.2 C26.unitCube) W.remaining = [B.left97, B.right117]
+Db666.ThetaT.LBatch.C26.contradicts {a : Assign} (sat : dbEval a C26.table = true)
+  (cube : cubeSat a C26.unitCube = true) : False
+Db666.ThetaT.LBatch.C26.counts :
+  List.length C26.table = 17330 ∧
+    List.length C26.oRows = 1214 ∧
+      List.length C26.kRows = 5845 ∧
+        List.length C26.dRows = 8591 ∧
+          List.length C26.clawRows = 1643 ∧ List.length C26.symRows = 4 ∧ List.length C26.tRows = 33
+Db666.ThetaT.LBatch.C26.assignment {U : SphereReduction.Drawing} {B : R3.Chart U} (ready : ThetaSym.Ready B)
+  (parity : SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read B)) ThetaT.graphs) :
+  ∃ g, KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read B)) g ∧ dbEval g C26.table = true
+Db666.ThetaT.LBatch.C26.excludes : Reuse.Excluded B.pair ∧ Reuse.Excluded B.left97.2 ∧ Reuse.Excluded B.right117.2
+Db666.ThetaT.LBatch.C26.survivor {U : SphereReduction.Drawing} {chart : R3.Chart U} (ready : ThetaSym.Ready chart)
+  (parity : SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read chart)) ThetaT.graphs) {a : Assign}
+  (keep : KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read chart)) a)
+  (sat : CNF.eval a ThetaSym.fullPrefix = true) :
+  Clause.eval a C26.cut = true ∧ (∃ p ∈ C26.remaining, cubeSat a p.2 = true) ∧ B.Covers C26.blocks a
+Db666.ThetaT.LBatch.C26.redundant {a : Assign} (h : B.Covers C26.blocks a) : Clause.eval a C26.cut = true
+Db666.ThetaT.LBatch.Reuse.of_table {c : Clause} {table : ClauseDB} (primary : Reuse.Primary c)
+  (supply :
+    ∀ {U : SphereReduction.Drawing} {chart : R3.Chart U},
+      ThetaSym.Ready chart →
+        SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read chart)) ThetaT.graphs →
+          ∃ b, KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read chart)) b ∧ dbEval b table = true)
+  (refute : ∀ {b : Assign}, dbEval b table = true → cubeSat b c = true → False) : Reuse.Excluded c
+Db666.ThetaT.LBatch.Reuse.cover {proved targets : List Clause} (valid : ∀ c ∈ proved, Reuse.Excluded c)
+  (matchesAll : (targets.all fun t => proved.any (Reuse.extendsCube t)) = true) (t : Clause) :
+  t ∈ targets → Reuse.Excluded t
+Db666.ThetaT.LBatch.Reuse.add_row {c : Clause} (bad : Reuse.Excluded c) {U : SphereReduction.Drawing}
+  {chart : R3.Chart U} (ready : ThetaSym.Ready chart)
+  (parity : SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read chart)) ThetaT.graphs) {a : Assign}
+  (keep : KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read chart)) a) {rows : ClauseDB}
+  (sat : dbEval a rows = true) (k : ℕ) : dbEval a ((k, Reuse.blocking c) :: rows) = true

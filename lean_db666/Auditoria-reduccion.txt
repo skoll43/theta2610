@@ -1,0 +1,42 @@
+THRACKLE Θ(2,6,10) EN LA ESFERA CONCRETA
+Reducción geométrica a 173 hojas · Lean 4.36.0
+
+El único argumento de Concrete.theta_reduced es el supuesto thrackle.
+Se han excluido 120 hojas de 293. La inexistencia global sigue abierta.
+Las firmas de referencia se encuentran en tests/audit-reduccion/enunciados.txt.
+
+Pruebas verificadas
+  26 hojas por K y 55 por D2, con exclusiones disjuntas.
+  39 refutaciones locales RUP cuyas entradas quedan justificadas.
+  47.952 referencias, con 14.907 índices distintos.
+  565 filas de orden, 7.785 de K y 4.951 de D2 en el prefijo original.
+  1.584 filas de K₁,₃ interpretadas simultáneamente a partir de las leyes geométricas.
+  16 filas de simetría y 6 cortes T con los testigos de LSix.
+  La segunda asignación preserva las variables primarias compartidas.
+
+Compilación incremental y auditoría
+  Capa continua con 583 módulos en el orden de Continuous/check.sh.
+  64 módulos nuevos y D2Audit compilados en estricto y reproducidos con leanchecker.
+  Se reutilizaron los módulos sin cambios de la compilación anterior.
+  Los 6 módulos del puente externo se recompilaron y se reprodujeron.
+  El puente reutilizó el puerto de Schönflies ya compilado con la misma versión.
+  Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+  Schönflies 05a43d29cde026618777db3d4e4316204ccca237.
+  2.335 consultas de axiomas en la capa continua, 46 sin axiomas.
+  77 consultas de axiomas en el puente.
+  Todas las dependencias están en el conjunto propext, Classical.choice y Quot.sound.
+  Los registros en tests/audit-reduccion corresponden a esta versión.
+  Los registros bajo tests/audit-lrat documentan la etapa anterior.
+
+Comprobación independiente de datos
+  Se regeneraron y compararon 48 fuentes derivadas de los certificados.
+  Coincidieron las 121.408 cláusulas exportadas de los dos polos de K₁,₃.
+  El comprobador externo aceptó las 39 pruebas con sus fórmulas de hoja.
+  La igualdad histórica inputsOK = true se comprueba por ejecución.
+  Para demostrar la igualdad en el kernel se aislaron dos obligaciones de K₁,₃.
+  El teorema geométrico y of_batches prescinden de ambas.
+  Se validaron en Python 173 asignaciones a la subfórmula de 14.907 cláusulas
+  junto con las 1.919 unidades de las hojas pendientes, hoja por hoja.
+  El resultado parcial no decide las hojas de la fórmula completa.
+
+Véase Reduccion.md para reproducir los cálculos y consultar el alcance exacto.

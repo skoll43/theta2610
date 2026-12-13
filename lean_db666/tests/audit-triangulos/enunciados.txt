@@ -1,0 +1,102 @@
+Db666.D2Geometry.Concrete.theta_sat_T
+  (U : Db666.TopologicalS2Thrackle Db666.D2Geometry.Concrete.model Db666.theta2610SimpleGraph) :
+  ∃ a,
+    Db666.CNF.eval a Db666.ThetaSym.fullPrefix = true ∧
+      Db666.SatisfiesAllTris a Db666.ThetaT.graphs ∧
+        ∀ (ws : List Db666.TCutWitness),
+          Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true → Db666.CNF.eval a (Db666.ThetaT.combined ws) = true
+Db666.ThetaT.chart_parity {U : Db666.D2Geometry.SphereReduction.Drawing} (A : Db666.R3.Chart U) :
+  Db666.SatisfiesAllTris (Db666.Theta2610Encoder.primaryAssign (Db666.R3.read A)) Db666.ThetaT.graphs
+Db666.ThetaT.outline_jordan {U : Db666.D2Geometry.SphereReduction.Drawing} (A : Db666.R3.Chart U)
+  {t : Db666.ThetaT.Shape} (ht : t.Good) :
+  ∃ γ, Continuous γ ∧ Function.Periodic γ 1 ∧ Set.InjOn γ (Set.Ico 0 1) ∧ Set.range γ = Db666.ThetaT.Shape.outline A t
+Db666.ThetaT.local_flip {U : Db666.D2Geometry.SphereReduction.Drawing} (A : Db666.R3.Chart U)
+  {e s : Db666.Theta2610Encoder.Edge} (h : Db666.R3.Cross e s) {Γ L R : Set Db666.D2Plane.Plane}
+  (near :
+    ∀ᶠ (z : Db666.D2Plane.Plane) in nhds (A.path e ((Db666.D2Geometry.Concrete.parameters U).crossingParameter e s h)),
+      z ∈ Γ ↔ z ∈ Set.range (A.path s))
+  (ol : IsOpen L) (orr : IsOpen R) (sep : Disjoint L R) (cover : L ∪ R = Γᶜ) (fl : frontier L = Γ) (fr : frontier R = Γ)
+  {l r : ↑unitInterval} (lt : l < (Db666.D2Geometry.Concrete.parameters U).crossingParameter e s h)
+  (tr : (Db666.D2Geometry.Concrete.parameters U).crossingParameter e s h < r) :
+  ∃ u ∈ Set.Ioo l ((Db666.D2Geometry.Concrete.parameters U).crossingParameter e s h),
+    ∃ v ∈ Set.Ioo ((Db666.D2Geometry.Concrete.parameters U).crossingParameter e s h) r,
+      ¬(A.path e u ∈ L ↔ A.path e v ∈ L)
+Db666.ThetaT.trace_parity (color : ↑unitInterval → Bool) {a b : ↑unitInterval} (ab : a < b) (xs : List ↑unitInterval)
+  (nodup : xs.Nodup) (inside : ∀ x ∈ xs, x ∈ Set.Ioo a b)
+  (same : ∀ (l r : ↑unitInterval), a ≤ l → l ≤ r → r ≤ b → (∀ x ∈ xs, x ∉ Set.Icc l r) → color l = color r)
+  (flip :
+    ∀ x ∈ xs,
+      ∀ (l r : ↑unitInterval),
+        a ≤ l → l < x → x < r → r ≤ b → ∃ u ∈ Set.Ioo l x, ∃ v ∈ Set.Ioo x r, color u ≠ color v) :
+  (color a ^^ color b) = decide (xs.length % 2 = 1)
+Db666.ThetaT.path_parity {U : Db666.D2Geometry.SphereReduction.Drawing} (A : Db666.R3.Chart U) {t : Db666.ThetaT.Shape}
+  {e : Db666.Theta2610Encoder.Edge} {stop : Option Db666.Theta2610Encoder.Edge} (ht : t.Good) (he : t.Outside e)
+  (target : t.Target e stop) {L R : Set Db666.D2Plane.Plane}
+  (reg : Db666.ThetaT.Regions (Db666.ThetaT.Shape.outline A t) L R) :
+  (Db666.ThetaT.paint L (A.path e (Db666.ThetaT.sourceTime U t e)) ^^
+      Db666.ThetaT.paint L (A.path e (Db666.ThetaT.stopTime U e stop))) =
+    decide (Db666.ThetaT.count U e stop (t.used e) % 2 = 1)
+Db666.ThetaT.shared_crossing {U : Db666.D2Geometry.SphereReduction.Drawing} (A : Db666.R3.Chart U)
+  {e f : Db666.Theta2610Encoder.Edge} (hc : Db666.R3.Cross e f) :
+  A.path e (Db666.ThetaT.param U e f) = A.path f (Db666.ThetaT.param U f e)
+Db666.ThetaT.stable_triangles {a g : Db666.Assign} (keep : Db666.KSignedSum.Agrees 1939 a g)
+  (h : Db666.SatisfiesAllTris a Db666.ThetaT.graphs) : Db666.SatisfiesAllTris g Db666.ThetaT.graphs
+Db666.ThetaT.sat_batch (U : Db666.D2Geometry.SphereReduction.Drawing) {ws : List Db666.TCutWitness}
+  (verified : Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true) :
+  ∃ a, Db666.CNF.eval a (Db666.ThetaT.combined ws) = true
+Db666.ThetaT.generated_sat (U : Db666.D2Geometry.SphereReduction.Drawing) {ws : List Db666.TCutWitness}
+  (verified : Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true) : ∃ a, Db666.fastDbEval a (Db666.ThetaT.generated ws)
+Db666.ThetaT.of_pending {ws : List Db666.TCutWitness} {steps : ℕ → List Db666.LratStep}
+  (verified : Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true)
+  (rest :
+    ∀ item ∈ Db666.ThetaT.pending (Db666.ThetaT.generated ws) steps,
+      ∀ (a : Db666.Assign), ¬Db666.fastDbEval a (Db666.appendCubeUnitsFast (Db666.ThetaT.generated ws) item.2)) :
+  ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+Db666.ThetaT.Core.checked_count :
+  Db666.ThetaT.Core.table.length = 75 ∧
+    Db666.ThetaT.Core.traces.length = 83 ∧
+      (List.filter Db666.ThetaT.Core.proved Db666.theta2610IndexedLeaves293).length = 83 ∧
+        (Db666.ThetaT.Core.traces.all fun p =>
+              (List.filter Db666.ThetaT.Core.proved Db666.theta2610IndexedLeaves293).any fun x => x.1 == p.1) =
+            true ∧
+          Db666.ThetaT.Core.left.length = 210
+Db666.ThetaT.Core.suffices_left {db : Db666.FastClauseDB} (ok : Db666.ThetaT.Core.present db = true)
+  (rest :
+    ∀ item ∈ Db666.ThetaT.Core.left, ∀ (a : Db666.Assign), ¬Db666.fastDbEval a (Db666.appendCubeUnitsFast db item.2))
+  (a : Db666.Assign) : ¬Db666.fastDbEval a db
+Db666.ThetaT.of_core {ws : List Db666.TCutWitness} (verified : Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true)
+  (present : Db666.ThetaT.Core.present (Db666.ThetaT.generated ws) = true)
+  (rest :
+    ∀ item ∈ Db666.ThetaT.Core.left,
+      ∀ (a : Db666.Assign), ¬Db666.fastDbEval a (Db666.appendCubeUnitsFast (Db666.ThetaT.generated ws) item.2)) :
+  ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+Db666.ThetaT.of_core_files {ws : List Db666.TCutWitness} {files : Db666.ThetaT.Files}
+  (ok : Db666.ThetaT.coreAccepted ws files = true) : ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+def Db666.ThetaT.coreAccepted : List Db666.TCutWitness → Db666.ThetaT.Files → Bool :=
+fun ws files =>
+  Db666.verifyAllTCuts Db666.ThetaT.graphs ws &&
+    have db := Db666.ThetaT.generated ws;
+    Db666.ThetaT.Core.present db && Db666.ThetaT.Core.left.all fun item => Db666.ThetaT.leafOK db item.2 (files item.1)
+Db666.ThetaT.of_accepted {ws : List Db666.TCutWitness} {files : Db666.ThetaT.Files}
+  (ok : Db666.ThetaT.accepted ws files = true) : ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+Db666.D2Geometry.SphereRealization.excluded_of_accepted {S : Db666.S2JordanSchoenfliesModel}
+  (R : Db666.D2Geometry.SphereRealization S) {ws : List Db666.TCutWitness} {files : Db666.ThetaT.Files}
+  (ok : Db666.ThetaT.accepted ws files = true) : ¬Nonempty (Db666.TopologicalS2Thrackle S Db666.theta2610SimpleGraph)
+def Db666.ThetaT.Model : Db666.Assign → Prop :=
+fun a =>
+  Db666.CNF.eval a Db666.ThetaSym.fullPrefix = true ∧
+    Db666.SatisfiesAllTris a Db666.ThetaT.graphs ∧
+      ∀ (ws : List Db666.TCutWitness),
+        Db666.verifyAllTCuts Db666.ThetaT.graphs ws = true → Db666.CNF.eval a (Db666.ThetaT.combined ws) = true
+def Db666.ThetaT.generated : List Db666.TCutWitness → Db666.FastClauseDB :=
+fun ws => (none :: List.map some (Db666.ThetaT.combined ws)).toArray
+def Db666.ThetaT.accepted : List Db666.TCutWitness → Db666.ThetaT.Files → Bool :=
+fun ws files =>
+  Db666.verifyAllTCuts Db666.ThetaT.graphs ws &&
+    have db := Db666.ThetaT.generated ws;
+    Db666.ThetaSym.pairPresent db && Db666.ThetaT.remainingOK db files
+def Db666.ThetaT.pending : Db666.FastClauseDB → (ℕ → List Db666.LratStep) → List (ℕ × List Db666.Lit) :=
+fun db steps =>
+  List.filter
+    (fun item => !Db666.checkLratFast (Db666.appendCubeUnitsFast db item.2) Db666.theta2610BaseCnfVars (steps item.1))
+    Db666.theta2610IndexedLeaves293

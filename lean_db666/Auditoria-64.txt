@@ -1,0 +1,46 @@
+THRACKLE Θ(2,6,10) EN LA ESFERA CONCRETA
+Cobertura exacta mínima de 64 cubos · Lean 4.36.0
+
+Resultado formal
+  Concrete.theta_blocks64 recibe únicamente el supuesto dibujo.
+  De él obtiene un modelo que satisface uno de los 64 bloques.
+  B.optimal demuestra la igualdad de las regiones para toda asignación.
+  También prueba que toda lista de cubos con esa región tiene longitud ≥ 64.
+  Los 64 testigos y 2.016 separadores se comprueban en el kernel.
+  La cota se aplica a uniones exactas de cubos, sin hipótesis geométricas.
+  Quedan 171 hojas originales pendientes y 122 de 293 excluidas.
+  La inexistencia global sigue abierta.
+
+Compilación incremental y auditoría
+  Lean 4.36.0 con avisos tratados como errores.
+  Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+  Schönflies 05a43d29cde026618777db3d4e4316204ccca237.
+  Continuous/check.sh enumera los 740 módulos continuos del proyecto.
+  Se compilaron los 7 nuevos módulos B y D2Audit.
+  Se recompilaron los 9 módulos del puente externo.
+  Se reutilizaron las dependencias previas y el puerto de Schönflies.
+  leanchecker reprodujo los 17 módulos de esta etapa.
+  2.551 consultas de axiomas en la capa continua, 51 sin axiomas.
+  93 consultas en el puente, 6 de ellas en BTheorem.
+  Solo se encontraron propext, Classical.choice y Quot.sound.
+  Registros en tests/audit-64 y firmas en enunciados.txt.
+
+Cotejos ejecutables
+  Se regeneraron picked.json, BData.lean, BMinimum.lean y el catálogo.
+  La tabla de 23 variables comprende 8.388.608 asignaciones.
+  Las dos descripciones coinciden exactamente en las 1.918.592 pendientes.
+  81.920 asignaciones satisfacen más de un bloque. Se solapan 6 pares.
+  169 hojas completas y 2 divididas. En total hay 173 rutas.
+  La hoja 84 se divide por la variable 67 y la 246 por la variable 4.
+  El archivo incremental conserva 604.230 cláusulas y añade 64 consultas.
+
+Piloto de refutación de las hojas 97 y 117
+  Lean comprueba la equivalencia con el bloque 26 y el paso a cinco signos.
+  El ejecutable lrat_check_fast acepta las cuatro versiones del certificado.
+  La prueba compartida ocupa 1.360.492 bytes con 7.094 adiciones y 153.531 pistas.
+  Los dos certificados independientes suman 2.622.405 bytes y 13.984 adiciones.
+  Resultados por etapa en tests/blocks-64/search/benchmark/comparison.csv.
+  Sigue pendiente justificar las premisas y el LRAT conjunto en el kernel.
+  Se conserva la distinción entre el control ejecutable y la prueba formal.
+
+Véase Bloques-64.md para la explicación y la reproducción.

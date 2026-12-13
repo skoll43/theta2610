@@ -1,0 +1,16 @@
+303 candidates
+65 cubes if every leaf must fit in one cube
+57 constraints, 57 cubes, 63168 missing
+69 constraints, 58 cubes, 49984 missing
+75 constraints, 59 cubes, 43136 missing
+80 constraints, 60 cubes, 48640 missing
+85 constraints, 61 cubes, 14464 missing
+90 constraints, 63 cubes, 13952 missing
+93 constraints, 63 cubes, 12544 missing
+94 constraints, 63 cubes, 23872 missing
+99 constraints, 63 cubes, 9376 missing
+101 constraints, 63 cubes, 5440 missing
+103 constraints, 64 cubes, 0 missing
+64 lower bound witnesses
+volume with multiplicity 5316608
+volume with multiplicity 2000512

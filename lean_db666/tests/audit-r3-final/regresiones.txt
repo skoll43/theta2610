@@ -1,0 +1,27 @@
+'Db666.CheckR3.first_triple' depends on axioms: [propext]
+'Db666.CheckR3.first_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3.selected' depends on axioms: [propext]
+'Db666.CheckR3.transpositions' depends on axioms: [propext]
+'Db666.CheckR3.numbering' does not depend on any axioms
+'Db666.CheckR3.optional' does not depend on any axioms
+'Db666.CheckR3.blocker_needed' does not depend on any axioms
+'Db666.CheckR3.false_witness' does not depend on any axioms
+'Db666.CheckR3.model_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.pole_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.exterior_enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.arbitrary_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.fixed_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.marked_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.both_interiors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.remote_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Square.preserved_primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.corners_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.right_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.left_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.horizontal_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.exterior_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.tiny_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.from_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.by_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckR3Realization.by_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]

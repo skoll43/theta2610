@@ -1,0 +1,10 @@
+'Db666.CheckLBatch.two_steps' depends on axioms: [propext]
+'Db666.CheckLBatch.missing' depends on axioms: [propext]
+'Db666.CheckLBatch.polarity' depends on axioms: [propext]
+'Db666.CheckLBatch.stale' depends on axioms: [propext]
+'Db666.CheckLBatch.unsupported' depends on axioms: [propext]
+'Db666.CheckLBatch.large_id' depends on axioms: [propext]
+'Db666.CheckLBatch.cube_mismatch' does not depend on any axioms
+'Db666.CheckLBatch.wrong_db' does not depend on any axioms
+'Db666.CheckLBatch.direct_examples' does not depend on any axioms
+'Db666.CheckLBatch.archive_steps' does not depend on any axioms

@@ -1,0 +1,43 @@
+Db666.D2Geometry.Concrete.theta_reduced (U : TopologicalS2Thrackle Concrete.model theta2610SimpleGraph) :
+  ∃ p ∈ pending, ∃ a, ThetaT.Model a ∧ cubeSat a p.2 = true
+Db666.D2Geometry.Concrete.theta_pending (U : TopologicalS2Thrackle Concrete.model theta2610SimpleGraph)
+  {ws : List TCutWitness} (cuts : verifyAllTCuts ThetaT.graphs ws = true) :
+  ∃ p ∈ pending, ∃ a, fastDbEval a (appendCubeUnitsFast (ThetaT.generated ws) p.2)
+Db666.ThetaT.LBatch.of_batches
+  (rest :
+    ∀ item ∈ pending,
+      ∃ ws,
+        verifyAllTCuts ThetaT.graphs ws = true ∧
+          ∀ (a : Assign), ¬fastDbEval a (appendCubeUnitsFast (ThetaT.generated ws) item.2)) :
+  ¬Nonempty Drawing
+Db666.ThetaT.LBatch.of_pending_files {ws : List TCutWitness} {files : ThetaT.Files}
+  (ok : pendingFiles ws files = true) : ¬Nonempty Drawing
+Db666.ThetaT.LBatch.partition :
+  List.length certificates = 39 ∧
+    (List.map (fun c => c.item.1) certificates).Nodup ∧
+      (List.all certificates fun c => liveTree.contains c.item) = true ∧
+        pending.length = 173 ∧
+          (List.map Prod.fst pending).Nodup ∧ pending = List.filter (fun p => !covered certificates p) ThetaT.Core.left
+Db666.ThetaT.LBatch.direct_count :
+  (List.filter blocked theta2610IndexedLeaves293).length = 81 ∧
+    liveTree.length = 212 ∧
+      (theta2610IndexedLeaves293.all fun p => !(ThetaT.starBlocked p.2 && ThetaT.dTwoBlocked p.2)) = true
+Db666.ThetaT.LBatch.references : (List.all certificates fun c => List.isSublist c.table sourceRows) = true
+Db666.ThetaT.LBatch.source_sizes :
+  List.length orderSource = 565 ∧
+    List.length cutSource = 7785 ∧
+      List.length pairSource = 4951 ∧
+        List.length spokeSource = 1584 ∧
+          List.length symSource = 16 ∧ List.length triSource = 6 ∧ List.length sourceRows = 14907
+Db666.ThetaT.LBatch.source_unique : (List.map Prod.fst sourceRows).Nodup
+Db666.ThetaT.LBatch.reference_count : (List.map (fun c => List.length c.table) certificates).sum = 47952
+Db666.ThetaT.LBatch.verified_prefix :
+  Span archivedPrefix 0 324141 (orderSource ++ cutSource ++ pairSource) ∧
+    prefixNext false (PairFamily.archivedCuts false) = 63593
+Db666.ThetaT.LBatch.claw_sat {a : Assign} {s : K13.Sides} (h : K13.Both a s) (f : Assign)
+  (keep : KSignedSum.Agrees 1939 a f) : ∃ g, KSignedSum.Agrees 63593 f g ∧ dbEval g clawRows = true
+Db666.ThetaT.LBatch.ready_sources {U : Drawing} {B : R3.Chart U} (h : ThetaSym.Ready B)
+  (parity : SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read B)) ThetaT.graphs) :
+  ∃ g, KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read B)) g ∧ dbEval g sourceRows = true
+Db666.ThetaT.LBatch.inputsOK_of_claw_layout (pos : Span K13.added 324141 445549 spokeSource)
+  (cursor : K13.afterK13 = 83783) : inputsOK = true

@@ -1,0 +1,5 @@
+source OK adiciones=305113 borrados=0 CNF a903e7be56790b038d76d01bcce14c5a594d3884eeee43db1e417d5d1bb4c53c LRAT fffab4510b62e4aaf1510c6f7ef78e89e89acc319797202e2bc7ac83dc6a5acd
+Unidades usadas [-19, -96, 5, 14, -15] de 7 · adiciones=305113 pistas=5945042
+Destinos compatibles block_21 leaf_104 leaf_123 leaf_173 leaf_174 leaf_175 leaf_201 leaf_202 leaf_222 leaf_223 leaf_278
+shared OK adiciones=305113 borrados=0 CNF 42af2d77f936a39fe3f2fbbada4501f71d003c4ae27f32680c5a6285be3a8e0d LRAT 4f4639b3c53de307bad11ee47f24aeaec2244e51f8fd9d16e794fd025cb2d5f4
+block_21 OK adiciones=305113 borrados=0 CNF 0d9d3452c808181754478146f5f81ddbfcc82a0b840901b58be77c7deb82f5cb LRAT 6f3546f114870e682a17c1fb28c52185f93b930369d56eedc2a270344dc839cf

@@ -1,0 +1,43 @@
+pole false ops 17164 checks 4455 groups 13965 signals 10095 next 73688 clause 384846
+pole true ops 17164 checks 4455 groups 13965 signals 10095 next 83783 clause 445550
+Generated 5845 K rows in 18 blocks.
+1214 order rows, 1643 K13 rows, 1284 groups, 1196 signals, 21 batches.
+CNF 1125932fb20e8cef75565121964514de1b760f373751b68d5cf1e8caea8f65d8 LRAT 1671db8d7edfd35b6f20cdd3876241e0a65fa35a13340671e1e15209dcc4efa7
+cube C26 rows 17330 steps 7094 hints 153531 segments 35
+00 imports 1462 steps 381 hints 3371
+01 imports 1542 steps 321 hints 4343
+02 imports 1906 steps 425 hints 3251
+03 imports 1855 steps 336 hints 3638
+04 imports 2240 steps 295 hints 3911
+05 imports 2322 steps 309 hints 3766
+06 imports 2439 steps 261 hints 4083
+07 imports 2578 steps 252 hints 3943
+08 imports 2317 steps 261 hints 3962
+09 imports 2174 steps 190 hints 4403
+10 imports 2140 steps 415 hints 3009
+11 imports 1553 steps 448 hints 3505
+12 imports 2587 steps 283 hints 3754
+13 imports 2432 steps 212 hints 4247
+14 imports 2285 steps 210 hints 4114
+15 imports 2578 steps 214 hints 4198
+16 imports 2768 steps 202 hints 4324
+17 imports 2831 steps 159 hints 4567
+18 imports 2378 steps 169 hints 4445
+19 imports 2502 steps 207 hints 3784
+20 imports 2498 steps 166 hints 4531
+21 imports 2959 steps 158 hints 4918
+22 imports 2682 steps 133 hints 4788
+23 imports 2523 steps 112 hints 4780
+24 imports 2272 steps 114 hints 5019
+25 imports 3109 steps 117 hints 5168
+26 imports 2349 steps 76 hints 5496
+27 imports 2626 steps 81 hints 4771
+28 imports 2109 steps 89 hints 5185
+29 imports 2597 steps 110 hints 5356
+30 imports 2199 steps 65 hints 5848
+31 imports 2309 steps 124 hints 5170
+32 imports 2270 steps 83 hints 5351
+33 imports 2135 steps 91 hints 5219
+34 imports 1489 steps 25 hints 3313
+Matched block IDs [26] and leaf IDs [97, 117]
+Generated 87 modules

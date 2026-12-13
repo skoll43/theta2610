@@ -1,0 +1,2 @@
+LRup.segment accepted leaf 277 with 7460 input rows, 8 cited cube units and 2218 additions.
+LRup.segment accepted leaf 23 with 14202 input rows, 7 cited cube units and 5596 additions.

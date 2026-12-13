@@ -1,0 +1,74 @@
+Thrackle Θ(2,6,10) · Schönflies y seis extremos · 12 de diciembre de 2026
+Lean 4.36.0 · Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+alonamaloh/schoenflies-lean · 05a43d29cde026618777db3d4e4316204ccca237
+
+Resultado
+  R3.free_aligned da la identificación de los lados y de la cara vacía,
+  las dos escalas de aislamiento y los seis cortes. Admite las dos
+  elecciones de la plantilla en la misma carta de un dibujo normalizado.
+  R3.free_aligned_unoriented permite elegir primero la orientación.
+  R3.Site.patch construye un dibujo efectivo a partir del sitio inicial.
+  R3.Extensions.redrawn obtiene el efecto de una extensión compatible.
+  R3.minimum_or_model y R3.sat_or_isolated son disyunciones demostradas.
+  R3.sat_of_fit exige FitAtMinimum. R3.sat_of_extensions exige el ajuste
+  de las ramas en un mínimo. No se ha probado ninguna de esas hipótesis.
+  Sigue pendiente deducir el prefijo hasta R-III para todo dibujo.
+  No se ejecutaron las refutaciones LRAT por hoja.
+
+Dependencias externas
+  La biblioteca original fija Lean y Mathlib 4.32.2. Se incluyen las
+  fuentes originales de los 128 módulos alcanzados desde el teorema,
+  su README y la licencia Apache 2.0. El parche para 4.36.0 afecta a
+  24 módulos. Se aplica sobre una copia y se verifica con SHA-256.
+  SHA-256 del parche de compatibilidad
+  be7944249d35a31ea2ec7103c41a13d7c24c5aee9967706f52791d69e55b890d
+  Huella agregada de fuentes y licencia originales
+  02d6124d109e2a9e51f30084553d5d96b5e43e15d3addb27bfc5a6001f01e6c3
+  Huella agregada de fuentes y licencia tras aplicar el parche
+  82b2c4df1b12a4a2e1e57d31f8c07add9e1bf2b42e52b53f1092695cb9cac4e4
+
+  Se completaron en una carpeta separada los 245 módulos de Mathlib que
+  faltaban para los 21 imports directos. Se hicieron una compilación
+  incremental de Schönflies y una segunda desde las fuentes originales
+  con tests/prepare_schoenflies.py, en una carpeta nueva. La segunda
+  produjo 393 avisos de la biblioteca externa, principalmente nombres
+  obsoletos y sugerencias de simplificación. Ninguno indica una prueba
+  omitida. Los siete teoremas de control usaron solo axiomas estándar.
+  Se reprodujeron con el núcleo los 128 módulos de la primera compilación
+  mediante replayFromImports, uno por proceso. Las 128 huellas de fuentes
+  coinciden con las de la segunda. El puente se compiló y se reprodujo
+  también sobre esta segunda compilación.
+
+Proyecto
+  Se comprobó el orden de los 420 módulos continuos. Frente a Thrackle-R3.zip
+  se añadieron 25 módulos y se modificaron D2SphereChart, D2ExteriorTurn
+  y D2Audit. Los 28 se compilaron en un directorio aislado con advertencias
+  como errores y pasaron leanchecker individualmente. Los módulos locales
+  sin cambios y el núcleo finito se reutilizaron de la etapa anterior.
+  Se revisaron del mismo modo R3Euclidean y R3SchoenfliesProof.
+  R3JordanProof volvió a compilar y pasó leanchecker por separado.
+  Se probaron por etapas los scripts de preparación, compilación y replay.
+  El entorno parcial de Mathlib se preparó de forma incremental. No se
+  repitió la construcción completa de Mathlib ni del proyecto desde cero.
+
+  D2Audit hizo 1.906 consultas, incluidas 134 nuevas. En 39 casos no se
+  requirió ningún axioma. Las 1.867 restantes solo usan subconjuntos de
+  propext, Classical.choice y Quot.sound. Las 14 consultas del puente
+  de Schönflies y las 9 de Jordan también pasaron sin axiomas adicionales.
+  Pasaron las 9 regresiones de CheckR3Geometry y las 9 de CheckR3Square.
+
+Comprobación finita repetida
+  CheckR3.lean y check_r3.py verificaron la fórmula completa hasta R-III.
+  El resultado de Lean coincidió byte por byte con la reconstrucción.
+  103.130 variables · 484.753 cláusulas · 508 triples · 19.348 bloqueadores
+  La cola de simetría de 28 cláusulas queda fuera de este prefijo.
+  SHA-256 del DIMACS generado, sin compresión
+  b996a4f6fb4d1f70630d79feace950e1b492a53a2acdb4dedd92309db7ef2532
+
+Registros empaquetados en tests/audit-r3
+  nuevos.txt           Consultas incorporadas a D2Audit
+  puente.txt           Teoremas externos y aplicación al proyecto
+  local.txt            Módulos locales y puentes reproducidos
+  replay.txt           Reproducción de los 128 módulos externos
+  schoenflies.sha256   SHA-256 de cada fuente adaptada
+  formulas.txt         Cotejo de las cláusulas y pruebas de mutación

@@ -1,0 +1,54 @@
+THRACKLE Θ(2,6,10) EN LA ESFERA CONCRETA
+Hoja 277 y reducción a 172 hojas · Lean 4.36.0
+
+El único argumento de Concrete.theta_after_277 es el supuesto dibujo.
+La conclusión conserva un modelo de ThetaT y su cubo en Q.remaining.
+121 hojas descartadas de 293. La inexistencia global sigue abierta.
+
+Prueba en el kernel
+  26 exclusiones por K y 55 por D2.
+  39 refutaciones locales de la reducción anterior y la nueva hoja 277.
+  Partición comprobada por identificador y cubo ordenado, sin índices repetidos.
+  7.460 cláusulas locales, 10 unidades de cubo y 2.218 adiciones RUP.
+  409 filas de orden, 2.687 de K, 3.604 de D2, 738 de K₁,₃ y 15 de T.
+  La simetría se justifica para el bloque entero de 28 filas, 7 de ellas citadas.
+  Se verifican las fuentes, la coincidencia en variables primarias y la contradicción.
+  Cada uno de los 11 bloques importa sus premisas del historial certificado.
+  La conclusión geométrica prescinde de inputsOK y de hipótesis sobre archivos.
+  El paso a otras esferas requiere SphereRealization.
+
+Compilación incremental y reproducción
+  La lista de Continuous/check.sh cubre los 650 módulos continuos.
+  Se compilaron en modo estricto los 67 módulos Q, LRup y D2Audit.
+  Se recompilaron los 7 módulos del puente externo de Schönflies.
+  leanchecker reprodujo estos 76 módulos, registrados en tests/audit-277/replay.txt.
+  Se reutilizaron las dependencias sin cambios y el puerto de Schönflies ya compilado.
+  Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+  Schönflies 05a43d29cde026618777db3d4e4316204ccca237.
+  2.423 consultas de axiomas en la capa continua, 47 sin axiomas.
+  82 consultas en el puente, incluidas las 5 de QTheorem.
+  Solo aparecen propext, Classical.choice y Quot.sound.
+  Firmas y registros de esta etapa en tests/audit-277.
+  Los registros de tests/audit-reduccion corresponden a la etapa de 173 hojas.
+
+Cotejos ejecutables
+  La CNF de 604.240 cláusulas coincide con la huella del manifiesto.
+  CNF SHA-256 067b45034cbec472e9ed9c01b3c10a53234e9f768e469468c93931c793b59af6
+  LRAT nuevo SHA-256 598f44d9c6ed83e76d8c68be07067ce2955fb274842389511ec262267206e6ec
+  lrat_check_fast aceptó el LRAT final de 405.602 bytes, sin borrados.
+  Se reprodujeron la búsqueda y la compresión con coincidencia byte por byte.
+  Las 61 fuentes derivadas y las 121.408 cláusulas K₁,₃ exportadas coincidieron.
+  Se cotejaron los índices, profundidades y unidades de las 172 hojas restantes.
+  Se rechazó la prueba con las pistas del conflicto final sustituidas por la fila 1.
+  Se validaron 172 modelos de la unión parcial de 20.922 cláusulas con sus cubos.
+  No se infiere la existencia de un dibujo a partir de estos modelos.
+
+Experimentos independientes
+  Se comprimieron 37 certificados anteriores, de 1.913.487 a 1.378.131 bytes.
+  Las 37 variantes pasaron lrat_check_fast. Los originales se conservan.
+  Para la hoja 23 se reprodujo el LRAT de 1.071.134 bytes y 5.596 adiciones.
+  lrat_check_fast y la ejecución de LRup.segment aceptaron el archivo.
+  Sus 28 bloques se generaron sin incorporarlos a la prueba en el kernel.
+  La hoja 23 permanece en Q.remaining.
+
+Véase Hoja-277.md para reproducir la prueba y consultar su alcance.

@@ -1,0 +1,4 @@
+pole false ops 17164 checks 4455 groups 13965 signals 10095 next 73688 clause 384846
+pole true ops 17164 checks 4455 groups 13965 signals 10095 next 83783 clause 445550
+48 fuentes regeneradas y cotejadas
+173 modelos sobre 14907 cláusulas parciales y 1919 unidades comprobadas

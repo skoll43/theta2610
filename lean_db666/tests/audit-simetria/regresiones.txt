@@ -1,0 +1,9 @@
+'Db666.CheckSymGeometry.table_edges' depends on axioms: [propext]
+'Db666.CheckSymGeometry.double_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckSymGeometry.first_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckSymGeometry.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckSymGeometry.ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckSymGeometry.gates' depends on axioms: [propext, Quot.sound]
+'Db666.CheckSymGeometry.nonunique' depends on axioms: [propext, Quot.sound]
+'Db666.CheckSymGeometry.last_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.CheckSymGeometry.special' does not depend on any axioms

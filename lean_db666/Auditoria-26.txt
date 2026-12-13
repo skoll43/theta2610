@@ -1,0 +1,43 @@
+THRACKLE Θ(2,6,10) EN LA ESFERA CONCRETA
+Bloque 26 y reducción a 63 bloques · Lean 4.36.0
+
+Resultado
+  Concrete.theta_after_block26 solo recibe el supuesto dibujo.
+  En una misma asignación obtiene el modelo, la cláusula y ambas coberturas.
+  C26.excludes descarta el bloque 26, la hoja 97 y la hoja 117.
+  124 de 293 hojas descartadas. La inexistencia global sigue abierta.
+  169 hojas pendientes, 167 enteras y dos divididas en dos ramas cada una.
+  C26.optimal demuestra que 63 cubos constituyen una cobertura exacta mínima.
+  La cota vale para la igualdad de regiones sobre todas las asignaciones.
+
+Prueba común
+  17.330 premisas, 5 unidades, 7.094 adiciones RUP y 153.531 pistas.
+  35 segmentos. El último concluye con la cláusula vacía.
+  1.214 filas de orden, 5.845 de K, 8.591 de D2 y 1.643 de K₁,₃.
+  4 filas de simetría y 33 filas T. Sin filas de Reidemeister III.
+  C26.exact_sources identifica la tabla exacta.
+  C26.assignment conserva todas las variables primarias de la carta.
+  Se reutilizan W.from_sources y W.extend sin hipótesis de archivo.
+
+Compilación incremental y auditoría
+  Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+  Schönflies 05a43d29cde026618777db3d4e4316204ccca237.
+  831 módulos continuos enumerados en Continuous/check.sh.
+  91 módulos nuevos, D2Audit y los 10 del puente compilados en modo estricto.
+  leanchecker reprodujo esos 102 módulos y el lote automático de control.
+  Se reutilizaron dependencias ya compiladas y el puerto de Schönflies.
+  2.687 consultas de axiomas en la capa continua, 57 sin axiomas.
+  100 consultas en el puente, incluidas siete de C26Theorem.
+  Tres consultas locales y tres del lote automático.
+  Los únicos axiomas registrados son propext, Classical.choice y Quot.sound.
+
+Controles
+  Se regeneraron y cotejaron 86 módulos y el cierre automático del lote.
+  LRup.segment aceptó la prueba original, con sus identificadores de archivo.
+  Coincidencia de las 17.330 filas seleccionadas. Se rechazó retirar la fila 8.
+  169 modelos parciales de las 41.689 filas acumuladas, sobre 20.550 variables.
+  Los modelos de la subfórmula no establecen satisfacibilidad de la base completa.
+  El piloto ejecutable del bloque 21 sigue pendiente de prueba en el kernel.
+  Los informes íntegros se encuentran en tests/audit-26.
+
+Véase Bloque-26.md para los detalles y la reproducción.

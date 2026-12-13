@@ -1,0 +1,22 @@
+Db666.D2Geometry.Concrete.theta_sat_r3
+  (U : Db666.TopologicalS2Thrackle Db666.D2Geometry.Concrete.model Db666.theta2610SimpleGraph) :
+  ∃ a, Db666.CNF.eval a Db666.R3.fullPrefix = true
+Db666.R3.extend_alignment {U : Db666.D2Geometry.SphereReduction.Drawing} {A : Db666.R3.Chart U} {t : Db666.R3.Triple}
+  {ht : t.Valid} {S : Db666.R3.Square A ht} (L : Db666.R3.Alignment S true) (free : Db666.R3.Free (Db666.R3.read A) t) :
+  ∃ N X, X.b = true ∧ ∀ (z : Db666.D2Plane.Plane), Db666.R3.Template.level true z = 0 → X.L.J z = L.J z
+Db666.R3.normalized_chart {U : Db666.D2Geometry.SphereReduction.Drawing} {A : Db666.R3.Chart U}
+  (pole : Db666.R3.Oriented A) :
+  ∃ V B a,
+    Db666.R3.Oriented B ∧
+      Db666.R3.Normal (Db666.R3.read B) ∧
+        Db666.R3.signs (Db666.R3.read B) = Db666.R3.signs (Db666.R3.read A) ∧
+          Db666.KSignedSum.Agrees 1939 (Db666.Theta2610Encoder.primaryAssign (Db666.R3.read B)) a ∧
+            Db666.CNF.eval a Db666.R3.fullPrefix = true
+Db666.R3.normal_representative {P : Db666.Theta2610Encoder.Pattern} (h : Db666.R3.Drawn P) :
+  ∃ Q n,
+    Db666.R3.Moves P n Q ∧
+      n ≤ 508 ∧
+        Db666.R3.signs Q = Db666.R3.signs P ∧
+          Db666.R3.Drawn Q ∧ Db666.R3.Normal Q ∧ Db666.R3.Model (Db666.Theta2610Encoder.primaryAssign Q)
+'Db666.R3.sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.R3.straightening' depends on axioms: [propext, Classical.choice, Quot.sound]

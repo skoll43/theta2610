@@ -1,0 +1,8 @@
+# The release checksums cover the exact bytes, including line endings.
+* -text
+*.lean linguist-language=Lean
+lean_db666/vendor/** linguist-vendored
+*.cnf binary
+*.gz binary
+*.pdf binary
+*.lrat -diff

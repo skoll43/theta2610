@@ -1,0 +1,108 @@
+Thrackle Θ(2,6,10) · Simetría de polos y base rot1 · 12 de diciembre de 2026
+Lean 4.36.0 · Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+alonamaloh/schoenflies-lean · 05a43d29cde026618777db3d4e4316204ccca237
+
+Resultado formal
+  Db666.D2Geometry.Concrete.theta_sat_rot1
+  Db666.D2Geometry.SphereRealization.theta_sat_rot1
+  Db666.ThetaSym.representative
+
+  Si hay un thrackle de Θ(2,6,10) en la esfera concreta, existe un modelo
+  de ThetaSym.fullPrefix. La versión abstracta requiere SphereRealization.
+  Se prueba la transformación de todas las lecturas de signos y órdenes,
+  la selección lexicográfica, la proyección exacta de las 28 cláusulas y la
+  normalización geométrica en a lo sumo 508 pasos. El modelo concuerda
+  con las 1.938 variables primarias de la carta final.
+
+  ThetaT.term_iff y ThetaT.row_parity interpretan los cuatro formatos de
+  término de T como condiciones sobre tiempos de cruce y su suma módulo
+  dos. ThetaT.color_rows y ThetaSym.geometric_parity deducen las ecuaciones
+  si se proporciona la coloración común y la descripción de las filas.
+
+Compilación y kernel
+  Lake completó 179 trabajos con --wfail. Se añadieron al núcleo el
+  comprobador T y su interfaz de línea de comandos de v3.13, sin cambios
+  respecto a los dos archivos de Drive. Se reconstruyeron por separado
+  los 13 módulos Sym*, TIntervals, D2Audit y los cuatro módulos finales
+  del puente con Schönflies. Se comprobó el orden de los 461 módulos de
+  la capa continua y la importación transitiva de los otros 460 por D2Audit.
+
+  Se reutilizaron los módulos ya compilados de la fase anterior, Mathlib
+  y la adaptación de 128 módulos de Schönflies. El registro individual
+  de leanchecker contiene 24 entradas, contando los dos módulos de T y
+  los tres módulos de pruebas. Se volvió a importar SymTheorem por separado
+  para verificar las firmas. leanchecker --fresh Db666Verify terminó con éxito.
+  Desde una extracción del paquete también se recompilaron en limpio
+  los 179 trabajos del núcleo y los verificadores. Se repitieron con
+  esos binarios los 119.449 cortes con pistas y los LRAT de las dos
+  primeras hojas. Las salidas coincidieron con las del proyecto.
+
+  De las 2.088 consultas de D2Audit, 71 corresponden a los nuevos teoremas
+  públicos. En 40 consultas no se necesitó ningún axioma. En las otras
+  2.048 aparecieron únicamente subconjuntos de propext, Classical.choice
+  y Quot.sound. También se comprobaron las 47 consultas del puente externo
+  y las nueve regresiones de CheckSymGeometry. Sin sorryAx ni otros axiomas.
+
+Archivos y verificaciones ejecutables
+  Base generada en Lean y cotejada con cmp. Todos los identificadores del
+  1 al 103.139 están presentes. El lector rechazó 13 mutaciones. En Python
+  se agotaron las 2^29 combinaciones de 20 signos y nueve auxiliares.
+  524.800 entradas de signos admiten testigo, 504.093 admiten varios.
+  Se rechazaron 99 cambios de polaridad, cuatro mutaciones de estructura
+  y tres de proyección.
+
+  Se identificaron 119.449 cortes T distintos de anchura 8 a 41, con los
+  1.806 órdenes y sin auxiliares. Las 55.015 ecuaciones se reconstruyeron
+  de forma independiente y se comprobaron 576 combinaciones de posiciones
+  relativas por fila. El verificador aceptó todos los cortes con pistas
+  y también al volver a buscar los ciclos desde las cláusulas DIMACS.
+
+  Los cubos del árbol de Lean y el manifiesto coinciden en los 293 índices.
+  Se comprobaron los 42.778 pares disjuntos, la medida total y los SHA-256
+  de las 293 CNF con sus unidades. Para las hojas 0 y 1 se verificaron los
+  mismos 13.643 bytes LRAT contra cada fórmula. Cada ejecución tiene 237
+  adiciones y 235 eliminaciones. Una prueba adicional de un paso basta en
+  ambos casos, con las pistas 604231, 604232, 288131 y 288125. Se rechazó
+  la eliminación de la tercera pista.
+
+SHA-256 de las fórmulas y de los datos de entrada descomprimidos
+  rot1.cnf · 10.541.968 bytes · 484.781 cláusulas
+  c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2
+  rot1-with-cuts.cnf · 20.089.968 bytes · 604.230 cláusulas
+  9083f84a8328f9a6ba12f09a074533967b3ae567e82a50b69eae233fa6cfb521
+  rot1.tri · 2.493.838 bytes
+  9489b71813afac8969833584f543a8b0a8780f6496f589edfe2e3be995d251c1
+  theta2610_master_cuts_FINAL.txt · 22.540.929 bytes
+  f1fc8fae249d409d66bf02bbd827005731496ffb441f6e1ed2cb0011fb7bea20
+
+Procedencia en Drive
+  lean_db666_v3.13_full_git.tar.gz
+  bb6128da1af688c5cbd86afeb7ce2756b8384f4bad5fcde4357087f76ad70062
+  theta2610_rot1_base_cnf_tri.tar.gz
+  a00e19a12d0fdfdd31c2f8877b38d68552485422eb16a4be758de26383ffb70d
+  theta2610_master_cuts_FINAL_119449.txt.gz
+  9aaa35e9fd7b924bf389ada793ab18bebe21dc3c5e2b0ea9132c1cc3700479b1
+  theta2610_293_cnf_lrat_manifest_v3.json
+  40c3d423547ad3e3ca0890ea54da13a7041e96698e634c373fb4aefe50e4eff9
+  theta2610-rot1-leaf000-lrat-pilot-20261211.tar.gz
+  80664c40ca76919d15bb6f9401a442d0db0cb3b6028ca1414741ea3332aa79e9
+
+Alcance
+  La ejecución sobre archivos no genera automáticamente términos de prueba
+  del kernel para cada comprobación. ThetaSym.checked_triangles conserva
+  hipótesis explícitas sobre la base, el par de cláusulas, la aceptación
+  de los testigos T, la paridad geométrica y las otras 291 hojas.
+  La inexistencia del dibujo sigue abierta en esta formalización.
+
+Registros
+  tests/audit-simetria/enunciados.txt
+  tests/audit-simetria/continuos.txt
+  tests/audit-simetria/puente.txt
+  tests/audit-simetria/regresiones.txt
+  tests/audit-simetria/replay.txt
+  tests/audit-simetria/formulas.txt
+  tests/audit-simetria/fuentes.sha256
+
+  El manifiesto actual cubre las fuentes y entradas de esta etapa.
+  Los manifiestos de etapas anteriores corresponden a sus instantáneas.
+  La guía Simetria.md explica cómo repetir las comprobaciones.

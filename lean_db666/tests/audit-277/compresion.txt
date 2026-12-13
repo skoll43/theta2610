@@ -1,0 +1,30 @@
+VERIFIED first e44702dfa1e9f1ff59e6ae06d90254b6d82615c9a3855a2efc2ca5c84c929c97
+VERIFIED r23 9ab522711f7810b8f753cc279b216954ee6b2f97918023f5827f84dcf35223d4
+VERIFIED s98 34cd9a8516069998c823d1e37c88d171112aab8f263dc08d6f09de89aa89f9db
+original           inputs=7468 steps=4416 lits=20194 hints=67183 maxh=599 maxw=44 cost=105041
+slice              inputs=7468 steps=4409 lits=20179 hints=67174 maxh=599 maxw=44 cost=104989
+inline             inputs=7468 steps=2055 lits=11385 hints=58252 maxh=645 maxw=44 cost=77857
+factor             inputs=7468 steps=2363 lits=12418 hints=52817 maxh=566 maxw=44 cost=74687
+inline             inputs=7468 steps=2191 lits=11939 hints=52737 maxh=566 maxw=44 cost=73440
+factor             inputs=7468 steps=2315 lits=12453 hints=50589 maxh=530 maxw=44 cost=72302
+inline             inputs=7468 steps=2165 lits=11953 hints=50623 maxh=534 maxw=44 cost=71236
+factor             inputs=7468 steps=2214 lits=12198 hints=49823 maxh=518 maxw=44 cost=70877
+inline             inputs=7468 steps=2156 lits=11957 hints=49827 maxh=518 maxw=44 cost=70408
+factor             inputs=7468 steps=2178 lits=12092 hints=49452 maxh=509 maxw=44 cost=70256
+inline             inputs=7468 steps=2152 lits=11967 hints=49454 maxh=510 maxw=44 cost=70029
+factor             inputs=7468 steps=2158 lits=12022 hints=49335 maxh=507 maxw=44 cost=69989
+inline             inputs=7468 steps=2151 lits=11990 hints=49331 maxh=507 maxw=44 cost=69925
+factor             inputs=7468 steps=2155 lits=12027 hints=49250 maxh=505 maxw=44 cost=69897
+inline             inputs=7468 steps=2149 lits=11984 hints=49246 maxh=505 maxw=44 cost=69826
+factor             inputs=7468 steps=2152 lits=12012 hints=49180 maxh=503 maxw=44 cost=69800
+inline             inputs=7468 steps=2149 lits=11984 hints=49181 maxh=503 maxw=44 cost=69761
+factor             inputs=7468 steps=2150 lits=11996 hints=49161 maxh=502 maxw=44 cost=69757
+inline             inputs=7468 steps=2149 lits=11987 hints=49160 maxh=502 maxw=44 cost=69743
+factor             inputs=7468 steps=2149 lits=11987 hints=49160 maxh=502 maxw=44 cost=69743
+shortcut           inputs=7468 steps=2279 lits=12799 hints=45985 maxh=432 maxw=44 cost=67900
+inline             inputs=7468 steps=2201 lits=12554 hints=46220 maxh=434 maxw=44 cost=67578
+shortcut           inputs=7468 steps=2227 lits=12679 hints=45848 maxh=429 maxw=44 cost=67435
+inline             inputs=7468 steps=2216 lits=12636 hints=45880 maxh=429 maxw=44 cost=67380
+shortcut           inputs=7468 steps=2221 lits=12651 hints=45829 maxh=429 maxw=44 cost=67364
+inline             inputs=7468 steps=2218 lits=12640 hints=45832 maxh=429 maxw=44 cost=67344
+VERIFIED leaf_277.lrat

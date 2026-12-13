@@ -1,0 +1,38 @@
+Db666.D2Geometry.Concrete.theta_after_23 (U : TopologicalS2Thrackle Concrete.model theta2610SimpleGraph) :
+  ∃ p ∈ W.remaining, ∃ a, ThetaT.Model a ∧ cubeSat a p.2 = true
+Db666.ThetaT.LBatch.W.of_batches
+  (rest :
+    ∀ p ∈ W.remaining,
+      ∃ ws,
+        verifyAllTCuts ThetaT.graphs ws = true ∧
+          ∀ (a : Assign), ¬fastDbEval a (appendCubeUnitsFast (ThetaT.generated ws) p.2)) :
+  ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.W.of_files {ws : List TCutWitness} {files : ThetaT.Files} (ok : W.accepted ws files = true) :
+  ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.W.partition :
+  W.item.1 = 23 ∧
+    W.item ∈ Q.remaining ∧
+      W.item.2.length = 7 ∧
+        W.remaining.length = 171 ∧
+          (List.map Prod.fst W.remaining).Nodup ∧
+            23 ∉ List.map Prod.fst W.remaining ∧ W.remaining = List.filter (fun p => p.1 != 23) Q.remaining
+Db666.ThetaT.LBatch.W.counts :
+  List.length W.table = 14202 ∧
+    List.length W.oRows = 947 ∧
+      List.length W.kRows = 4756 ∧
+        List.length W.dRows = 7012 ∧
+          List.length W.clawRows = 1432 ∧ List.length W.symRows = 21 ∧ List.length W.tRows = 34
+Db666.ThetaT.LBatch.W.assignment {U : SphereReduction.Drawing} {B : R3.Chart U} (ready : ThetaSym.Ready B)
+  (parity : SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read B)) ThetaT.graphs) :
+  ∃ g, KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read B)) g ∧ dbEval g W.table = true
+Db666.ThetaT.LBatch.W.contradicts {a : Assign} (sat : dbEval a W.table = true) (cube : cubeSat a W.item.2 = true) :
+  False
+Db666.ThetaT.LBatch.W.excludes {U : SphereReduction.Drawing} {B : R3.Chart U} (ready : ThetaSym.Ready B)
+  (parity : SatisfiesAllTris (Theta2610Encoder.primaryAssign (R3.read B)) ThetaT.graphs) {a : Assign}
+  (keep : KSignedSum.Agrees 1939 (Theta2610Encoder.primaryAssign (R3.read B)) a) : ¬cubeSat a W.item.2 = true
+Db666.ThetaT.LBatch.W.both_removed : W.remaining = List.filter (fun p => p.1 != 277 && p.1 != 23) pending
+Db666.ThetaT.LBatch.W.excluded_count : theta2610IndexedLeaves293.length - W.remaining.length = 122
+Db666.ThetaT.LBatch.W.exact_sources : W.table = W.sources
+Db666.ThetaT.LBatch.W.extend {a : Assign} {prev needs made : List ℕ} {steps : List LratStep}
+  (part : needs.isSublist prev = true) (valid : ThetaT.LRup.segment (List.map Packed.entry needs) steps = true)
+  (publishes : ThetaT.LRup.outputs steps = List.map Packed.entry made) (sat : W.Holds a prev) : W.Holds a (made ++ prev)

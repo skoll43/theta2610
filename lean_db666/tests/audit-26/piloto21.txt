@@ -1,0 +1,6 @@
+block_21 OK adiciones=305113 borrados=0 CNF 0d9d3452c808181754478146f5f81ddbfcc82a0b840901b58be77c7deb82f5cb LRAT 6f3546f114870e682a17c1fb28c52185f93b930369d56eedc2a270344dc839cf
+Unidades citadas [5, 14, -15, -19, -96]
+Hojas pendientes compatibles [104, 123, 173, 174, 175, 201, 202, 222, 223, 278]
+Adiciones 305113 pistas 5945042 bytes 55964697
+Filas base 225561 de ellas R-III 563
+Solo se ha verificado con el ejecutable LRAT.

@@ -1,0 +1,19 @@
+s98/leaf_23.lrat inputs,steps,literals,hints 14213 12263 57262 181500 cost 287814 weighted total 316240
+groups {'order': 947, 'K': 4756, 'D2': 7012, 'K13': 1436, 'T': 34, 'sym': 21, 'cube': 7} max hints 1038 max width 81
+bytes 1691634 sha256 0c7a0410d3b23dc1e80e2ede087d3c9ea7409f8da04ec029bcd9dd570fcb24db
+s98/round1.lrat inputs,steps,literals,hints 14213 6551 34796 143519 cost 204519 weighted total 232945
+groups {'order': 947, 'K': 4756, 'D2': 7012, 'K13': 1436, 'T': 34, 'sym': 21, 'cube': 7} max hints 979 max width 81
+bytes 1244031 sha256 fa9d21a5886427f20fa39950738dbf725d1b91d4a75bc2b05b593215e3dc8fd5
+removed premises 0
+s98/round2.lrat inputs,steps,literals,hints 14213 6255 34352 134407 cost 193779 weighted total 222205
+groups {'order': 947, 'K': 4756, 'D2': 7012, 'K13': 1436, 'T': 34, 'sym': 21, 'cube': 7} max hints 963 max width 81
+bytes 1174472 sha256 3adedd21629de8d7422cde548e729e056404436a1311f96712eda7f3c0162219
+removed premises 0
+s98/shared.lrat inputs,steps,literals,hints 14209 5963 34103 125136 cost 183091 weighted total 211509
+groups {'order': 947, 'K': 4756, 'D2': 7012, 'K13': 1432, 'T': 34, 'sym': 21, 'cube': 7} max hints 892 max width 81
+bytes 1104192 sha256 c097d35b8b1ebb1794a4138b17e9ba4926e240d22ef1cb2dba77e8619fe1a0e2
+removed premises 4
+s98/final.lrat inputs,steps,literals,hints 14209 5596 33091 121851 cost 177326 weighted total 205744
+groups {'order': 947, 'K': 4756, 'D2': 7012, 'K13': 1432, 'T': 34, 'sym': 21, 'cube': 7} max hints 1048 max width 81
+bytes 1071134 sha256 6c209e1012bfbc00f7857b163b14d938bc1a2f72fe67c967defb2491ec3f9c67
+removed premises 4

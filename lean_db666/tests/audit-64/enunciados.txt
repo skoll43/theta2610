@@ -1,0 +1,34 @@
+Db666.D2Geometry.Concrete.theta_blocks64 (U : TopologicalS2Thrackle Concrete.model theta2610SimpleGraph) :
+  ∃ c ∈ B.blocks, ∃ a, ThetaT.Model a ∧ cubeSat a c = true
+Db666.ThetaT.LBatch.B.of_cover {cs : List Clause} (enough : ∀ (a : Assign), B.Covers B.blocks a → B.Covers cs a)
+  (rest :
+    ∀ c ∈ cs,
+      ∃ ws,
+        verifyAllTCuts ThetaT.graphs ws = true ∧
+          ∀ (a : Assign), ¬fastDbEval a (appendCubeUnitsFast (ThetaT.generated ws) c)) :
+  ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.B.of_batches
+  (rest :
+    ∀ c ∈ B.blocks,
+      ∃ ws,
+        verifyAllTCuts ThetaT.graphs ws = true ∧
+          ∀ (a : Assign), ¬fastDbEval a (appendCubeUnitsFast (ThetaT.generated ws) c)) :
+  ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.B.of_files {ws : List TCutWitness} {files : ThetaT.Files} (ok : B.accepted ws files = true) :
+  ¬Nonempty SphereReduction.Drawing
+Db666.ThetaT.LBatch.B.optimal :
+  B.Exact B.blocks ∧ B.blocks.length = 64 ∧ ∀ (cs : List Clause), B.Exact cs → 64 ≤ cs.length
+Db666.ThetaT.LBatch.B.forward {a : Assign} (h : ∃ p ∈ W.remaining, cubeSat a p.2 = true) :
+  ∃ c ∈ B.blocks, cubeSat a c = true
+Db666.ThetaT.LBatch.B.backward {a : Assign} (h : ∃ c ∈ B.blocks, cubeSat a c = true) :
+  ∃ p ∈ W.remaining, cubeSat a p.2 = true
+Db666.ThetaT.LBatch.B.certificate_bound {xs : List ℕ} {rs : List (List ℕ)} (valid : B.triangle xs rs = true)
+  (covered : (xs.all fun x => B.blocks.any (cubeSat (B.point x))) = true) {cs : List Clause} (eq : B.Exact cs) :
+  xs.length ≤ cs.length
+Db666.ThetaT.LBatch.B.pair_location :
+  B.left97 ∈ W.remaining ∧ B.right117 ∈ W.remaining ∧ B.blocks[25]? = some B.pair ∧ (B.blocks.erase B.pair).length = 63
+Db666.ThetaT.LBatch.B.pair_iff (a : Assign) :
+  cubeSat a B.pair = true ↔ cubeSat a B.left97.2 = true ∨ cubeSat a B.right117.2 = true
+Db666.ThetaT.LBatch.B.share {a : Assign} (h : cubeSat a B.pair = true) : cubeSat a B.shared = true
+Db666.ThetaT.LBatch.B.after_pair {a : Assign} (covered : B.Covers B.blocks a) (bad : ¬cubeSat a B.shared = true) :
+  B.Covers (B.blocks.erase B.pair) a

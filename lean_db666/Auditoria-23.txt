@@ -1,0 +1,46 @@
+THRACKLE Θ(2,6,10) EN LA ESFERA CONCRETA
+Hoja 23 y reducción a 171 hojas · Lean 4.36.0
+
+Concrete.theta_after_23 solo recibe el supuesto dibujo en la esfera concreta.
+La conclusión conserva un modelo de ThetaT y su cubo dentro de W.remaining.
+122 hojas descartadas de 293. La inexistencia global sigue abierta.
+
+Prueba de la hoja 23
+  26 exclusiones por K, 55 por D2 y 41 por refutaciones locales.
+  Exclusión de la hoja 23 a partir de la reducción anterior de 172 hojas.
+  Igualdad exacta entre la tabla de 14.202 cláusulas y las seis familias.
+  947 de orden, 4.756 de K, 7.012 de D2, 1.432 de K₁,₃, 21 de simetría y 34 de T.
+  El lema W.from_sources construye una misma asignación para todas las filas.
+  El cubo utiliza siete variables primarias preservadas por la construcción.
+  El kernel verifica 5.596 adiciones RUP en 28 bloques y la cláusula vacía.
+  La demostración geométrica prescinde de inputsOK y de hipótesis de archivo.
+  La extensión a otros modelos de esfera requiere una realización geométrica.
+
+Compilación incremental y reproducción
+  Continuous/check.sh enumera los 733 módulos continuos del proyecto.
+  Se compilaron en modo estricto los 83 módulos W y D2Audit.
+  Se recompilaron los 8 módulos del puente externo con Schönflies.
+  leanchecker reprodujo esos 92 módulos. Registro en tests/audit-23/replay.txt.
+  Se reutilizaron las dependencias sin cambios y el puerto de Schönflies.
+  Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+  Schönflies 05a43d29cde026618777db3d4e4316204ccca237.
+  2.533 consultas de axiomas en la capa continua, 50 sin axiomas.
+  87 consultas en el puente, incluidas las 5 de WTheorem.
+  3 consultas adicionales en el test local, sin Mathlib en su ruta de carga.
+  Solo se encontraron propext, Classical.choice y Quot.sound.
+  Registros de esta etapa en tests/audit-23. Se conservan las auditorías previas.
+
+Datos y pruebas de control
+  CNF de 103.139 variables y 604.237 cláusulas. Coincidencia con el manifiesto.
+  SHA-256 de la CNF cf9c961a3c280fe0beb39e2ae0cbacaa4b3328fae024c2f1407e999bd7c28631
+  SHA-256 del LRAT 6c209e1012bfbc00f7857b163b14d938bc1a2f72fe67c967defb2491ec3f9c67
+  Se usó el certificado de 1.071.134 bytes del piloto anterior.
+  lrat_check_fast y la ejecución de LRup.segment aceptaron sus 5.596 adiciones.
+  Coincidieron las 79 fuentes regeneradas y las 121.408 cláusulas K₁,₃ exportadas.
+  Se cotejaron las 14.202 premisas con la CNF y se rechazó retirar la fila 4.
+  Se probaron cambios de signo e identificador, repeticiones y salidas incorrectas.
+  Se cotejaron los índices, las profundidades y las unidades de las 171 hojas.
+  Se comprobaron 171 modelos de la subfórmula de 31.146 filas junto con sus cubos.
+  La comprobación parcial no permite deducir satisfacibilidad de la fórmula completa.
+
+Véase Hoja-23.md para el detalle de la prueba y los comandos de reproducción.

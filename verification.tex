@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\linespread{1.04}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,array,tabularx,xcolor,fancyhdr,titlesec,caption}
+\DisableLigatures{encoding=*,family=lmtt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{163451}
+\definecolor{jade}{HTML}{006C68}
+\definecolor{rust}{HTML}{A23D20}
+\definecolor{muted}{HTML}{475767}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Verification notes for the exclusion of Theta(2,6,10)},pdfauthor={Lukas lee},
+pdfsubject={Topological graph theory, SAT certificates and a discharging bound},pdfkeywords={thrackles, Jordan curves, LRAT, Lean 4, discharging}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Lukas lee}
+\fancyhead[R]{\small\color{muted}Verification notes for \(\T\)}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand\headrulewidth{.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .2ex}{.85ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.65ex}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=5pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{ex}[thm]{Example}
+\newcommand{\T}{\Theta(2,6,10)}
+\newcommand{\D}{\Theta(2,8,8)}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\sph}{S^2}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\id}[1]{x_{#1}}
+\newcommand{\lev}{\mathrel{\leq_{\mathrm{lex}}}}
+\newcommand{\bits}[1]{\ensuremath{[\,#1\,]}}
+\newcommand{\ord}[3]{o_{#1}(#2,#3)}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\durl}[1]{\href{https://doi.org/#1}{\texttt{\small doi:\detokenize{#1}}}}
+\newcommand{\hlabel}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.1em}
+\setlength\textfloatsep{12pt plus 3pt minus 3pt}
+\setlength\intextsep{12pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.90}\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.10}
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\tr}{\operatorname{Thr}}
+\newcommand{\sat}{\operatorname{SAT}}
+\newcommand{\ok}{\operatorname{Valid}}
+\newcommand{\rv}{\operatorname{rot}}
+\newcommand{\bb}{\{0,1\}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Verification notes for \(\boldsymbol{\T}\)\par}
+\smallskip
+{\small Companion to \emph{Excluding \(\T\) from topological thrackles}\par}
+{\small Lukas lee \quad\textperiodcentered\quad December 2026\par}
+\end{center}
+
+\section{From geometry to the input formula}
+The project uses Lean 4.36.0. The two checkers in \code{Db666Verify/}
+use the standard distribution. The geometric layer uses Mathlib and
+a port of Begu\'e's Sch\"onflies proof. The source index in
+\code{README.md} identifies the modules for each proof step.
+Axiom inspections of the reduction report only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.
+
+\hlabel{The three-spoke disk}
+Lean recovers the 87-port order from two-spoke disks.
+An active chord from \(i\) to \(j\), \(i<j\), misses spoke \(k\).
+An endpoint on \(k\) can thus follow it to its hub sector without
+crossing the chord. It lies on the positive side interval iff
+\(i<k<j\). Traversing the first support inward reverses bank and
+rank. This gives the same side bits as the full star in Section 2.
+
+\hlabel{Realizing the local move}
+For \(h(x)=\min\{1,\max(0,3-|x|)\}\), Lean fits the upper template to the straight line \(y=1\) by vertical
+piecewise-linear interpolation fixing \(|y|\ge2\) and sending
+\(h(x)\) to 1. This fixes both diagonals. In barycentric coordinates
+\(\lambda=((y-x)/2,(y+x)/2,1-y)\), let \(P(\lambda)\) normalize the
+positive parts to sum one. The map
+\(H_\eta=P+\eta(\mathrm{id}-P)\) preserves each supporting line,
+satisfies \(PH_\eta=P\) and has inverse \(H_{1/\eta}\) for \(\eta>0\).
+Small \(\eta\) maps the straightened square into any prescribed
+neighborhood of the closed triangle, providing six compatible cuts.
+
+\hlabel{A parity witness}
+Clause 488\,264 is witness \(488\,264-484\,781=3\,483\).
+For graph 271, \(\tau=(16;16,17;3)\), put
+\(\bar x_i=1-x_i\) and \(D_{i,j}=\bar x_i\oplus\bar x_j\).
+\[
+ K=(-1882,-1881,-1758,-1548,-1443,-503,-432,-431,504,1791,1792).
+\]
+Falsifying \(K\) fixes \(x_{|i|}=[i<0]\) for each listed identifier \(i\). Products are in \(\F\).
+\begin{center}
+\small
+\begin{tabular}{@{}clc@{}}
+\toprule
+Step & Parity expression \(b_\tau(x)_{vw}\) & Forced bit\\
+\midrule
+\(2\to37\) & \(\bar x_{1758}\bar x_{313}\oplus D_{431,432}x_{246}\)&0\\
+\(37\to13\) & \(x_{1792}\bar x_{1558}\oplus\bar x_{1882}\bar x_{1559}
+                       \oplus D_{506,507}\bar x_{1548}\)&0\\
+\(13\to12\) & \(x_{1791}\oplus\bar x_{1881}\oplus D_{503,504}\)&1\\
+\(12\to36\) & \(x_{1791}\bar x_{1453}\oplus\bar x_{1881}\bar x_{1454}
+                       \oplus D_{503,504}\bar x_{1443}\)&0\\
+\(36\to2\) & \(\bar x_{1758}\bar x_{311}\oplus D_{431,432}x_{245}\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row vanishes for all \(x_{313},x_{246}\), while \(D_{503,504}=1\)
+forces the third row to 1. The walk returns to node 2 with its color
+reversed. Lean checks the witness by kernel reduction in \code{C26Tri.lean}.
+
+Across the 282 contours, 39 at each pole, there are 25\,412 residual
+crossings. The \(4\,191+50\,824=55\,015\) rows contain 145\,316 terms.
+The 87 empty sums impose equality. The 119\,449 distinct clauses
+have widths 8--41 and use precisely IDs 133--1\,938.
+\code{check_tables.py} reconstructs every row of (3) and compares it
+with the archive, including node IDs and literal signs.
+
+\hlabel{The edge bound}
+\code{ThrackleCoreFactor5.lean} treats \(s(G)=0\) under explicit
+incidence and gap hypotheses. The paper derives these hypotheses
+and retains \(s(G)\) in Theorem 5. For the two estimates with
+\(d\ge14\), the respective differences between the middle bounds are
+\[
+ 1-x+\tfrac{11-5x}{4}(d-14),\qquad
+ \tfrac43-y+\tfrac23(d-14).
+\]
+Both are nonnegative for \(x,y\in\bb\). The first is sharp at \(x=1,d=14\).
+
+\newpage
+\section{From the input formula to checked refutations}
+\code{Concrete.theta_sat_T} gives a common assignment.
+\code{ThetaT.generated_sat} transfers satisfiability to the one-based
+database. The compiled checks supply batch acceptance and leaf
+refutations for \code{ThetaT.of_refutations}.
+
+\hlabel{The partition}
+The tree in \code{Theta2610CubeCover293.lean} covers every assignment.
+All 42\,778 pairs conflict and \(\sum_i2^{-|C_i|}=1\).
+For \(C_0=\bar x_{19}\wedge\bar x_{87}\wedge x_{1917}\) the input
+has \(604\,230+3\) clauses. K1 clauses 26\,482 and 26\,487 resolve
+on \(x_{4204}\) to \(\bar x_{15}\vee x_{20}\), refuting the 26 cubes
+with \(x_{15},\bar x_{20}\) in \code{LStar.lean}.
+
+\begin{table}[ht]
+\centering\small
+\caption{LRAT totals for \((x_{19},x_{87},x_{1917})\). Each row covers \(1/8\) of the space. A plus denotes 1.}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Values & Leaves & LRAT steps & Uncompressed bytes\\
+\midrule
+\(+++\)&22&29\,267\,483&1\,714\,114\,464\\
+\(++-\)&39&41\,322\,207&2\,438\,977\,660\\
+\(+-+\)&31&26\,835\,340&1\,609\,556\,312\\
+\(+--\)&20&21\,417\,707&1\,287\,470\,241\\
+\(-++\)&89&77\,525\,351&4\,963\,763\,033\\
+\(-+-\)&90&74\,383\,309&5\,006\,829\,242\\
+\(--+\)&1&472&13\,643\\
+\(---\)&1&472&13\,643\\
+\midrule
+Total&293&270\,752\,341&17\,020\,738\,238\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\hlabel{Checking the proofs}
+CaDiCaL 3.1.0 with \code{--lrat --no-binary --no-factor} produced
+ASCII LRAT. By \code{verifyLratBytesFast_sound}, acceptance refutes
+the parsed database. The checker accepted 293 proofs with
+180\,204\,052 additions and 90\,548\,289 deletions. The archived
+10 December 2026 report records another complete run with 293
+acceptances and matching digests for every input and proof.
+A separate kernel proof excludes 124 cubes for normalized drawings
+and reduces the other 169 to a union of 63 cubes.
+
+\begin{table}[ht]
+\centering
+\caption{SHA-256 digests. The checker entry identifies the historical Linux executable.}
+\begingroup\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Object & SHA-256\\
+\midrule
+Base &\texttt{c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2}\\
+Parity metadata &\texttt{9489b71813afac8969833584f543a8b0a8780f6496f589edfe2e3be995d251c1}\\
+Combined \(F\)&\texttt{9083f84a8328f9a6ba12f09a074533967b3ae567e82a50b69eae233fa6cfb521}\\
+Manifest &\texttt{40c3d423547ad3e3ca0890ea54da13a7041e96698e634c373fb4aefe50e4eff9}\\
+Checker &\texttt{8f1e776239c86f3d9d76c5c144409b7103094e096fd510ff89c4aeb7638f25ae}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\hlabel{Replay}
+The package includes the proof shared by leaves 0 and 1, the
+manifest and the regeneration report. It omits the raw transcript
+and 291 other proof files. Run the following from the package root.
+\begin{quote}\small
+\begin{verbatim}
+python3 check_tables.py
+python3 replay.py --check-inputs
+(cd lean_db666 && lake build lrat_check_fast)
+python3 replay.py --sample
+python3 replay.py --all --solver cadical --strict
+\end{verbatim}
+\end{quote}
+The last command regenerates proofs sequentially with CaDiCaL 3.1.0
+and checks digests, lengths and step counts. See \code{README.md}
+for dependencies and \code{REPLAY.md} for options.
+\end{document}

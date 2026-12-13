@@ -1,0 +1,96 @@
+import QKBase
+
+/-! K cut 13. Check 79 requested clauses in rows 182120–196056. -/
+
+namespace Db666.ThetaT.LBatch.Q.K
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 120000000
+
+def rows13 : ClauseDB :=
+  [(182150, [posLit 93, negLit 129, negLit 1511, posLit 35977]),
+   (187155, [posLit 83, posLit 93, posLit 1497, negLit 37020]),
+   (187197, [posLit 83, negLit 129, negLit 1504, posLit 37028]),
+   (187210, [posLit 93, negLit 129, negLit 37031]),
+   (187246, [negLit 35977, negLit 37028, posLit 37036]),
+   (187250, [negLit 37036, posLit 37020, posLit 37037]),
+   (187253, [negLit 35977, posLit 37031, negLit 37038]),
+   (187260, [posLit 37038, posLit 93, negLit 37039]),
+   (187261, [negLit 37040, negLit 1908]),
+   (187266, [posLit 37040, negLit 37037, posLit 37039]),
+   (194957, [posLit 107, posLit 113, posLit 38615]),
+   (195026, [negLit 38628, negLit 1093]),
+   (195027, [negLit 38628, negLit 1308]),
+   (195033, [posLit 38628, negLit 1098, posLit 38631]),
+   (195038, [negLit 1203, posLit 112, posLit 38634]),
+   (195051, [negLit 38631, negLit 38634, negLit 38615]),
+   (195376, [negLit 113, posLit 118, negLit 1523, negLit 38699]),
+   (195377, [posLit 113, negLit 118, posLit 38700]),
+   (195385, [posLit 38699, negLit 118, posLit 38701]),
+   (195388, [negLit 38701, negLit 38700, posLit 38702]),
+   (195391, [posLit 1203, posLit 112, negLit 38702]),
+   (195392, [posLit 1203, posLit 112, negLit 38699]),
+   (195396, [posLit 1203, negLit 112, posLit 38699]),
+   (195425, [negLit 38709, posLit 1209]),
+   (195430, [posLit 38710, posLit 1314, negLit 1738]),
+   (195432, [negLit 1208, posLit 114, posLit 38709, posLit 38712]),
+   (195443, [negLit 1313, negLit 38710, posLit 120, posLit 38717]),
+   (195457, [negLit 38712, negLit 38717]),
+   (195776, [negLit 118, negLit 128, negLit 1528, negLit 38778]),
+   (195778, [negLit 38779, negLit 1738]),
+   (195782, [posLit 38780, negLit 1315, negLit 1843]),
+   (195786, [posLit 38779, negLit 38780, posLit 121, posLit 38782]),
+   (195794, [posLit 1740, posLit 124, negLit 1845, negLit 125, posLit 38788]),
+   (195811, [negLit 38782, negLit 38788, posLit 38778]),
+   (195840, [negLit 118, negLit 128, negLit 38791]),
+   (195846, [negLit 118, posLit 129, negLit 38792]),
+   (195849, [negLit 118, negLit 129, posLit 1529, posLit 38792]),
+   (195851, [negLit 38793, posLit 1315]),
+   (195853, [posLit 38793, negLit 1315, posLit 1843]),
+   (195855, [negLit 38794, posLit 1930]),
+   (195861, [posLit 38793, posLit 38794, posLit 38797]),
+   (195864, [negLit 38793, negLit 121, posLit 38794, posLit 38798]),
+   (195867, [posLit 1845, posLit 125, posLit 1933, posLit 38801]),
+   (195892, [negLit 38797, negLit 38801, posLit 38792]),
+   (195901, [negLit 38798, negLit 38801, posLit 38791, negLit 38792]),
+   (195921, [posLit 127, negLit 128, posLit 38807]),
+   (195922, [negLit 127, posLit 128, negLit 38807]),
+   (195928, [negLit 127, posLit 38807, posLit 38808]),
+   (195929, [posLit 127, negLit 38807, posLit 38808]),
+   (195931, [negLit 38808, posLit 128, negLit 38809]),
+   (195932, [negLit 38808, negLit 128, posLit 38809]),
+   (195936, [posLit 1847, posLit 130, posLit 38809]),
+   (195940, [posLit 1847, negLit 130, negLit 38809]),
+   (195943, [posLit 127, negLit 128, negLit 1530, posLit 38810]),
+   (195949, [posLit 127, negLit 38810, posLit 38811]),
+   (195951, [negLit 38811, negLit 128, negLit 38812]),
+   (195955, [posLit 127, negLit 129, posLit 38813]),
+   (195963, [posLit 127, negLit 38813, posLit 38814]),
+   (195966, [negLit 38814, negLit 129, posLit 38815]),
+   (195971, [posLit 38816, posLit 1742, posLit 1937]),
+   (195973, [negLit 1847, posLit 130, negLit 1936, posLit 38818]),
+   (195983, [negLit 38816, negLit 132, posLit 38824]),
+   (195992, [negLit 38818, negLit 38824, posLit 38812, negLit 38815]),
+   (196011, [negLit 127, posLit 128, posLit 1530, negLit 38825]),
+   (196013, [posLit 127, negLit 128, negLit 1530, negLit 38825]),
+   (196014, [negLit 127, posLit 128, posLit 38826]),
+   (196015, [posLit 127, negLit 128, negLit 38826]),
+   (196022, [posLit 38825, posLit 128, posLit 38827]),
+   (196023, [posLit 38825, negLit 128, negLit 38827]),
+   (196025, [negLit 38827, negLit 38826, posLit 38828]),
+   (196026, [posLit 38827, posLit 38826, posLit 38828]),
+   (196030, [posLit 128, posLit 129, negLit 1532, posLit 38829]),
+   (196032, [negLit 128, negLit 129, posLit 1532, posLit 38829]),
+   (196037, [negLit 127, posLit 129, posLit 1531, negLit 38830]),
+   (196039, [posLit 127, negLit 129, negLit 1531, negLit 38830]),
+   (196042, [posLit 38825, negLit 38829, posLit 38831]),
+   (196044, [negLit 38831, posLit 38830, negLit 38832]),
+   (196048, [negLit 38833, posLit 1742]),
+   (196053, [posLit 38833, negLit 38828, posLit 38832])]
+
+theorem ok13 : Block 13 35973 38834 182119 196056 rows13 :=
+  checked (show KPos.checkCut 13 35973 38834 182119 196056 rows13 = true by
+    rw [← KPos.Quick.fast_eq]
+    decide +kernel)
+
+end Db666.ThetaT.LBatch.Q.K

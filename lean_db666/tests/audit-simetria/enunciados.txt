@@ -1,0 +1,54 @@
+Db666.D2Geometry.Concrete.theta_sat_rot1
+  (U : Db666.TopologicalS2Thrackle Db666.D2Geometry.Concrete.model Db666.theta2610SimpleGraph) :
+  ∃ a, Db666.CNF.eval a Db666.ThetaSym.fullPrefix = true
+Db666.D2Geometry.SphereRealization.theta_sat_rot1 {S : Db666.S2JordanSchoenfliesModel}
+  (R : Db666.D2Geometry.SphereRealization S) (U : Db666.TopologicalS2Thrackle S Db666.theta2610SimpleGraph) :
+  ∃ a, Db666.CNF.eval a Db666.ThetaSym.fullPrefix = true
+Db666.ThetaSym.representative {U : Db666.D2Geometry.SphereReduction.Drawing} {A : Db666.R3.Chart U}
+  (pole : Db666.R3.Oriented A) :
+  ∃ V B,
+    Db666.ThetaSym.Reaches A B ∧
+      Db666.ThetaSym.Ready B ∧
+        ∃ g,
+          Db666.KSignedSum.Agrees 1939 (Db666.Theta2610Encoder.primaryAssign (Db666.R3.read B)) g ∧
+            Db666.CNF.eval g Db666.ThetaSym.fullPrefix = true
+Db666.ThetaSym.sat_with_cuts {tris : List Db666.TriGraph} {ws : List Db666.TCutWitness}
+  (low : Db666.K13.Below 1939 (List.map Db666.TCutWitness.clause ws)) (verified : Db666.verifyAllTCuts tris ws = true)
+  (geom : Db666.ThetaSym.Parity tris) (U : Db666.D2Geometry.SphereReduction.Drawing) :
+  ∃ a, Db666.CNF.eval a (Db666.ThetaSym.fullPrefix ++ List.map Db666.TCutWitness.clause ws) = true
+Db666.ThetaSym.checked_triangles {db : Db666.FastClauseDB} {tris : List Db666.TriGraph} {ws : List Db666.TCutWitness}
+  (ok : Db666.ThetaSym.primaryLayout db (List.map Db666.TCutWitness.clause ws) = true)
+  (pair : Db666.ThetaSym.pairPresent db = true) (verified : Db666.verifyAllTCuts tris ws = true)
+  (geom : Db666.ThetaSym.Parity tris) (rest : Db666.ThetaSym.Remaining db) :
+  ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+Db666.ThetaT.term_iff {U : Db666.D2Geometry.SphereReduction.Drawing} (A : Db666.R3.Chart U)
+  {e : Db666.Theta2610Encoder.Edge} {stop : Option Db666.Theta2610Encoder.Edge} {s : Db666.ThetaT.Side}
+  (h : Db666.ThetaT.Valid e stop s) :
+  Db666.evalTermTotal (Db666.Theta2610Encoder.primaryAssign (Db666.R3.read A)) (Db666.ThetaT.term e stop s) = true ↔
+    Db666.ThetaT.meets U e stop s
+Db666.ThetaT.row_parity {U : Db666.D2Geometry.SphereReduction.Drawing} (A : Db666.R3.Chart U)
+  {e : Db666.Theta2610Encoder.Edge} {stop : Option Db666.Theta2610Encoder.Edge} {sides : List Db666.ThetaT.Side}
+  (h : ∀ s ∈ sides, Db666.ThetaT.Valid e stop s) :
+  Db666.evalEdgeTotal (Db666.Theta2610Encoder.primaryAssign (Db666.R3.read A))
+      (List.map (Db666.ThetaT.term e stop) sides) =
+    decide (Db666.ThetaT.count U e stop sides % 2 = 1)
+Db666.ThetaSym.checked_rows {db : Db666.FastClauseDB} {tris : List Db666.TriGraph} {ws : List Db666.TCutWitness}
+  (ok : Db666.ThetaSym.primaryLayout db (List.map Db666.TCutWitness.clause ws) = true)
+  (pair : Db666.ThetaSym.pairPresent db = true) (verified : Db666.verifyAllTCuts tris ws = true)
+  (geom : Db666.ThetaSym.GeometricRows tris) (rest : Db666.ThetaSym.Remaining db) :
+  ¬Nonempty Db666.D2Geometry.SphereReduction.Drawing
+def Db666.ThetaSym.GeometricRows : List Db666.TriGraph → Prop :=
+fun tris =>
+  ∀ (V : Db666.D2Geometry.SphereReduction.Drawing) (B : Db666.R3.Chart V),
+    Db666.ThetaSym.Ready B → ∀ tri ∈ tris, ∃ color, ∀ edge ∈ tri, Db666.ThetaT.Row V color edge
+def Db666.ThetaSym.Parity : List Db666.TriGraph → Prop :=
+fun tris =>
+  ∀ (V : Db666.D2Geometry.SphereReduction.Drawing) (B : Db666.R3.Chart V),
+    Db666.ThetaSym.Ready B → Db666.SatisfiesAllTris (Db666.Theta2610Encoder.primaryAssign (Db666.R3.read B)) tris
+def Db666.ThetaSym.Remaining : Db666.FastClauseDB → Prop :=
+fun db =>
+  ∀ item ∈ Db666.theta2610IndexedLeaves293,
+    Db666.ThetaSym.blocked item.2 = false →
+      ∀ (a : Db666.Assign), ¬Db666.fastDbEval a (Db666.appendCubeUnitsFast db item.2)
+'Db666.D2Geometry.Concrete.theta_sat_rot1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.ThetaSym.checked_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Simetría de polos · Θ(2,6,10)</title>
+<style>
+:root{
+  --ink:#102e42;--sub:#496273;--line:#d4e0e2;--paper:#fff;--soft:#f4f8f8;
+  --green:#006858;--mint:#e3f6ee;--red:#a33a22;--rose:#fff0e9;--blue:#1c5586;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --math:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:var(--ink);font:16px/1.52 system-ui,-apple-system,sans-serif;
+  font-variant-numeric:tabular-nums}
+main{width:min(1060px,100% - 48px);margin:auto;padding-bottom:35px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(2rem,4.45vw,3.22rem);letter-spacing:-.053em;margin:30px 0 10px}
+h2{font-size:clamp(1.26rem,2.9vw,1.52rem);letter-spacing:-.032em}
+p{color:var(--sub)}
+strong{color:var(--ink)}
+i{font-family:var(--math);font-weight:normal}
+sub{line-height:0}
+small,.note,footer{font-size:.87rem;color:var(--sub)}
+code{font-family:var(--mono);font-size:.94em}
+button,a{color:inherit;text-decoration:none;touch-action:manipulation}
+button{font:inherit;cursor:pointer;background:var(--paper);font-weight:620;color:var(--ink);
+  border:1px solid #c6d4d8;border-radius:9px;font-size:.87rem;min-height:40px;padding:8px 14px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2469be;outline-offset:3px}
+button:active{transform:translateY(1px)}
+@media(hover:hover){
+  button:hover{background:var(--soft);border-color:#709399}
+  a:hover,summary:hover{text-decoration:underline;text-underline-offset:.19em}
+}
+a{font-weight:630;color:var(--green)}
+svg{display:inline-block;vertical-align:middle;flex:none}
+.nav,.nav b,.action,.bar,.actions,.summary,.aux-head,.clause-head,.group h3,.mode,.source{
+  display:flex;align-items:center;gap:10px}
+.nav,.bar,.aux-head,.clause-head,.group h3{justify-content:space-between}
+.nav{padding:21px 0 18px;border-bottom:1px solid var(--line);font-size:.9rem}
+.nav b{font-size:1.02rem;letter-spacing:-.025em}
+.nav b em{font:500 .86rem system-ui;color:var(--sub);border-left:1px solid #aac1c6;padding-left:12px}
+.nav svg{width:42px;color:var(--green)}
+.intro{max-width:780px;font-size:clamp(1rem,2vw,1.1rem);margin-bottom:23px}
+.formula{white-space:nowrap;font:italic 1.2em var(--math);color:var(--ink)}
+.formula sub{font:normal .58em var(--math)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;
+  box-shadow:0 4px 15px #102e4206;overflow:hidden}
+#explorer{--accent:var(--green);--wash:var(--mint);--edge:#65b9a7}
+#explorer.excluded{--accent:var(--red);--wash:var(--rose);--edge:#d88a72}
+.summary{gap:18px;flex-wrap:wrap;background:var(--wash);padding:22px 26px;color:var(--accent)}
+#relation{font:italic 2.05rem/1 var(--math);letter-spacing:-.045em;white-space:nowrap;min-width:100px}
+.verdict{flex:1 1 300px;border-left:1px solid var(--edge);padding-left:19px}
+.verdict h2{font-size:1.16rem;letter-spacing:-.021em}
+.verdict p{font-size:.94rem;margin-top:4px;color:var(--ink)}
+#swap{background:var(--accent);color:white;border-color:var(--accent);justify-content:center;gap:8px}
+#swap:hover{filter:brightness(.92)}
+.pad{padding:22px 26px}
+.bar,.actions,.aux-head,.clause-head{flex-wrap:wrap}
+.bar{margin-bottom:16px}
+.bar h2{font-size:1.15rem}
+.actions{gap:6px}
+.actions button{padding:7px 13px;min-height:37px}
+#board{display:grid;grid-template-columns:36px repeat(10,minmax(0,1fr));gap:7px}
+.col{display:grid;grid-template-rows:22px 65px 22px 65px;gap:3px;text-align:center;
+  border:1px solid transparent;border-radius:12px;padding:4px;align-items:stretch;
+  background:var(--soft);min-width:0}
+.labels{align-items:center;color:var(--sub);background:none;padding-inline:0}
+.labels i{font-size:1.52rem;color:var(--ink)}
+.labels span{font-size:.74rem}
+.labels.again{display:none}
+.rank,.op{display:flex;align-items:center;justify-content:center}
+.rank{font:600 .8rem var(--mono);color:var(--sub)}
+.op{font:1.18rem var(--mono);color:#517287}
+.bit{display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 0;
+  flex-direction:column;line-height:1.05;min-width:0;border-color:#c7d7dc;
+  border-radius:8px;box-shadow:0 2px 0 #102e420c}
+.bit b{font:650 1.55rem/1 var(--mono)}
+.bit span{font:500 .82rem/1.08 system-ui;white-space:nowrap;color:#3d5670}
+.bit sub{font-size:.8em}
+.bit[aria-pressed=true]{background:#e2edf9;border-color:#bbd1e6;color:var(--blue)}
+.col.later{background:none}
+.later .bit{color:#526878;box-shadow:none;background:var(--soft);border-color:var(--line)}
+.later .op{color:#a6b6be}
+.col.key{background:var(--wash);border-color:var(--edge)}
+.key .rank,.key .op{color:var(--accent);font-weight:800}
+.key .bit{background:var(--paper);color:var(--accent);border-color:var(--edge)}
+.key .bit[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.key .bit[aria-pressed=true] span{color:white}
+@media(hover:hover){.bit:hover{box-shadow:0 0 0 2px var(--blue);border-color:white}}
+.help{margin:15px 0 0;max-width:890px}
+.aux{border-top:1px solid var(--line);background:linear-gradient(#fff,#fafcfc)}
+.aux-head{align-items:baseline;margin-bottom:9px}
+.aux-head h2{font-size:1.17rem}
+#solutions{color:var(--accent);font-weight:650;font-size:.87rem}
+#why{font-size:.95rem;max-width:890px}
+#auxbits{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;margin:16px 0}
+.auxbit{position:relative;display:flex;align-items:center;flex-direction:column;border-radius:9px;
+  border:1px solid var(--line);padding:7px 0;color:var(--sub);line-height:1.35}
+.auxbit b{font:700 1.03rem var(--mono)}
+.auxbit i{font-size:1.06rem}
+.auxbit small{display:block;font: .77rem var(--mono);margin-top:5px;color:inherit}
+.auxbit.on{background:#e2edf9;color:#155784;border-color:#c2d6e9}
+#focus-link{color:var(--accent);font-size:.91rem}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#f9fbfb;padding:0 22px}
+summary{font-weight:650;cursor:pointer;padding:15px 0;font-size:.96rem}
+details p{margin-bottom:14px;max-width:860px;font-size:.94rem}
+#clauses{margin-top:36px;scroll-margin-top:20px}
+.clause-head{margin-bottom:11px}
+.mode{border-radius:10px;background:#e4ebec;padding:4px;gap:2px}
+.mode button{padding:6px 15px;min-height:34px;background:none;border:none;color:var(--sub);border-radius:7px}
+.mode button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #17354920}
+#count{font:600 .87rem var(--mono);color:var(--green);white-space:nowrap}
+#count.bad{color:var(--red)}
+.hint{font-size:.93rem;max-width:860px}
+#groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:19px 0}
+.group{border:1px solid var(--line);background:white;border-radius:13px;overflow:hidden;
+  scroll-margin-top:18px}
+.group:target{outline:3px solid var(--blue);outline-offset:2px}
+.group h3{font-size:.95rem;padding:13px 16px;background:#f9fbfb}
+.group h3 small{font-size:.8rem;color:inherit;font-weight:550}
+.group.decides h3{background:var(--mint);color:var(--green)}
+.group.fails h3{background:var(--rose);color:var(--red)}
+.line{display:grid;grid-template-columns:66px 49px minmax(0,1fr) 17px;align-items:center;
+  gap:6px;padding:10px 15px;border-top:1px solid #edf1f2;font-size:.86rem}
+.line .num,.line .role{color:#546c78;font-size:.79rem}
+.line .num{font-family:var(--mono)}
+.line .role{white-space:nowrap}
+.line code{font-size:.96em;white-space:pre-wrap;color:#536674;line-height:1.5;word-spacing:.05em}
+.line code.math{font:1.09em var(--math);word-spacing:0}
+.line .yes,.ok{color:var(--green);font-weight:700}
+.line .end{color:#768895}
+.line .ok{text-align:right;font-size:1.02rem}
+.line.fail{background:var(--rose);border-color:#efc9bc}
+.line.fail *{color:var(--red)}
+footer{margin-top:26px;padding-top:18px;border-top:1px solid #cddcdd}
+.source{flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.source code{font-size:.83rem;overflow-wrap:anywhere}
+footer a{margin-left:auto}
+[hidden]{display:none!important}
+@media(max-width:960px){
+  #groups{gap:10px}
+  .line{grid-template-columns:55px 43px minmax(0,1fr) 16px;padding-inline:10px;gap:4px;font-size:.82rem}
+  #board{gap:4px}
+  .bit span{font-size:.74rem}
+}
+@media(max-width:800px){
+  main{width:min(100% - 28px,680px)}
+  .summary,.pad{padding:18px 17px}
+  .summary{gap:12px}
+  #relation{font-size:1.82rem;min-width:82px}
+  .verdict{padding-left:13px}
+  #board{grid-template-columns:32px repeat(5,minmax(0,1fr));gap:9px 5px}
+  .labels.again{display:grid}
+  .col{grid-template-rows:19px 55px 18px 55px;gap:2px}
+  .bit b{font-size:1.35rem}
+  #auxbits{grid-template-columns:repeat(3,1fr);gap:6px}
+  .auxbit{padding:7px 2px}
+  .auxbit small{font-size:.74rem}
+  #groups{grid-template-columns:1fr}
+  .line{grid-template-columns:65px 49px minmax(0,1fr) 17px;padding-inline:14px;font-size:.86rem}
+  .bar{margin-bottom:10px}
+}
+@media(max-width:530px){
+  .nav{font-size:.81rem;padding:15px 0}
+  .nav b{font-size:.98rem;gap:7px}
+  .nav svg{width:33px}
+  .nav b em{display:none}
+  h1{margin-top:22px}
+  .intro{margin-bottom:16px}
+  .summary{display:grid;grid-template-columns:auto 1fr;padding:15px 14px;gap:11px}
+  .verdict h2{font-size:1.02rem}
+  .verdict p{font-size:.84rem}
+  #relation{font-size:1.52rem;min-width:70px}
+  #swap{grid-column:span 2}
+  .pad{padding:16px 11px}
+  .bar{gap:9px}
+  .actions{width:100%;flex-wrap:nowrap}
+  .actions button{flex:1;min-height:40px;font-size:.8rem;padding:7px 3px}
+  #board{grid-template-columns:25px repeat(5,minmax(0,1fr));gap:8px 3px}
+  .col{padding:2px;border-radius:9px}
+  .bit span{font-size:.72rem}
+  .labels i{font-size:1.16rem}
+  .labels span{font-size:.67rem}
+  .aux-head{gap:5px}
+  details{padding:0 14px}
+  #clauses{margin-top:27px}
+  .line{grid-template-columns:52px minmax(0,1fr) 16px;padding:8px 10px;gap:0 4px;font-size:.82rem}
+  .line .num,.line .role{font-size:.71rem}
+  .line .role{grid-row:2;grid-column:1}
+  .line code{grid-area:1/2/3/3}
+  .line .ok{grid-area:1/3/3/4}
+  .source{display:grid;gap:6px}
+  footer a{margin:10px 0 0}
+}
+@media(max-width:360px){
+  main{width:calc(100% - 16px)}
+  .pad{padding-inline:7px}
+  .bit span{font-size:.65rem}
+  .group h3{padding:13px 9px}
+  .group h3 small{font-size:.73rem}
+  .line{padding-inline:6px}
+}
+@media print{
+  .actions,.mode,.nav a,#swap,#focus-link,footer a{display:none}
+  body{background:white}
+  main{width:100%}
+  #groups{grid-template-columns:1fr 1fr}
+  .group,.aux,#board{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main id="inicio">
+  <header>
+    <div class="nav">
+      <b><svg viewBox="0 0 50 32" fill="none" aria-hidden="true">
+        <path d="M5 16C14 -2 36 -2 45 16C36 34 14 34 5 16Z" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M5 16H45" stroke="currentColor" stroke-width="2.4"/>
+        <g fill="currentColor"><circle cx="5" cy="16" r="4.1"/><circle cx="45" cy="16" r="4.1"/></g>
+      </svg>Θ(2,6,10) <em>Simetría de polos</em></b>
+      <a href="#clauses">Ver las 28 cláusulas ↓</a>
+    </div>
+    <h1>La primera diferencia decide</h1>
+    <p class="intro">El filtro de simetría conserva una orientación si <span class="formula">X ≤<sub>lex</sub> Y</span>.
+      Compara los bits de izquierda a derecha. En la primera posición distinta gana el 0.
+      Si empatan las diez, pasan las dos orientaciones.</p>
+  </header>
+  <noscript>Activa JavaScript en tu navegador para explorar los signos y las cláusulas. El cálculo se ejecuta en este archivo.</noscript>
+  <div id="explorer" class="panel" hidden>
+    <div class="summary">
+      <div id="relation" aria-hidden="true"></div>
+      <div class="verdict" role="status" aria-atomic="true">
+        <h2 id="verdict"></h2>
+        <p id="explain"></p>
+      </div>
+      <button id="swap" class="action" type="button">
+        <svg width="20" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5H20L16 1M20 13H2L6 17"/>
+        </svg>Intercambiar X e Y
+      </button>
+    </div>
+    <section class="pad" aria-labelledby="signs">
+      <div class="bar">
+        <h2 id="signs">Los 20 signos de cruce</h2>
+        <div class="actions">
+          <button type="button" id="reset">Ejemplo inicial</button>
+          <button type="button" id="tie">Empatar</button>
+          <button type="button" id="random">Al azar</button>
+        </div>
+      </div>
+      <div id="board" aria-describedby="help"></div>
+      <p class="help note" id="help">Pulsa una casilla para cambiar el signo que aparece en pequeño.
+        El número grande es el bit comparado. <strong>X</strong> usa el signo tal cual y <strong>Y</strong> invierte su valor.
+        Un guion indica que la posición ya no influye.</p>
+    </section>
+    <section class="pad aux" aria-labelledby="aux-title">
+      <div class="aux-head">
+        <h2 id="aux-title"></h2>
+        <span id="solutions"></span>
+      </div>
+      <p id="why"></p>
+      <div id="auxbits"></div>
+      <a id="focus-link" href="#clauses"></a>
+    </section>
+  </div>
+  <details>
+    <summary>¿Por qué intercambiar las dos palabras?</summary>
+    <p>Los dibujos de Θ(2,6,10) tienen dos polos. Al intercambiarlos y reflejar el dibujo,
+      los signos emparejados se permutan y se invierten. Por eso las palabras de diez bits
+      <i>X</i> e <i>Y</i> intercambian sus papeles. Una de las dos siempre es menor o igual que la otra.</p>
+    <p>La tabla <code>key_table</code> de Lean identifica los signos 1 a 10 con los cruces
+      de la arista 0 con las aristas 3 a 7 y 9 a 13, en ese orden. Sus parejas son
+      los signos 19 a 15 y 28 a 24, en orden descendente en cada tramo.</p>
+    <p>La primera pareja ilustra la regla. Si el signo 1 vale 0 y el 19 vale 1, los dos bits
+      comparados valen 0. Al cambiar el signo 19 a 0, el primer bit de <i>Y</i> pasa a 1
+      y la comparación queda decidida.</p>
+    <p>En Lean, <code>chosen_iff</code> relaciona esta comparación con el dibujo reflejado y
+      <code>select</code> permite elegir una orientación que pase el filtro.
+      El teorema <code>projection</code> demuestra que existen valores para los nueve auxiliares
+      que cumplen el bloque exactamente cuando <span class="formula">X ≤<sub>lex</sub> Y</span>.</p>
+  </details>
+  <section id="clauses" aria-labelledby="clauses-title" hidden>
+    <div class="clause-head">
+      <div>
+        <h2 id="clauses-title">Las 28 cláusulas</h2>
+        <span id="count"></span>
+      </div>
+      <div class="mode" role="group" aria-label="Formato de las cláusulas">
+        <button type="button" id="dimacs" aria-pressed="true">DIMACS</button>
+        <button type="button" id="symbolic" aria-pressed="false">Lógica</button>
+      </div>
+    </div>
+    <p class="hint">Cada línea se cumple si algún literal es verdadero, marcado en <span class="ok">verde</span>.
+      La primera línea de cada grupo comprueba el orden. Las otras dos obligan a continuar
+      si hay empate a 1 o a 0. La última posición solo comprueba el orden.</p>
+    <p id="format-help" class="hint"></p>
+    <div id="groups"></div>
+  </section>
+  <footer>
+    <p>Este explorador evalúa las últimas 28 de las 484&#8239;781 cláusulas de la fórmula.
+      Que estos signos pasen el filtro de simetría no garantiza que se puedan realizar en un dibujo.</p>
+    <div class="source"><strong>Fuentes de Lean</strong>
+      <code>SymClauses.lean</code><code>SymChoice.lean</code><code>tests/CheckSymmetry.lean</code>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+</main>
+<script id="modelo">
+"use strict";
+// Idéntico orden de variables y cláusulas que en SymClauses.row y CheckSymmetry.
+const modelo = (() => {
+  const right = [19,18,17,16,15,28,27,26,25,24];
+  const first = 103131;
+  const rows = right.map((j,i) => {
+    const x = i+1, z = first+i;
+    const guard = i ? [-(z-1)] : [];
+    const lines = [[...guard,-x,-j]];
+    if (i < 9) lines.push([...guard,-x,j,z], [...guard,x,-j,z]);
+    return lines.map((lits,k) => ({id:484754+3*i+k, lits, kind:k}));
+  });
+  const clauses = rows.flat();
+  const flip = bit => 1-bit;
+  const partner = (a,b) => [b.map(flip),a.map(flip)];
+  function literal(l,a,b,z) {
+    const key = Math.abs(l);
+    const value = key >= first ? z[key-first] :
+      key <= 10 ? a[key-1] : b[right.indexOf(key)];
+    return value === (l>0 ? 1 : 0);
+  }
+  // Los dos argumentos contienen signos originales. Y es el complemento del segundo.
+  function compare(a,b) {
+    const y = b.map(flip);
+    const pos = a.findIndex((v,i) => v !== y[i]);
+    const order = pos < 0 ? 0 : a[pos]-y[pos];
+    // El testigo de projection indica si todo el prefijo, hasta i inclusive, empata.
+    const z = Array.from({length:9},(_,i) => Number(pos === -1 || i < pos));
+    return {x:a, y, pos, order, z};
+  }
+  // Recuento independiente de la comparación, sobre las 2^9 asignaciones posibles.
+  function count(a,b) {
+    let total = 0;
+    const z = new Array(9);
+    for (let mask=0;mask<512;mask++) {
+      for (let i=0;i<9;i++) z[i] = (mask >> i) & 1;
+      if (clauses.every(c => c.lits.some(l => literal(l,a,b,z)))) total++;
+    }
+    return total;
+  }
+  return {right,first,rows,clauses,flip,partner,literal,compare,count};
+})();
+</script>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const m = modelo;
+  const initial = [[0,1,1,0,1,0,0,1,0,1],[1,0,0,0,1,1,0,0,1,0]];
+  let [a,b] = initial.map(v => v.slice());
+  let logic = false;
+  const cols = [];
+  function button(i, side) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "bit";
+    el.addEventListener("click",() => {
+      const vector = side === "X" ? a : b;
+      vector[i] = m.flip(vector[i]);
+      render();
+    });
+    return el;
+  }
+  for (let i=0;i<10;i++) {
+    if (i===0 || i===5) {
+      const labels = document.createElement("div");
+      labels.className = "col labels" + (i === 5 ? " again" : "");
+      labels.innerHTML = "<span>Pos.</span><i>X</i><span></span><i>Y</i>";
+      labels.setAttribute("aria-hidden","true");
+      $("board").append(labels);
+    }
+    const col = document.createElement("div");
+    const rank = document.createElement("span");
+    const op = document.createElement("span");
+    const top = button(i,"X"), bottom = button(i,"Y");
+    rank.className = "rank";
+    rank.textContent = i+1;
+    op.className = "op";
+    col.append(rank,top,op,bottom);
+    $("board").append(col);
+    cols.push({col,op,top,bottom});
+  }
+  function fillButton(el,side,i,id,raw,bit) {
+    el.setAttribute("aria-pressed",String(bit===1));
+    const description = side + ", posición " + (i+1) + ", bit " + bit +
+      ". Signo " + id + " con valor " + raw + ". Pulsar para invertirlo.";
+    el.setAttribute("aria-label",description);
+    el.title = description;
+    el.innerHTML = "<b>" + bit + "</b><span>s<sub>" + id + "</sub>=" + raw + "</span>";
+  }
+  function symbolic(l) {
+    const n = Math.abs(l);
+    const symbol = n >= m.first ? "z<sub>" + (n-m.first+1) : "s<sub>" + n;
+    return (l<0 ? "¬" : "") + "<i>" + symbol + "</sub></i>";
+  }
+  function renderClauses(state) {
+    const {x,y,pos,order,z} = state;
+    let passed = 0;
+    $("groups").innerHTML = m.rows.map((row,i) => {
+      const tied = pos<0 || i<pos;
+      const cls = tied ? "" : i!==pos ? "" : order>0 ? " fails" : " decides";
+      const label = tied ? "Empate" : i===pos ? "Decide" : "Inactiva";
+      const header = '<article id="p' + (i+1) + '" class="group' + cls +
+        '"><h3>Posición ' + (i+1) + '<small>' + label + ' · X = ' + x[i] +
+        ', Y = ' + y[i] + '</small></h3>';
+      const body = row.map(({id,lits,kind}) => {
+        const ok = lits.some(l => m.literal(l,a,b,z));
+        if (ok) passed++;
+        const text = lits.map(l => {
+          const name = logic ? symbolic(l) : String(l);
+          return m.literal(l,a,b,z) ? '<span class="yes">' + name + '</span>' : name;
+        }).join(logic ? " ∨ " : " ") + (logic ? "" : ' <span class="end">0</span>');
+        const type = ["Orden","1 = 1","0 = 0"][kind];
+        return '<div class="line' + (ok ? '' : ' fail') + '"><span class="num">' + id +
+          '</span><span class="role">' + type + '</span><code class="' + (logic ? "math" : "") +
+          '">' + text + '</code><span class="ok" role="img" aria-label="' +
+          (ok ? 'Se cumple">✓' : 'Falla">×') + '</span></div>';
+      }).join("");
+      return header + body + "</article>";
+    }).join("");
+    $("count").textContent = passed + " de 28 se cumplen con los valores mostrados";
+    $("count").classList.toggle("bad",passed<28);
+    $("format-help").textContent = logic ?
+      "El símbolo ¬ invierte el bit y ∨ significa «o». Las letras s y z distinguen signos y auxiliares." :
+      "Los números de la izquierda identifican las cláusulas del archivo. Un signo menos niega el literal y el 0 final cierra la línea.";
+  }
+  function render() {
+    const state = m.compare(a,b);
+    const {x,y,pos,order,z} = state;
+    const bad = order>0;
+    const equal = pos<0;
+    const sign = equal ? "=" : bad ? ">" : "<";
+    const focus = equal ? 9 : pos;
+    const clause = m.rows[focus][0].id;
+    $("explorer").classList.toggle("excluded",bad);
+    $("relation").textContent = "X " + sign + " Y";
+    $("verdict").textContent = equal ? "Pasan las dos orientaciones" :
+      bad ? "Esta orientación queda excluida" : "Esta orientación pasa el filtro";
+    $("explain").textContent = equal ? "X e Y coinciden en las diez posiciones." :
+      "Primera diferencia en la posición " + (pos+1) + ". X vale " + x[pos] +
+      " e Y vale " + y[pos] + ".";
+    cols.forEach(({col,op,top,bottom},i) => {
+      const later = !equal && i>pos;
+      col.className = "col" + (i===pos ? " key" : later ? " later" : "");
+      op.textContent = later ? "–" : i===pos ? sign : "=";
+      fillButton(top,"X",i,i+1,a[i],x[i]);
+      fillButton(bottom,"Y",i,m.right[i],b[i],y[i]);
+    });
+    const count = m.count(a,b);
+    $("aux-title").textContent = bad ? "No existe un testigo" : "Un testigo para los nueve auxiliares";
+    $("solutions").textContent = "Asignaciones válidas · " + count + " de 512";
+    if (bad) {
+      const forced = pos===0 ? "La primera posición siempre está activa." :
+        "El empate previo obliga a que el auxiliar " + (m.first+pos-1) + " valga 1.";
+      $("why").textContent = forced + " Con X = 1 e Y = 0 en la posición " + (pos+1) +
+        ", la cláusula " + clause + " queda falsa. Estos valores de prueba muestran dónde falla.";
+    } else {
+      $("why").textContent = "Aquí, cada auxiliar vale 1 si las dos palabras empatan hasta su posición incluida. " +
+        "Ese 1 activa la comparación siguiente. " + (count>1 ?
+        "Tras la primera diferencia, las cláusulas permiten otras asignaciones." :
+        "En este caso solo hay una asignación posible.");
+    }
+    $("auxbits").innerHTML = z.map((bit,i) =>
+      '<div class="auxbit' + (bit ? " on" : "") + '"><span><i>z<sub>' + (i+1) +
+      '</sub></i> = <b>' + bit + '</b></span><small>' + (m.first+i) + '</small></div>').join("");
+    $("focus-link").href = "#p" + (focus+1);
+    $("focus-link").textContent = (equal ? "Ver la última comparación" : "Ver la cláusula decisiva") +
+      " · " + clause + " ↓";
+    renderClauses(state);
+  }
+  $("reset").addEventListener("click",() => { [a,b] = initial.map(v => v.slice()); render(); });
+  $("swap").addEventListener("click",() => { [a,b] = m.partner(a,b); render(); });
+  $("tie").addEventListener("click",() => { b = a.map(m.flip); render(); });
+  $("random").addEventListener("click",() => {
+    const bit = () => Number(Math.random() < 0.5);
+    a = a.map(bit); b = b.map(bit); render();
+  });
+  for (const id of ["dimacs","symbolic"]) {
+    $(id).addEventListener("click",() => {
+      logic = id === "symbolic";
+      $("dimacs").setAttribute("aria-pressed",String(!logic));
+      $("symbolic").setAttribute("aria-pressed",String(logic));
+      renderClauses(m.compare(a,b));
+    });
+  }
+  render();
+  $("explorer").hidden = false;
+  $("clauses").hidden = false;
+})();
+</script>
+</body>
+</html>

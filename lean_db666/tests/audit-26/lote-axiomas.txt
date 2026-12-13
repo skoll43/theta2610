@@ -1,0 +1,3 @@
+'Db666.ThetaT.LBatch.C26.Batch.recovered' does not depend on any axioms
+'Db666.ThetaT.LBatch.C26.Batch.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.ThetaT.LBatch.C26.Batch.all_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]

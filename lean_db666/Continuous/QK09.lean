@@ -1,0 +1,97 @@
+import QKBase
+
+/-! K cut 9. Check 80 requested clauses in rows 126665–140330. -/
+
+namespace Db666.ThetaT.LBatch.Q.K
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 120000000
+
+def rows09 : ClauseDB :=
+  [(126668, [negLit 6, negLit 33, posLit 1009, negLit 24616]),
+   (126671, [posLit 24616]),
+   (126672, [posLit 21, negLit 89, posLit 24617]),
+   (126674, [posLit 21, posLit 89, negLit 1027, posLit 24617]),
+   (126678, [posLit 89, posLit 111, posLit 24618]),
+   (126680, [posLit 89, negLit 111, negLit 1091, posLit 24618]),
+   (126682, [negLit 89, posLit 111, posLit 1091, posLit 24618]),
+   (126684, [posLit 21, posLit 111, posLit 24619]),
+   (126686, [posLit 21, negLit 111, negLit 1034, posLit 24619]),
+   (126692, [negLit 24617, negLit 24618, negLit 24619]),
+   (126703, [negLit 6, posLit 21, posLit 1008, negLit 24621]),
+   (126793, [negLit 6, posLit 111, posLit 24642]),
+   (126794, [posLit 6, negLit 111, negLit 24642]),
+   (126976, [negLit 24683, negLit 1854]),
+   (126977, [posLit 24683, posLit 195, posLit 1854]),
+   (126981, [posLit 24683, posLit 279, negLit 20, posLit 24685]),
+   (126984, [negLit 24683, negLit 14, posLit 279, negLit 20, posLit 24686]),
+   (126988, [negLit 1911, posLit 24690]),
+   (126996, [negLit 24685, negLit 24690, posLit 24642]),
+   (127002, [negLit 24686, negLit 24690, posLit 24621, negLit 24642]),
+   (127283, [posLit 6, negLit 21, negLit 24744]),
+   (127286, [posLit 6, posLit 21, posLit 1008, posLit 24744]),
+   (127306, [negLit 279, negLit 20, posLit 24744]),
+   (127308, [posLit 279, posLit 6, negLit 24744]),
+   (129642, [negLit 33, posLit 110, posLit 25206]),
+   (129665, [negLit 33, posLit 111, posLit 1046, negLit 25210]),
+   (129813, [negLit 25240, negLit 1776]),
+   (129817, [posLit 25241, posLit 377, negLit 1866]),
+   (129821, [posLit 25240, negLit 25241, negLit 41, posLit 25243]),
+   (129832, [negLit 1827, negLit 1911, negLit 104, posLit 25250]),
+   (129847, [negLit 25243, negLit 25250, negLit 25206, posLit 25210]),
+   (131232, [posLit 21, posLit 105, negLit 1028, posLit 25531]),
+   (131314, [posLit 105, posLit 111, posLit 25548]),
+   (131321, [negLit 24619, negLit 25548, posLit 25549]),
+   (131325, [negLit 25549, negLit 25531, posLit 25550]),
+   (131330, [posLit 25551, negLit 288, negLit 1239]),
+   (131331, [negLit 25552, posLit 1919]),
+   (131336, [negLit 287, posLit 22, negLit 25551, negLit 23, posLit 25555]),
+   (131350, [negLit 1918, negLit 117, posLit 25552, posLit 25561]),
+   (131373, [negLit 25555, negLit 25561, negLit 25550]),
+   (132980, [posLit 6, posLit 21, posLit 25894]),
+   (133481, [negLit 25894, posLit 21, posLit 25999]),
+   (133485, [negLit 25999, posLit 6, posLit 26000]),
+   (133489, [posLit 21, posLit 105, negLit 26001]),
+   (133497, [posLit 6, posLit 105, posLit 1015, negLit 26002]),
+   (133501, [negLit 25894, posLit 26001, posLit 26003]),
+   (133504, [negLit 26003, posLit 26002, negLit 26004]),
+   (133508, [negLit 26005, posLit 189]),
+   (133513, [posLit 26006, posLit 288, negLit 1239]),
+   (133518, [posLit 188, posLit 26005, posLit 26009]),
+   (133529, [posLit 287, negLit 22, negLit 26006, posLit 23, posLit 26014]),
+   (133550, [negLit 26009, negLit 26014, negLit 26000, posLit 26004]),
+   (134114, [posLit 21, posLit 110, posLit 1033, posLit 26127]),
+   (134116, [posLit 6, posLit 110, posLit 26128]),
+   (134122, [negLit 25894, negLit 26127, negLit 26129]),
+   (134129, [posLit 26129, negLit 26128, negLit 26130]),
+   (134152, [posLit 26135, negLit 194, posLit 1751]),
+   (134154, [negLit 26136, posLit 1854]),
+   (134156, [negLit 26137, negLit 293]),
+   (134166, [negLit 26135, negLit 13, posLit 26136, posLit 26141]),
+   (134169, [posLit 26137, posLit 26144]),
+   (134188, [negLit 26141, negLit 26144, posLit 26130]),
+   (138686, [negLit 105, posLit 107, negLit 27061]),
+   (138692, [negLit 105, posLit 27061, posLit 27062]),
+   (138695, [negLit 27062, posLit 107, negLit 27063]),
+   (138703, [negLit 1413, posLit 112, negLit 1518, posLit 27066]),
+   (138711, [negLit 27064, posLit 118, posLit 27070]),
+   (138712, [posLit 27064, posLit 27071]),
+   (138718, [negLit 27066, negLit 27070]),
+   (138720, [negLit 27066, negLit 27071, posLit 27063]),
+   (139101, [negLit 105, posLit 106, posLit 1092, negLit 27145]),
+   (139104, [negLit 105, posLit 106, posLit 27146]),
+   (139112, [posLit 27145, posLit 106, posLit 27147]),
+   (139115, [negLit 27147, negLit 27146, posLit 27148]),
+   (139120, [posLit 106, posLit 107, negLit 1098, posLit 27149]),
+   (139127, [negLit 105, posLit 107, posLit 1093, negLit 27150]),
+   (139132, [posLit 27145, negLit 27149, posLit 27151]),
+   (139134, [negLit 27151, posLit 27150, negLit 27152]),
+   (139138, [negLit 27153, posLit 1308]),
+   (139143, [posLit 27153, negLit 27148, posLit 27152])]
+
+theorem ok09 : Block 9 24616 27398 126664 140330 rows09 :=
+  checked (show KPos.checkCut 9 24616 27398 126664 140330 rows09 = true by
+    rw [← KPos.Quick.fast_eq]
+    decide +kernel)
+
+end Db666.ThetaT.LBatch.Q.K

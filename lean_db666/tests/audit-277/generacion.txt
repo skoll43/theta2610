@@ -1,0 +1,23 @@
+leaf 277 rows 7460 steps 2218 hints 45832 segments 11
+00 imports 1751 steps 364 hints 3611
+01 imports 1934 steps 205 hints 4666
+02 imports 2105 steps 294 hints 4278
+03 imports 1923 steps 269 hints 4032
+04 imports 1777 steps 276 hints 3841
+05 imports 1872 steps 209 hints 4367
+06 imports 1938 steps 187 hints 4400
+07 imports 1977 steps 145 hints 4248
+08 imports 1841 steps 140 hints 4953
+09 imports 1921 steps 97 hints 5473
+10 imports 1002 steps 32 hints 1963
+VERIFIED UNSAT: 604240 clauses, 2218 LRAT steps (2218 add, 0 del)
+K rows: 2687
+pole false ops 17164 checks 4455 groups 13965 signals 10095 next 73688 clause 384846
+pole true ops 17164 checks 4455 groups 13965 signals 10095 next 83783 clause 445550
+409 order rows, 738 K13 rows, 633 groups, 624 signals, 10 batches.
+61 fuentes regeneradas y cotejadas
+Matched 172 remaining leaves by index, depth and ordered units.
+LRup.segment accepted leaf 277 with 7460 input rows, 8 cited cube units and 2218 additions.
+067b45034cbec472e9ed9c01b3c10a53234e9f768e469468c93931c793b59af6  leaf_277.cnf
+598f44d9c6ed83e76d8c68be07067ce2955fb274842389511ec262267206e6ec  leaf_277.lrat
+172 modelos sobre 20922 cláusulas parciales, 9925 variables y 1909 unidades comprobadas

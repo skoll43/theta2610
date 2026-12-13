@@ -1,0 +1,21 @@
+# Local dependencies and Lean build products
+/mathlib4/
+**/.lake/
+*.olean
+*.ilean
+
+# TeX and Python output
+/*.aux
+/*.fdb_latexmk
+/*.fls
+/*.log
+/*.out
+/*.synctex.gz
+/build/
+__pycache__/
+*.py[cod]
+
+# Local certificate replay
+/replay.log
+/leaf_*.lrat
+/leaf_*.cnf

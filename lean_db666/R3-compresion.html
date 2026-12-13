@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La compresión del triángulo · Θ(2,6,10)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122d42;background:#f2f5f4;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 24px}h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.041em;line-height:1.16}h2{font-size:1.05rem}
+.k{color:#006e64;font-size:13px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+header p{max-width:760px;color:#3d5568}
+section{display:grid;grid-template-columns:minmax(0,1.47fr) minmax(292px,1fr);align-items:center;border:1px solid #cfdddc;background:white;border-radius:14px;overflow:hidden}
+figure{margin:0;padding:16px 18px 14px}svg{display:block;width:100%}figcaption{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:center;align-items:center;font-size:14px}
+i{display:inline-block;vertical-align:middle;background:var(--c);width:19px;height:4px;border-radius:6px;margin-right:6px}
+aside{padding:20px 28px 20px 16px}label{font-size:17px;font-weight:650}output{font:600 1.1rem ui-monospace,monospace;float:right;color:#006e64}
+input{accent-color:#06796e;width:100%;margin:17px 0;cursor:pointer}button{border:1px solid #adc4c5;border-radius:6px;background:#f8faf9;padding:7px 11px;color:#143649;cursor:pointer;font:inherit;font-size:14px}
+button:hover,button:focus{background:#d9f1ed}hr{border:0;border-top:1px solid #d4dfe2;margin:21px 0}
+#state{min-height:4.5em}.math{font:500 17px/1.5 Georgia,serif;color:#053f3d}.dot{display:inline-block;background:#152b41;border-radius:8px;width:10px;height:10px;margin-right:7px}
+.small,footer{font-size:14px;color:#406076}footer{margin:18px 0}code{color:#1d405b}
+@media(max-width:740px){section{display:block}aside{padding:14px 22px}main{padding:22px 14px}figure{padding:10px 7px}#state{min-height:0}}
+</style>
+<main>
+<header><p class="k">Θ(2,6,10) &nbsp; / &nbsp; Reidemeister III</p>
+<h1>Seis ramas, un triángulo fijo</h1>
+<p>Reduce la escala para acercar los seis extremos al triángulo. Los tres cruces permanecen en (−1, 1), (1, 1) y (0, 0). La vista empieza después de enderezar el tercer arco.</p></header>
+<section>
+<figure>
+<svg viewBox="0 0 500 490" role="img" aria-labelledby="plotTitle plotDesc">
+<title id="plotTitle">Compresión de una ventana de tres rectas</title>
+<desc id="plotDesc">El contorno discontinuo es el cuadrado inicial. El contorno verde y la cuadrícula muestran su imagen. Los seis puntos oscuros marcan los extremos de los tres trazos.</desc>
+<g transform="translate(250 245) scale(1 -1)">
+<path d="M-220 -220H220V220H-220Z" fill="#fafcfc" stroke="#899eac" stroke-dasharray="5 6"/>
+<path id="box" fill="#eaf6f5" stroke="#4b978f" stroke-width="1.6"/>
+<path id="grid" fill="none" stroke="#b7d5d4" stroke-width="1"/>
+<path d="M-55 55H55L0 0Z" fill="#bde8cc"/>
+<g fill="none" stroke-linecap="round" stroke-width="4.1">
+<path id="a" stroke="#205da8"/><path id="b" stroke="#853c83"/><path id="c" stroke="#cc5118"/>
+</g><g id="ports" fill="#152b41"></g>
+<g fill="white" stroke="#113247" stroke-width="2.3"><circle r="5.6"/><circle cx="-55" cy="55" r="5.6"/><circle cx="55" cy="55" r="5.6"/></g></g>
+<g font-family="system-ui,sans-serif" fill="#4b6576" font-size="13" text-anchor="middle">
+<text x="30" y="482">−4</text><text x="250" y="482">0</text><text x="470" y="482">4</text></g>
+</svg>
+<figcaption><span><i style="--c:#205da8"></i>A</span><span><i style="--c:#853c83"></i>B</span><span><i style="--c:#cc5118"></i>C</span><span><span class="dot"></span>Extremos</span></figcaption>
+</figure>
+<aside>
+<label for="scale">Escala ε</label><output id="value" for="scale">0,55</output>
+<input id="scale" type="range" min="0" max="100" step="1" value="55">
+<div><button data-e="100">Inicio</button> <button data-e="15">Acercar</button> <button data-e="0">Límite</button></div>
+<hr>
+<h2>Qué cambia</h2><p id="state" aria-live="polite"></p>
+<p class="small">El extremo derecho de C pasa de (4, 1) a <strong id="point"></strong>.</p>
+<hr>
+<h2>La fórmula verificada</h2>
+<p class="math">H<sub>ε</sub>(z) = P(z) + ε (z − P(z))</p>
+<p>La proyección P deja fijo todo el triángulo cerrado. Para ε positivo la transformación tiene inversa, dada por la misma fórmula con escala 1/ε.</p>
+</aside>
+</section>
+<footer>El dibujo evalúa numéricamente <code>Template.squeezeMap</code>. La prueba de Lean en <code>R3Squeeze.lean</code> y <code>R3Compress.lean</code> garantiza que alguna escala positiva sirve para toda la ventana. La escala que se muestra es ilustrativa.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toFixed(2).replace('.',',');
+function squeeze(x,y,e){
+  const a=Math.max(0,(y-x)/2),d=Math.max(0,(y+x)/2),c=Math.max(0,1-y),m=a+d+c;
+  const u=(d-a)/m,v=(d+a)/m;
+  return [u+e*(x-u),v+e*(y-v)];
+}
+function draw(){
+  const e=Number(el('scale').value)/100;
+  const xy=(x,y)=>squeeze(x,y,e).map(v=>(55*v).toFixed(3));
+  const line=([x,y],[s,t],start='M')=>Array.from({length:161},(_,i)=>
+    (i?'L':start)+xy(x+(s-x)*i/160,y+(t-y)*i/160).join(' ')).join('');
+  let grid='';
+  for(let j=-3;j<=3;j++) grid+=line([-4,j],[4,j])+line([j,-4],[j,4]);
+  el('grid').setAttribute('d',grid);
+  const v=[[-4,-4],[4,-4],[4,4],[-4,4]];
+  el('box').setAttribute('d',v.map((p,i)=>line(p,v[(i+1)%4],i?'L':'M')).join('')+'Z');
+  let dots='';
+  for(const [id,f] of [['a',x=>x],['b',x=>-x],['c',x=>1]]){
+    const p=[-4,f(-4)],q=[4,f(4)];
+    el(id).setAttribute('d',line(p,q));
+    for (const z of [p,q]) {
+      const [x,y]=xy(...z);
+      dots+='<circle r="4.7" cx="'+x+'" cy="'+y+'"/>';
+    }
+  }
+  el('ports').innerHTML=dots;
+  el('value').textContent=fmt(e);
+  el('point').textContent='('+(1+3*e).toFixed(2)+', 1)';
+  el('state').textContent=e===0?'En el límite la ventana se proyecta sobre el triángulo. Los extremos coinciden por parejas y ya no hay inversa.':e===1?'La ventana ocupa el cuadrado de lado ocho. Sus seis extremos ya están sobre las tres rectas de la plantilla.':'La ventana se encoge y las seis ramas se acortan. Los extremos siguen separados y permanecen en sus rectas.';
+}
+el('scale').addEventListener('input',draw);
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el('scale').value=b.dataset.e;draw()}));
+draw();
+</script>
+</html>

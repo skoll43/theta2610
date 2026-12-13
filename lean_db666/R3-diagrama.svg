@@ -1,0 +1,33 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 490" role="img" aria-labelledby="title desc">
+<title id="title">Cambio local R-III con seis extremos fijos</title>
+<desc id="desc">Las diagonales A y B son fijas. La curva C pasa por debajo y después por encima de su cruce. En cada arista se invierte el orden de los dos cruces.</desc>
+<rect width="860" height="490" rx="16" fill="#faf9f5"/>
+<defs>
+  <g id="fixed">
+    <rect x="-152" y="-152" width="304" height="304" stroke="#a2adae" fill="#fff" stroke-width="1.5"/>
+    <path d="M-152 152L152 -152" stroke="#1f6198" stroke-width="5"/>
+    <path d="M-152 -152L152 152" stroke="#157760" stroke-width="5"/>
+  </g>
+  <g id="nodes" fill="#fff" stroke="#183340" stroke-width="2.5">
+    <circle cx="-152" cy="152" r="5"/><circle cx="152" cy="-152" r="5"/>
+    <circle cx="-152" cy="-152" r="5"/><circle cx="152" cy="152" r="5"/>
+    <circle cx="-152" cy="0" r="5"/><circle cx="152" cy="0" r="5"/>
+    <circle cx="0" cy="0" r="6" fill="#183340" stroke="#fff"/>
+  </g>
+  <g id="movable">
+    <path d="M-152 0H-114L-76 38H76L114 0H152" fill="none" stroke="#bd4e21" stroke-width="5" stroke-linejoin="round"/>
+    <g fill="#183340" stroke="#fff" stroke-width="2.5"><circle cx="-38" cy="38" r="6"/><circle cx="38" cy="38" r="6"/></g>
+  </g>
+  <g id="labels" text-anchor="middle" font-size="20" font-weight="bold">
+    <text x="-176" y="159" fill="#1f6198">A</text><text x="-176" y="-145" fill="#157760">B</text><text x="-176" y="7" fill="#bd4e21">C</text>
+  </g>
+</defs>
+<g font-family="DejaVu Sans, sans-serif" fill="#183340" text-anchor="middle">
+  <g font-size="23" font-weight="bold"><text x="224" y="40">Antes</text><text x="636" y="40">Después</text></g>
+  <g transform="translate(224 230)"><use xlink:href="#fixed"/><use xlink:href="#movable"/><use xlink:href="#nodes"/><use xlink:href="#labels"/></g>
+  <g transform="translate(636 230)"><use xlink:href="#fixed"/><use xlink:href="#movable" transform="scale(1 -1)"/><use xlink:href="#nodes"/><use xlink:href="#labels"/></g>
+  <path d="M397 230H430M422 222L430 230L422 238" fill="none" stroke="#657980" stroke-width="3"/>
+  <g font-size="17" font-weight="bold"><text x="224" y="430">En A, primero C y luego B</text><text x="636" y="430">En A, primero B y luego C</text></g>
+  <text x="430" y="467" font-size="15" fill="#506569">Las tres aristas se leen de izquierda a derecha. Los seis extremos permanecen fijos.</text>
+</g>
+</svg>

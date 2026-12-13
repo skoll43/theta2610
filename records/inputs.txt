@@ -1,0 +1,4 @@
+manifest sha256=40c3d423547ad3e3ca0890ea54da13a7041e96698e634c373fb4aefe50e4eff9
+combined sha256=9083f84a8328f9a6ba12f09a074533967b3ae567e82a50b69eae233fa6cfb521
+CNF identities matched for 293 selected leaves.
+No solver or LRAT checker was run.

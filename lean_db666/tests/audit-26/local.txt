@@ -1,0 +1,4 @@
+'Db666.ThetaT.LBatch.C26.five_signs' does not depend on any axioms
+'Db666.ThetaT.LBatch.C26.contradicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.ThetaT.LBatch.C26.on_database' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched all 17330 input clauses for block 26. Rejected removal of clause 8.

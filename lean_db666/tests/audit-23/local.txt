@@ -1,0 +1,4 @@
+'Db666.ThetaT.LBatch.W.tree_item' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.ThetaT.LBatch.W.contradicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Db666.ThetaT.LBatch.W.on_database' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched all 14202 input clauses for leaf 23. Rejected removal of clause 4.

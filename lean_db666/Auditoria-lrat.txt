@@ -1,0 +1,56 @@
+Θ(2,6,10) · Auditoría LRAT · 12 de diciembre de 2026
+
+Alcance formal
+
+Concrete.theta_live_tree parte solo de un supuesto dibujo en la esfera.
+El kernel descarta 26 hojas por K y 55 por D2. Son disjuntas.
+212 hojas siguen después de estas deducciones directas.
+39 refutaciones locales verificadas con decide +kernel, entre ellas
+las dos anteriores que se conservan y 37 nuevas. Quedan 173 hojas.
+El kernel verifica los seis cortes T usados por las refutaciones locales.
+LBatch.partition comprueba la igualdad con el recuento anterior menos
+las 37 hojas nuevas. Los cubos se comparan por índice y lista de literales.
+
+Concrete.theta_reduced usa además LBatch.inputsOK = true. El programa
+CheckLIndex evaluó esa igualdad. Falta aportar su prueba concreta en el
+kernel y resolver las 173 hojas de LBatch.pending. No se afirma la
+inexistencia global de un dibujo.
+
+Datos y pruebas ejecutables
+
+Base original de 484.781 cláusulas y 103.139 variables.
+Base combinada de 604.230 cláusulas. Se repitió la comprobación en Lean de
+los 119.449 testigos y de la igualdad con la base generada.
+39 certificados locales cotejados con las CNF completas autenticadas.
+14.907 posiciones distintas, 14.901 de la base y 6 del bloque T.
+Las 37 pruebas nuevas suman 16.115 adiciones RUP, 220.978 pistas y
+1.913.487 bytes. Se verificaron las huellas de las CNF de entrada y se
+calcularon huellas propias de los certificados nuevos.
+El manifiesto histórico registra 16.919.431.105 bytes para las 173 pruebas
+pendientes. No se repitieron esas 173 trazas en esta etapa.
+
+Comprobación Lean
+
+Lean 4.36.0
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Schönflies 05a43d29cde026618777db3d4e4316204ccca237
+CaDiCaL 2.1.2 para la búsqueda de candidatos.
+519 módulos continuos en orden de dependencias, todos alcanzados por D2Audit.
+Se reutilizaron dependencias ya compiladas. El control estricto de esta
+etapa comprende 43 módulos continuos nuevos, D2Audit, 6 módulos externos
+y 2 programas de prueba. Los 52 pasaron leanchecker.
+2.214 consultas en D2Audit, 75 en los módulos externos y 10 en las regresiones.
+43 consultas continuas sin axiomas.
+Las consultas solo identificaron propext, Classical.choice y Quot.sound.
+
+SHA-256 de las dos fórmulas sin compresión
+
+c7a4b13c5db1b4603159ba07ca1bfb73d7e32ee5a1188022a2b93c39e37512f2  rot1.cnf
+9083f84a8328f9a6ba12f09a074533967b3ae567e82a50b69eae233fa6cfb521  rot1-with-cuts.cnf
+
+Archivos en tests/audit-lrat
+
+continuos.txt, puente.txt, regresiones.txt, enunciados.txt, replay.txt,
+triangulos.txt, cli.txt, indices.txt, pendientes.csv y fuentes.sha256.
+Los registros de pruebas anteriores conservan sus cifras históricas.
+La reproducción y las hipótesis exactas se describen en LRAT.md.
